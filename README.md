@@ -83,7 +83,7 @@ O visual está sendo refeito em Flutter na pasta `flutter_app/`, com as mesmas c
 
 ```bash
 cd flutter_app && flutter pub get && flutter test
-flutter run --flavor teste
+flutter run --flavor previa
 ```
 
 ## Estrutura

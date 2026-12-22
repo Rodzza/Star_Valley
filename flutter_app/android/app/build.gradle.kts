@@ -32,7 +32,7 @@ android {
     flavorDimensions += "canal"
     productFlavors {
         // APK de teste: outro ID e outro nome, para conviver com o app atual no mesmo celular.
-        create("teste") {
+        create("previa") {
             dimension = "canal"
             applicationIdSuffix = ".flutter"
             manifestPlaceholders["appLabel"] = "Notes Flutter"
