@@ -73,6 +73,19 @@ cd android && ./gradlew assembleDebug
 O jeito mais simples de testar no celular é baixar o `StardewNotes-teste.apk` na aba
 [Releases](https://github.com/Rodzza/Star_Valley/releases/tag/teste).
 
+## Versão em Flutter (em andamento)
+
+O visual está sendo refeito em Flutter na pasta `flutter_app/`, com as mesmas cores, fontes, ícones e textos. O app em React continua sendo o oficial até todas as telas serem portadas.
+
+- **Prontas:** boas-vindas, Início, Explorar, Salvos, Perfil, Calendário e Sobre. As outras avisam que ainda não chegaram.
+- **Teste:** o release `teste-flutter` traz o `StardewNotes-flutter-teste.apk`, que instala ao lado do app atual.
+- **Paridade:** `flutter_app/test/parity_test.dart` falha se cores, funções, festivais, ícones ou dados se afastarem de `src/`. Ao mudar um JSON ou uma ilustração em `src/`, copie também para `flutter_app/assets/`.
+
+```bash
+cd flutter_app && flutter pub get && flutter test
+flutter run --flavor teste
+```
+
 ## Estrutura
 
 ```
