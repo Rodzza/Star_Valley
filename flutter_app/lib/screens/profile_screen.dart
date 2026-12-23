@@ -7,9 +7,10 @@ import '../ui/components.dart';
 import 'explore_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key, required this.onOpen, required this.onCredits, required this.onReviewIntro});
+  const ProfileScreen({super.key, required this.onOpen, required this.onAccount, required this.onCredits, required this.onReviewIntro});
 
   final ValueChanged<Feature> onOpen;
+  final VoidCallback onAccount;
   final VoidCallback onCredits;
   final VoidCallback onReviewIntro;
 
@@ -41,6 +42,7 @@ class ProfileScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 14),
+            option('Minha conta', onAccount),
             option('Minhas notas', () => onOpen(Feature.notes)),
             option('Backup e restauração', () => onOpen(Feature.backup)),
             option('Importar ou ver meu save', () => onOpen(Feature.saveProgress)),
