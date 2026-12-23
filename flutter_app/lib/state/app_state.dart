@@ -12,6 +12,7 @@ import '../data/notes.dart';
 import '../data/progress.dart';
 import '../data/villagers.dart';
 import 'portrait_image.dart';
+import 'device_files.dart';
 import 'storage.dart';
 
 /// Chaves gravadas no aparelho, iguais às da versão web.
@@ -31,10 +32,14 @@ abstract final class StorageKeys {
 
 /// Tudo o que as telas leem e mudam. Cada mudança é gravada na hora.
 class AppState extends ChangeNotifier {
-  AppState(this._storage, this.data);
+  AppState(this._storage, this.data, {this.files = const DeviceFiles()});
 
   final Storage _storage;
   final GameData data;
+  final DeviceFiles files;
+
+  /// Para o backup e o save importado, que gravam direto. Depois de gravar, chame [load].
+  Storage get storage => _storage;
 
   bool introDone = false;
   String farmName = '';
@@ -77,6 +82,7 @@ class AppState extends ChangeNotifier {
       if (season != null && n is int && n >= 1 && n <= daysInSeason) day = GameDay(season, n);
     }
     final save = await readJson(StorageKeys.save);
+    saveFarmName = null;
     if (save case {'save': {'farmName': final String name}} when name.isNotEmpty) saveFarmName = name;
     notes = _list(await readJson(StorageKeys.notes)).map(Note.tryParse).nonNulls.toList();
     learnedRecipes = _list(await readJson(StorageKeys.recipes)).whereType<String>().toSet();

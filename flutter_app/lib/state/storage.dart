@@ -7,6 +7,9 @@ abstract interface class Storage {
   Future<String?> get(String key);
   Future<void> set(String key, String value);
   Future<void> remove(String key);
+
+  /// Tudo o que está guardado (para o backup).
+  Future<Map<String, String>> getAll();
 }
 
 /// Usa o MESMO arquivo do Capacitor Preferences ("CapacitorStorage") e as mesmas chaves da versão web.
@@ -30,6 +33,11 @@ class DeviceStorage implements Storage {
   Future<void> set(String key, String value) => _prefs.setString(key, value);
   @override
   Future<void> remove(String key) => _prefs.remove(key);
+  @override
+  Future<Map<String, String>> getAll() async => {
+    for (final e in (await _prefs.getAll()).entries)
+      if (e.value case final String text) e.key: text,
+  };
 }
 
 class MemoryStorage implements Storage {
@@ -43,4 +51,6 @@ class MemoryStorage implements Storage {
   Future<void> set(String key, String value) async => values[key] = value;
   @override
   Future<void> remove(String key) async => values.remove(key);
+  @override
+  Future<Map<String, String>> getAll() async => {...values};
 }

@@ -7,6 +7,7 @@ import 'data/features.dart';
 import 'data/notes.dart';
 import 'screens/animals_screen.dart';
 import 'screens/buildings_screen.dart';
+import 'screens/backup_screen.dart';
 import 'screens/calendar_screen.dart';
 import 'screens/credits_screen.dart';
 import 'screens/crop_planner_screen.dart';
@@ -21,6 +22,7 @@ import 'screens/pending_screen.dart';
 import 'screens/pets_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/recipes_screen.dart';
+import 'screens/save_progress_screen.dart';
 import 'screens/saved_screen.dart';
 import 'screens/skills_screen.dart';
 import 'screens/villager_screen.dart';
@@ -256,6 +258,8 @@ class _AppRouterState extends State<AppRouter> with WidgetsBindingObserver {
     Feature.pets => const PetsScreen(),
     Feature.buildings => const BuildingsScreen(),
     Feature.notes => NotesScreen(onNote: (n) => _go(NotePage(n))),
+    Feature.saveProgress => const SaveProgressScreen(),
+    Feature.backup => const BackupScreen(),
     _ => null,
   };
 

@@ -56,7 +56,7 @@ void main() {
   });
 
   test('dados e ilustrações são cópias fiéis', () {
-    for (final f in ['villagers', 'crops', 'gifts']) {
+    for (final f in ['villagers', 'crops', 'gifts', 'perfectionLists']) {
       expect(File('assets/dados/$f.json').readAsStringSync(), webFile('data/$f.json'), reason: f);
     }
     for (final f in Directory('assets/icons').listSync().whereType<File>()) {

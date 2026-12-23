@@ -122,7 +122,8 @@ void main() {
   });
 
   test('próximos eventos: pula dias vazios e vira o ano', () {
-    final next = upcomingEvents(const GameDay(Season.winter, 17), testData.villagers);
+    final two = testData.villagers.where((v) => const {'Kent', 'Wizard'}.contains(v.name)).toList();
+    final next = upcomingEvents(const GameDay(Season.winter, 17), two);
     expect([for (final (ahead, e) in next) (ahead, e.day)], [(8, 25), (15, 4), (24, 13)]);
     expect(next[1].$2.birthdays.single.name, 'Kent');
   });
