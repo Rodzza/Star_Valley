@@ -77,6 +77,18 @@ DayEvents eventsOn(Season season, int day, List<Villager> villagers) => DayEvent
   villagers.where((v) => v.season == season && v.day == day).toList(),
 );
 
+/// Próximos dias com algo marcado, depois de [from], com quantos dias faltam.
+List<(int, DayEvents)> upcomingEvents(GameDay from, List<Villager> villagers, {int count = 3}) {
+  final found = <(int, DayEvents)>[];
+  var day = from;
+  for (var ahead = 1; ahead < daysInSeason * Season.values.length && found.length < count; ahead++) {
+    day = day.next;
+    final events = eventsOn(day.season, day.day, villagers);
+    if (!events.isEmpty) found.add((ahead, events));
+  }
+  return found;
+}
+
 /// Todos os dias da estação, em ordem.
 List<DayEvents> seasonEvents(Season season, List<Villager> villagers) => [
   for (var d = 1; d <= daysInSeason; d++) eventsOn(season, d, villagers),

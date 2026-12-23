@@ -23,6 +23,12 @@ void main() {
     await tapText(tester, 'Continuar');
     await tapText(tester, 'Receitas');
     await tapText(tester, 'Continuar');
+    expect(find.text('Seg, 1 de Inverno'), findsOneWidget, reason: 'o dia marcado aparece');
+    expect(find.text('Em 7 dias'), findsOneWidget);
+    expect(find.text('Festival do Gelo'), findsOneWidget);
+    await tapText(tester, 'Continuar');
+    expect(find.text('Onde fica cada coisa'), findsOneWidget);
+    expect(find.text('Pular'), findsNothing);
     await tapText(tester, 'Explorar o app');
     expect(find.text('Bem-vindo!'), findsOneWidget);
     expect(find.text('GIRASSOL'), findsOneWidget);
@@ -33,6 +39,27 @@ void main() {
       'farmName': 'Girassol',
       'interests': ['recipes'],
     });
+  });
+
+  testWidgets('pular guarda o que já foi preenchido', (tester) async {
+    final (state, _) = await pumpApp(tester, stored: {});
+    await tapText(tester, 'Começar');
+    await tester.enterText(find.byType(TextField).first, 'Girassol');
+    await tapText(tester, 'Verão');
+    await tapText(tester, 'Pular');
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(state.introDone, isTrue);
+    expect(state.farmName, 'Girassol');
+    expect(state.day, const GameDay(Season.summer, 1));
+  });
+
+  testWidgets('rever a introdução mantém o que a pessoa já escolheu', (tester) async {
+    final (state, _) = await pumpApp(tester);
+    await tapText(tester, 'Perfil');
+    await tapText(tester, 'Rever a introdução');
+    await tapText(tester, 'Pular');
+    expect(state.farmName, 'Girassol');
+    expect(state.interests, [Interest.gifts]);
   });
 
   testWidgets('voltar do Android nas boas-vindas volta uma tela', (tester) async {
@@ -124,8 +151,14 @@ void main() {
       state.reviewIntro();
       await tester.pumpAndSettle();
       await tapText(tester, 'Começar');
-      await tapText(tester, 'Continuar');
-      await tapText(tester, 'Continuar');
+      tester.view.viewInsets = const FakeViewPadding(bottom: 320); // teclado aberto
+      await tester.pumpAndSettle();
+      expect(tester.getSize(find.byType(SingleChildScrollView)).height, greaterThan(200), reason: 'sobra espaço para digitar');
+      tester.view.resetViewInsets();
+      for (var i = 0; i < 3; i++) {
+        await tapText(tester, 'Continuar');
+      }
+      expect(find.text('Onde fica cada coisa'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

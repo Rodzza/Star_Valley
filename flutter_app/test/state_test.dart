@@ -121,6 +121,12 @@ void main() {
     expect([weekdayOf(1), weekdayOf(7), weekdayOf(28)], ['Seg', 'Dom', 'Dom']);
   });
 
+  test('próximos eventos: pula dias vazios e vira o ano', () {
+    final next = upcomingEvents(const GameDay(Season.winter, 17), testData.villagers);
+    expect([for (final (ahead, e) in next) (ahead, e.day)], [(8, 25), (15, 4), (24, 13)]);
+    expect(next[1].$2.birthdays.single.name, 'Kent');
+  });
+
   test('atalhos sem repetir e busca sem acentos', () {
     expect(shortcutsFor([Interest.calendar, Interest.gifts]), [Feature.calendar, Feature.giftFinder, Feature.villagers]);
     expect(searchFeatures('CONSTRUCOES'), [Feature.buildings]);
