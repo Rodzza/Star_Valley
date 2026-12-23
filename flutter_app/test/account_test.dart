@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -258,6 +259,15 @@ void main() {
     expect(await cloud.isFromHere(date), isFalse);
     await Backup(null, {cloudMarkKey: 'x'}).restore(storage);
     expect(storage.values[cloudMarkKey], isNot('x'));
+  });
+
+  test('a sessão da conta fica fora da cópia automática do Android', () {
+    const app = 'android/app/src/main';
+    final manifest = File('$app/AndroidManifest.xml').readAsStringSync();
+    for (final (attribute, file) in [('dataExtractionRules', 'data_extraction_rules'), ('fullBackupContent', 'backup_rules')]) {
+      expect(manifest, contains('android:$attribute="@xml/$file"'));
+      expect(File('$app/res/xml/$file.xml').readAsStringSync(), contains('<exclude domain="sharedpref" path="FlutterSharedPreferences.xml"/>'));
+    }
   });
 
   group('servidor', () {
