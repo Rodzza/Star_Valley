@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'data/features.dart';
+import 'screens/backup_screen.dart';
 import 'screens/calendar_screen.dart';
 import 'screens/credits_screen.dart';
 import 'screens/explore_screen.dart';
@@ -11,6 +12,7 @@ import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/pending_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/save_progress_screen.dart';
 import 'screens/saved_screen.dart';
 import 'state/app_state.dart';
 import 'theme/palette.dart';
@@ -177,7 +179,12 @@ class _AppRouterState extends State<AppRouter> {
           onTap: () => state.toggleFeature(feature),
         ),
       ),
-      if (feature == Feature.calendar) const Panel(children: [CalendarScreen()]) else PendingScreen(title: feature.title),
+      switch (feature) {
+        Feature.calendar => const Panel(children: [CalendarScreen()]),
+        Feature.saveProgress => const Panel(children: [SaveProgressScreen()]),
+        Feature.backup => const Panel(children: [BackupScreen()]),
+        _ => PendingScreen(title: feature.title),
+      },
     ],
   };
 

@@ -6,6 +6,9 @@ import 'package:shared_preferences_android/shared_preferences_android.dart';
 abstract interface class Storage {
   Future<String?> get(String key);
   Future<void> set(String key, String value);
+
+  /// Tudo o que está guardado (para o backup).
+  Future<Map<String, String>> getAll();
 }
 
 /// Usa o MESMO arquivo do Capacitor Preferences ("CapacitorStorage") e as mesmas chaves da versão web.
@@ -27,6 +30,11 @@ class DeviceStorage implements Storage {
   Future<String?> get(String key) => _prefs.getString(key);
   @override
   Future<void> set(String key, String value) => _prefs.setString(key, value);
+  @override
+  Future<Map<String, String>> getAll() async => {
+    for (final e in (await _prefs.getAll()).entries)
+      if (e.value case final String text) e.key: text,
+  };
 }
 
 class MemoryStorage implements Storage {
@@ -38,4 +46,6 @@ class MemoryStorage implements Storage {
   Future<String?> get(String key) async => values[key];
   @override
   Future<void> set(String key, String value) async => values[key] = value;
+  @override
+  Future<Map<String, String>> getAll() async => {...values};
 }
