@@ -38,6 +38,8 @@ abstract final class Palette {
   static const posterGreen = [Color(0xFF9BE06A), Color(0xFF207A2B)];
   static const posterGold = [Color(0xFFFFE39E), Color(0xFFF29A3A)];
 
+  static const bar = [Color(0xFF8CCF5A), Color(0xFF4C9A2A)];
+
   static const slot = Color(0xFFCDEEB5);
   static const slotBorder = Color(0x596B3417);
   static const favorite = Color(0xFFF4B400);
