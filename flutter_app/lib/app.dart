@@ -4,16 +4,29 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'data/features.dart';
+import 'data/notes.dart';
+import 'screens/animals_screen.dart';
+import 'screens/buildings_screen.dart';
 import 'screens/backup_screen.dart';
 import 'screens/calendar_screen.dart';
 import 'screens/credits_screen.dart';
+import 'screens/crop_planner_screen.dart';
 import 'screens/explore_screen.dart';
+import 'screens/gift_finder_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/item_screen.dart';
+import 'screens/note_editor_screen.dart';
+import 'screens/notes_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/pending_screen.dart';
+import 'screens/pets_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/recipes_screen.dart';
 import 'screens/save_progress_screen.dart';
 import 'screens/saved_screen.dart';
+import 'screens/skills_screen.dart';
+import 'screens/villager_screen.dart';
+import 'screens/villagers_screen.dart';
 import 'state/app_state.dart';
 import 'theme/palette.dart';
 import 'theme/styles.dart';
@@ -33,14 +46,9 @@ class StardewNotesApp extends StatelessWidget {
       title: 'Stardew Notes',
       debugShowCheckedModeBanner: false,
       theme: appTheme(),
-      home: const AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle(
-          statusBarColor: Color(0x00000000),
-          statusBarIconBrightness: Brightness.dark,
-          systemNavigationBarColor: Color(0x00000000),
-          systemNavigationBarIconBrightness: Brightness.light,
-        ),
-        child: Scaffold(body: ValleyBackground(child: AppRouter())),
+      home: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: systemBars(darkBackground: false),
+        child: const Scaffold(body: ValleyBackground(child: AppRouter())),
       ),
     ),
   );
@@ -64,10 +72,20 @@ class CreditsPage extends AppPage {
   const CreditsPage();
 }
 
-/// Retrato tocado em Salvos: a tela de Moradores ainda não foi portada.
 class VillagerPage extends AppPage {
   const VillagerPage(this.name);
   final String name;
+}
+
+/// Quem gosta de um item (nome em inglês, como na wiki).
+class ItemPage extends AppPage {
+  const ItemPage(this.name);
+  final String name;
+}
+
+class NotePage extends AppPage {
+  const NotePage(this.note);
+  final Note note;
 }
 
 /// Pilha de telas. Abas trocam o topo; telas abertas por cima empilham. Início zera a pilha.
@@ -90,15 +108,31 @@ class AppRouter extends StatefulWidget {
   State<AppRouter> createState() => _AppRouterState();
 }
 
-class _AppRouterState extends State<AppRouter> {
+class _AppRouterState extends State<AppRouter> with WidgetsBindingObserver {
   static const _home = TabPage(AppTab.home);
 
   List<AppPage> _stack = const [_home];
   final _intro = GlobalKey<OnboardingScreenState>();
   Timer? _exitTimer;
 
+  /// Com o teclado aberto, a barra de abas sai da frente do texto.
+  bool _keyboard = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeMetrics() {
+    final open = View.of(context).viewInsets.bottom > 0;
+    if (open != _keyboard) setState(() => _keyboard = open);
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _exitTimer?.cancel();
     super.dispose();
   }
@@ -133,16 +167,28 @@ class _AppRouterState extends State<AppRouter> {
       child: Stack(
         children: [
           if (state.introDone) ...[
-            Positioned.fill(child: _PageScroll(key: ObjectKey(page), children: _content(state, page))),
-            Positioned(
-              left: 14,
-              right: 14,
-              bottom: 14 + MediaQuery.paddingOf(context).bottom,
-              child: Center(
-                heightFactor: 1,
-                child: ValleyTabBar(current: page is TabPage ? page.tab : null, onGo: (t) => _go(TabPage(t))),
+            // As telas de baixo ficam guardadas: ao voltar, a rolagem, a busca e os filtros continuam iguais.
+            for (final (i, p) in _stack.indexed)
+              Positioned.fill(
+                key: ValueKey((i, p)),
+                child: Offstage(
+                  offstage: i != _stack.length - 1,
+                  child: TickerMode(
+                    enabled: i == _stack.length - 1,
+                    child: ExcludeFocus(excluding: i != _stack.length - 1, child: _page(state, p)),
+                  ),
+                ),
               ),
-            ),
+            if (!_keyboard)
+              Positioned(
+                left: 14,
+                right: 14,
+                bottom: 14 + MediaQuery.paddingOf(context).bottom,
+                child: Center(
+                  heightFactor: 1,
+                  child: ValleyTabBar(current: page is TabPage ? page.tab : null, onGo: (t) => _go(TabPage(t))),
+                ),
+              ),
           ] else
             Positioned.fill(
               child: OnboardingScreen(key: _intro, onFinish: () => setState(() => _stack = const [_home])),
@@ -158,10 +204,21 @@ class _AppRouterState extends State<AppRouter> {
     );
   }
 
+  void _openVillager(String name) => _go(VillagerPage(name));
+  void _openItem(String name) => _go(ItemPage(name));
+
+  Widget _page(AppState state, AppPage page) {
+    final villager = page is VillagerPage ? state.data.villager(page.name) : null;
+    if (villager == null) return _PageScroll(children: _content(state, page));
+    return SingleChildScrollView(
+      child: VillagerScreen(villager: villager, onBack: _back, onVillager: _openVillager, onItem: _openItem),
+    );
+  }
+
   List<Widget> _content(AppState state, AppPage page) => switch (page) {
     TabPage(tab: AppTab.home) => [HomeScreen(onOpen: _open)],
     TabPage(tab: AppTab.explore) => [ExploreScreen(onOpen: _open)],
-    TabPage(tab: AppTab.saved) => [SavedScreen(onOpen: _open, onVillager: (v) => _go(VillagerPage(v)))],
+    TabPage(tab: AppTab.saved) => [SavedScreen(onOpen: _open, onVillager: _openVillager)],
     TabPage(tab: AppTab.profile) => [
       ProfileScreen(
         onOpen: _open,
@@ -170,36 +227,54 @@ class _AppRouterState extends State<AppRouter> {
       ),
     ],
     CreditsPage() => [_bar(), const Panel(children: [CreditsScreen()])],
+    // Só chega aqui um nome salvo que não existe nos dados.
     VillagerPage(:final name) => [_bar(), PendingScreen(title: name)],
+    ItemPage(:final name) => [_bar(), Panel(children: [ItemScreen(name: name, onVillager: _openVillager)])],
+    NotePage(:final note) => [
+      _bar(text: 'Salvar e voltar'),
+      Panel(children: [NoteEditorScreen(note: note, onClose: _back)]),
+    ],
     FeaturePage(:final feature) => [
       _bar(
-        FavoriteButton(
+        trailing: FavoriteButton(
           on: state.favoriteFeatures.contains(feature),
           label: feature.title,
           onTap: () => state.toggleFeature(feature),
         ),
       ),
-      switch (feature) {
-        Feature.calendar => const Panel(children: [CalendarScreen()]),
-        Feature.saveProgress => const Panel(children: [SaveProgressScreen()]),
-        Feature.backup => const Panel(children: [BackupScreen()]),
-        _ => PendingScreen(title: feature.title),
-      },
+      if (_feature(feature) case final screen?) Panel(children: [screen]) else PendingScreen(title: feature.title),
     ],
   };
 
-  Widget _bar([Widget? trailing]) => Padding(
+  /// Nulo = ainda não portada.
+  Widget? _feature(Feature feature) => switch (feature) {
+    Feature.calendar => const CalendarScreen(),
+    Feature.villagers => VillagersScreen(onVillager: _openVillager),
+    Feature.giftFinder => const GiftFinderScreen(),
+    Feature.cropPlanner => const CropPlannerScreen(),
+    Feature.recipes => const RecipesScreen(),
+    Feature.skills => const SkillsScreen(),
+    Feature.animals => const AnimalsScreen(),
+    Feature.pets => const PetsScreen(),
+    Feature.buildings => const BuildingsScreen(),
+    Feature.notes => NotesScreen(onNote: (n) => _go(NotePage(n))),
+    Feature.saveProgress => const SaveProgressScreen(),
+    Feature.backup => const BackupScreen(),
+    _ => null,
+  };
+
+  Widget _bar({Widget? trailing, String text = 'Voltar'}) => Padding(
     padding: const EdgeInsets.only(top: 4, bottom: 8),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [BackPill(onTap: _back), ?trailing],
+      children: [BackPill(onTap: _back, text: text), ?trailing],
     ),
   );
 }
 
 /// Página que rola, com as margens do app e espaço para a barra flutuante.
 class _PageScroll extends StatelessWidget {
-  const _PageScroll({super.key, required this.children});
+  const _PageScroll({required this.children});
 
   final List<Widget> children;
 

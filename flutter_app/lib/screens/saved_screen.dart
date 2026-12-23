@@ -5,6 +5,7 @@ import '../data/villagers.dart';
 import '../state/app_state.dart';
 import '../theme/palette.dart';
 import '../theme/styles.dart';
+import '../ui/cards.dart';
 import '../ui/components.dart';
 import '../ui/feature_list.dart';
 import '../ui/portrait.dart';
@@ -34,17 +35,7 @@ class SavedScreen extends StatelessWidget {
           ),
         if (villagers.isNotEmpty) ...[
           const SectionTitle('Moradores'),
-          LayoutBuilder(
-            builder: (_, box) {
-              final columns = ((box.maxWidth + 10) / 94).floor().clamp(1, 6);
-              final width = (box.maxWidth - 10 * (columns - 1)) / columns;
-              return Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: [for (final v in villagers) SizedBox(width: width, child: _VillagerCard(v, () => onVillager(v)))],
-              );
-            },
-          ),
+          AutoGrid(children: [for (final v in villagers) _VillagerCard(v, () => onVillager(v))]),
         ],
         if (features.isNotEmpty) ...[
           const SectionTitle('Funções'),

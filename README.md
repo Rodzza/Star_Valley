@@ -77,9 +77,10 @@ O jeito mais simples de testar no celular é baixar o `StardewNotes-teste.apk` n
 
 O visual está sendo refeito em Flutter na pasta `flutter_app/`, com as mesmas cores, fontes, ícones e textos. O app em React continua sendo o oficial até todas as telas serem portadas.
 
-- **Prontas:** boas-vindas, Início, Explorar, Salvos, Perfil, Calendário e Sobre. As outras avisam que ainda não chegaram.
+- **Prontas:** boas-vindas, Início, Explorar, Salvos, Perfil, Calendário, Sobre, Moradores (com a página de cada item e os retratos da galeria), Presente certo, Planejador de plantio, Receitas, Habilidades, Animais, Pets, Projetos e construções e Minhas notas. As outras avisam que ainda não chegaram.
 - **Teste:** o release `teste-flutter` traz o `StardewNotes-flutter-teste.apk`, que instala ao lado do app atual.
 - **Paridade:** `flutter_app/test/parity_test.dart` falha se cores, funções, festivais, ícones ou dados se afastarem de `src/`. Ao mudar um JSON ou uma ilustração em `src/`, copie também para `flutter_app/assets/`.
+- **Textos e tabelas em TypeScript** (receitas, habilidades, animais, pets, construções, traduções): o Flutter lê `flutter_app/assets/dados/catalogo.json`, gerado por `npx tsx tools/exportFlutterData.ts`. Um teste do Vitest falha se ele ficar desatualizado.
 
 ```bash
 cd flutter_app && flutter pub get && flutter test

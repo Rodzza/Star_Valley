@@ -7,15 +7,9 @@ import 'package:stardew_notes/data/calendar.dart';
 import 'package:stardew_notes/data/features.dart';
 import 'package:stardew_notes/screens/credits_screen.dart';
 import 'package:stardew_notes/screens/home_screen.dart';
+import 'package:stardew_notes/ui/components.dart';
 
 import 'helpers.dart';
-
-Future<void> tapText(WidgetTester tester, String text) async {
-  await tester.ensureVisible(find.text(text).last);
-  await tester.pumpAndSettle();
-  await tester.tap(find.text(text).last);
-  await tester.pumpAndSettle();
-}
 
 void main() {
   testWidgets('boas-vindas: preenche tudo e chega ao Início com os atalhos', (tester) async {
@@ -68,6 +62,28 @@ void main() {
     expect(state.farmName, 'Girassol');
     expect(state.interests, [Interest.gifts]);
   });
+
+  for (final scale in [1.0, 2.0]) {
+    testWidgets('atalhos do Início: três colunas iguais, com fonte $scale', (tester) async {
+      final interests = [for (final i in Interest.values) i.name];
+      final (state, _) = await pumpApp(
+        tester,
+        stored: {'onboarding-v1': jsonEncode({'done': true, 'farmName': 'Girassol', 'interests': interests})},
+        textScale: scale,
+      );
+      final chips = find.byType(AppChip);
+      final shortcuts = shortcutsFor(state.interests);
+      expect(chips, findsNWidgets(shortcuts.length));
+      final boxes = [for (var i = 0; i < shortcuts.length; i++) tester.getRect(chips.at(i))];
+      for (final (i, box) in boxes.indexed) {
+        expect(box.width, closeTo(boxes.first.width, 0.1));
+        expect(box.left, closeTo(boxes[i % 3].left, 0.1));
+        expect(box.top, boxes[i - i % 3].top);
+        expect(box.height, greaterThanOrEqualTo(44));
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('voltar do Android nas boas-vindas volta uma tela', (tester) async {
     await pumpApp(tester, stored: {});

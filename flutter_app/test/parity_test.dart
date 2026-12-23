@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stardew_notes/data/calendar.dart';
 import 'package:stardew_notes/data/features.dart';
 import 'package:stardew_notes/data/game_data.dart';
+import 'package:stardew_notes/theme/game_colors.dart';
 import 'package:stardew_notes/theme/palette.dart';
 import 'package:stardew_notes/ui/pixel_icon.dart';
 import 'package:stardew_notes/ui/portrait.dart';
@@ -36,7 +37,7 @@ void main() {
   });
 
   test('todo texto tem contraste de pelo menos 4,5:1', () {
-    for (final (name, fg, bg) in Palette.textPairs) {
+    for (final (name, fg, bg) in [...Palette.textPairs, ...gameTextPairs]) {
       expect(contrastRatio(fg, bg), greaterThanOrEqualTo(4.5), reason: name);
     }
   });
@@ -68,6 +69,10 @@ void main() {
     expect(data.villagers.length, greaterThan(30));
     expect(data.cropSources, isNotEmpty);
     expect(data.giftSources.first.name, 'Gifts (gostos universais)');
+    expect((data.catalog.recipes.length, data.catalog.buildings.length, data.catalog.skills.length), (81, 28, 5));
+    for (final v in data.gifts.villagers) {
+      expect(data.villager(v.name), isNotNull, reason: v.name);
+    }
   });
 
   test('ícones em grade 12x12, iguais aos da versão web', () {

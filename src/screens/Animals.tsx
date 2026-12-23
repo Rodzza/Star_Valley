@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ANIMALS, goldPerDay, type AnimalHome } from '../data/animals';
+import { ANIMALS, STRATEGIES, goldPerDay, type AnimalHome } from '../data/animals';
 
 const gold = (n: number) => `${Math.round(n).toLocaleString('pt-BR')}g`;
 
@@ -8,41 +8,6 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: 'all', label: 'Todos' },
   { id: 'coop', label: '🐔 Galinheiro' },
   { id: 'barn', label: '🐄 Estábulo' },
-];
-
-const STRATEGIES: { title: string; text: string }[] = [
-  {
-    title: '🐖 Porcos são os campeões',
-    text: 'Cada trufa vale 625g e vira Óleo de Trufa (1.065g). Com a profissão Botânico (Coleta), toda trufa sai com qualidade irídio e vale o dobro (1.250g), mais que o Óleo de Trufa sem a profissão Artesão. Solte os porcos todo dia de sol fora do inverno.',
-  },
-  {
-    title: '🧀 Transforme quase tudo',
-    text: 'Ovo vira maionese, leite vira queijo, lã vira tecido. O produto artesanal vale muito mais que o original. Tenha uma máquina por animal, ou quase, para não acumular.',
-  },
-  {
-    title: '🎓 Escolha Lavrador e depois Artesão',
-    text: 'Pecuarista dá +20% só no produto cru. Se você processa, o caminho é Lavrador (nível 5 de Cultivo) e Artesão (nível 10): +40% em maionese, queijo, tecido e óleo.',
-  },
-  {
-    title: '🍷 Envelheça o queijo no porão',
-    text: 'Com a 3ª reforma da casa, coloque queijo e queijo de cabra em barris no porão. O queijo chega à qualidade irídio e vale o dobro.',
-  },
-  {
-    title: '❤️ Amizade dá ovo e leite grandes',
-    text: 'Faça carinho todo dia, deixe sair nos dias de sol e mantenha feno no comedouro. Animais felizes dão produtos grandes e de qualidade melhor; patos e coelhos só soltam pena e pé de coelho com amizade alta.',
-  },
-  {
-    title: '🦆 Pato e coelho para o Centro Comunitário',
-    text: 'Pena de Pato e Pé de Coelho são raros e valem muito. Vale guardar alguns para pacotes e presentes antes de vender.',
-  },
-  {
-    title: '🌾 Feno de graça',
-    text: 'Construa um Silo e corte grama com a foice: o feno vai direto para lá. Plante grama (Semente de Grama) perto do estábulo para os animais comerem no pasto e economizar feno.',
-  },
-  {
-    title: '🧺 Deixe o trabalho com as máquinas',
-    text: 'O Coletor Automático (Marnie) junta os produtos do galinheiro e do estábulo sozinho, e as versões Deluxe põem o feno sozinhas. Com a Maestria de Cultivo, Biscoitos Dourados de Animais dobram a produção de um animal para sempre.',
-  },
 ];
 
 export function Animals() {

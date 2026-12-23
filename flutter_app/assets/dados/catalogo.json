@@ -1,0 +1,5083 @@
+{
+ "items": {
+  "'Jade Hills'": {
+   "label": "Quadro \"Colinas de Jade\"",
+   "emoji": "💎"
+  },
+  "Acorn": {
+   "label": "Bolota",
+   "emoji": "🥕"
+  },
+  "Aerinite": {
+   "label": "Aerinita",
+   "emoji": "🥕"
+  },
+  "Alamite": {
+   "label": "Alamita",
+   "emoji": "🥕"
+  },
+  "Albacore": {
+   "label": "Albacora",
+   "emoji": "🥕"
+  },
+  "Algae Soup": {
+   "label": "Sopa de Algas",
+   "emoji": "🍲"
+  },
+  "Amaranth": {
+   "label": "Amaranto",
+   "emoji": "🥕"
+  },
+  "Amethyst": {
+   "label": "Ametista",
+   "emoji": "💎"
+  },
+  "Anchovy": {
+   "label": "Anchova",
+   "emoji": "🥕"
+  },
+  "Ancient Drum": {
+   "label": "Tambor Antigo",
+   "emoji": "🥕"
+  },
+  "Ancient Sword": {
+   "label": "Espada Antiga",
+   "emoji": "🗝️"
+  },
+  "Any Fish": {
+   "label": "Qualquer peixe",
+   "emoji": "🐟"
+  },
+  "Apple": {
+   "label": "Maçã",
+   "emoji": "🍎"
+  },
+  "Apricot": {
+   "label": "Damasco",
+   "emoji": "🥕"
+  },
+  "Aquamarine": {
+   "label": "Água-marinha",
+   "emoji": "💎"
+  },
+  "Artichoke": {
+   "label": "Alcachofra",
+   "emoji": "🥕"
+  },
+  "Artichoke Dip": {
+   "label": "Patê de Alcachofra",
+   "emoji": "🍲"
+  },
+  "Autumn's Bounty": {
+   "label": "Fartura do Outono",
+   "emoji": "🍲"
+  },
+  "Bait": {
+   "label": "Isca",
+   "emoji": "🥕"
+  },
+  "Baked Fish": {
+   "label": "Peixe Assado",
+   "emoji": "🍲"
+  },
+  "Banana": {
+   "label": "Banana",
+   "emoji": "🥕"
+  },
+  "Banana Pudding": {
+   "label": "Pudim de Banana",
+   "emoji": "🍰"
+  },
+  "Baryte": {
+   "label": "Barita",
+   "emoji": "🥕"
+  },
+  "Basilisk Paw": {
+   "label": "Pata de Basilisco",
+   "emoji": "🗝️"
+  },
+  "Bat Wing": {
+   "label": "Asa de Morcego",
+   "emoji": "🥕"
+  },
+  "Battery Pack": {
+   "label": "Bateria",
+   "emoji": "🗝️"
+  },
+  "Bean Hotpot": {
+   "label": "Ensopado de Feijão",
+   "emoji": "🍲"
+  },
+  "Beer": {
+   "label": "Cerveja",
+   "emoji": "🍷"
+  },
+  "Beet": {
+   "label": "Beterraba",
+   "emoji": "🥕"
+  },
+  "Beets": {
+   "label": "Beterraba",
+   "emoji": "🥕"
+  },
+  "Blackberry": {
+   "label": "Amora",
+   "emoji": "🫐"
+  },
+  "Blackberry Cobbler": {
+   "label": "Torta de Amora",
+   "emoji": "🍰"
+  },
+  "Blue Grass Starter": {
+   "label": "Blue Grass Starter",
+   "emoji": "🍰"
+  },
+  "Blue Jazz": {
+   "label": "Jazz Azul",
+   "emoji": "🌸"
+  },
+  "Blueberry": {
+   "label": "Mirtilo",
+   "emoji": "🫐"
+  },
+  "Blueberry Tart": {
+   "label": "Torta de Mirtilo",
+   "emoji": "🍰"
+  },
+  "Bok Choy": {
+   "label": "Acelga Chinesa",
+   "emoji": "🥕"
+  },
+  "Bomb": {
+   "label": "Bomba",
+   "emoji": "🥕"
+  },
+  "Bone Flute": {
+   "label": "Flauta de Osso",
+   "emoji": "🗝️"
+  },
+  "Bread": {
+   "label": "Pão",
+   "emoji": "🥕"
+  },
+  "Bream": {
+   "label": "Brema",
+   "emoji": "🥕"
+  },
+  "Broken Glasses": {
+   "label": "Óculos Quebrados",
+   "emoji": "🥕"
+  },
+  "Bruschetta": {
+   "label": "Bruschetta",
+   "emoji": "🍲"
+  },
+  "Budget TV": {
+   "label": "TV Barata",
+   "emoji": "🥕"
+  },
+  "Bug Meat": {
+   "label": "Carne de Inseto",
+   "emoji": "🥕"
+  },
+  "Bug Steak": {
+   "label": "Bug Steak",
+   "emoji": "🥕"
+  },
+  "Bullhead": {
+   "label": "Bagre-cabeçudo",
+   "emoji": "🥕"
+  },
+  "Butterfly Powder": {
+   "label": "Butterfly Powder",
+   "emoji": "🥕"
+  },
+  "Cactus Fruit": {
+   "label": "Fruta de Cacto",
+   "emoji": "🥕"
+  },
+  "Calcite": {
+   "label": "Calcita",
+   "emoji": "🥕"
+  },
+  "Carp": {
+   "label": "Carpa",
+   "emoji": "🥕"
+  },
+  "Carp Surprise": {
+   "label": "Surpresa de Carpa",
+   "emoji": "🍲"
+  },
+  "Carrot": {
+   "label": "Cenoura",
+   "emoji": "🥕"
+  },
+  "Catfish": {
+   "label": "Bagre",
+   "emoji": "🐟"
+  },
+  "Cauliflower": {
+   "label": "Couve-flor",
+   "emoji": "🥕"
+  },
+  "Cave Carrot": {
+   "label": "Cenoura da Caverna",
+   "emoji": "🥕"
+  },
+  "Celestine": {
+   "label": "Celestina",
+   "emoji": "🥕"
+  },
+  "Chanterelle": {
+   "label": "Cantarelo",
+   "emoji": "🍄"
+  },
+  "Cheese": {
+   "label": "Queijo",
+   "emoji": "🧀"
+  },
+  "Cheese Cauliflower": {
+   "label": "Couve-flor com Queijo",
+   "emoji": "🧺"
+  },
+  "Cherry": {
+   "label": "Cereja",
+   "emoji": "🍒"
+  },
+  "Cherry Bomb": {
+   "label": "Bomba Cereja",
+   "emoji": "🥕"
+  },
+  "Chewing Stick": {
+   "label": "Graveto de Mastigar",
+   "emoji": "🥕"
+  },
+  "Chocolate Cake": {
+   "label": "Bolo de Chocolate",
+   "emoji": "🍷"
+  },
+  "Chowder": {
+   "label": "Sopa de Mariscos",
+   "emoji": "🍲"
+  },
+  "Chub": {
+   "label": "Escalo",
+   "emoji": "🥕"
+  },
+  "Clam": {
+   "label": "Amêijoa",
+   "emoji": "🥕"
+  },
+  "Clay": {
+   "label": "Argila",
+   "emoji": "🥕"
+  },
+  "Cloth": {
+   "label": "Tecido",
+   "emoji": "🧺"
+  },
+  "Coal": {
+   "label": "Carvão",
+   "emoji": "🥕"
+  },
+  "Cockle": {
+   "label": "Berbigão",
+   "emoji": "🥕"
+  },
+  "Coconut": {
+   "label": "Coco",
+   "emoji": "🥥"
+  },
+  "Coffee": {
+   "label": "Café",
+   "emoji": "🍷"
+  },
+  "Coleslaw": {
+   "label": "Salada de Repolho",
+   "emoji": "🥗"
+  },
+  "Combat Quarterly": {
+   "label": "Revista Combate Trimestral",
+   "emoji": "🗝️"
+  },
+  "Common Mushroom": {
+   "label": "Cogumelo Comum",
+   "emoji": "🍄"
+  },
+  "Complete Breakfast": {
+   "label": "Café da Manhã Completo",
+   "emoji": "🍲"
+  },
+  "Cookie": {
+   "label": "Biscoito",
+   "emoji": "🍰"
+  },
+  "Cookies": {
+   "label": "Biscoito",
+   "emoji": "🍰"
+  },
+  "Cookout Kit": {
+   "label": "Cookout Kit",
+   "emoji": "🥕"
+  },
+  "Copper Bar": {
+   "label": "Barra de Cobre",
+   "emoji": "🗝️"
+  },
+  "Copper Ore": {
+   "label": "Minério de Cobre",
+   "emoji": "🥕"
+  },
+  "Coral": {
+   "label": "Coral",
+   "emoji": "🐟"
+  },
+  "Corn": {
+   "label": "Milho",
+   "emoji": "🌽"
+  },
+  "Crab": {
+   "label": "Caranguejo",
+   "emoji": "🥕"
+  },
+  "Crab Cakes": {
+   "label": "Bolinho de Siri",
+   "emoji": "🍰"
+  },
+  "Crab Pot": {
+   "label": "Crab Pot",
+   "emoji": "🥕"
+  },
+  "Cranberries": {
+   "label": "Oxicocos",
+   "emoji": "🥕"
+  },
+  "Cranberry": {
+   "label": "Oxicoco",
+   "emoji": "🫐"
+  },
+  "Cranberry Candy": {
+   "label": "Bala de Oxicoco",
+   "emoji": "🍰"
+  },
+  "Cranberry Sauce": {
+   "label": "Molho de Oxicoco",
+   "emoji": "🥕"
+  },
+  "Crayfish": {
+   "label": "Lagostim",
+   "emoji": "🐟"
+  },
+  "Crispy Bass": {
+   "label": "Robalo Crocante",
+   "emoji": "🍲"
+  },
+  "Crocus": {
+   "label": "Açafrão",
+   "emoji": "🌸"
+  },
+  "Crystal Fruit": {
+   "label": "Fruta de Cristal",
+   "emoji": "💎"
+  },
+  "Daffodil": {
+   "label": "Narciso",
+   "emoji": "🌸"
+  },
+  "Dandelion": {
+   "label": "Dente-de-leão",
+   "emoji": "🌸"
+  },
+  "Decorative Bowl": {
+   "label": "Tigela Decorativa",
+   "emoji": "🥕"
+  },
+  "Diamond": {
+   "label": "Diamante",
+   "emoji": "💎"
+  },
+  "Dish O' The Sea": {
+   "label": "Prato do Mar",
+   "emoji": "🍲"
+  },
+  "Dolomite": {
+   "label": "Dolomita",
+   "emoji": "🥕"
+  },
+  "Dragon Tooth": {
+   "label": "Dente de Dragão",
+   "emoji": "🗝️"
+  },
+  "Dried Starfish": {
+   "label": "Estrela-do-mar Seca",
+   "emoji": "🐟"
+  },
+  "Driftwood": {
+   "label": "Madeira Flutuante",
+   "emoji": "🪵"
+  },
+  "Drum Block": {
+   "label": "Drum Block",
+   "emoji": "🥕"
+  },
+  "Duck Feather": {
+   "label": "Pena de Pato",
+   "emoji": "🧺"
+  },
+  "Duck Mayonnaise": {
+   "label": "Maionese de Pato",
+   "emoji": "🧺"
+  },
+  "Dwarf Gadget": {
+   "label": "Engenhoca Anã",
+   "emoji": "🗝️"
+  },
+  "Dwarf Scroll": {
+   "label": "Pergaminho Anão I",
+   "emoji": "🗝️"
+  },
+  "Dwarf Scroll I": {
+   "label": "Pergaminho Anão I",
+   "emoji": "🗝️"
+  },
+  "Dwarf Scroll II": {
+   "label": "Pergaminho Anão II",
+   "emoji": "🗝️"
+  },
+  "Dwarf Scroll III": {
+   "label": "Pergaminho Anão III",
+   "emoji": "🗝️"
+  },
+  "Dwarf scrolls 1-4": {
+   "label": "Pergaminhos Anões I a IV",
+   "emoji": "🗝️"
+  },
+  "Dwarvish Helm": {
+   "label": "Elmo Anão",
+   "emoji": "🗝️"
+  },
+  "Earth Crystal": {
+   "label": "Cristal da Terra",
+   "emoji": "💎"
+  },
+  "Eel": {
+   "label": "Enguia",
+   "emoji": "🐟"
+  },
+  "Egg": {
+   "label": "Ovo",
+   "emoji": "🥚"
+  },
+  "Eggplant": {
+   "label": "Berinjela",
+   "emoji": "🍆"
+  },
+  "Eggplant Parmesan": {
+   "label": "Berinjela à Parmegiana",
+   "emoji": "🍲"
+  },
+  "Emerald": {
+   "label": "Esmeralda",
+   "emoji": "💎"
+  },
+  "Energy Tonic": {
+   "label": "Energy Tonic",
+   "emoji": "🥕"
+  },
+  "Error Item": {
+   "label": "Error Item",
+   "emoji": "🥕"
+  },
+  "Escargot": {
+   "label": "Escargô",
+   "emoji": "🍲"
+  },
+  "Esperite": {
+   "label": "Esperita",
+   "emoji": "🥕"
+  },
+  "Explosive Ammo": {
+   "label": "Explosive Ammo",
+   "emoji": "🥕"
+  },
+  "Fairy Dust": {
+   "label": "Fairy Dust",
+   "emoji": "🥕"
+  },
+  "Fairy Rose": {
+   "label": "Rosa das Fadas",
+   "emoji": "🌸"
+  },
+  "fairy stone": {
+   "label": "Pedra de Fada",
+   "emoji": "🥕"
+  },
+  "Fairy Stone": {
+   "label": "Pedra de Fada",
+   "emoji": "🥕"
+  },
+  "Farmer's Lunch": {
+   "label": "Almoço do Fazendeiro",
+   "emoji": "🍲"
+  },
+  "Fiber": {
+   "label": "Fibra",
+   "emoji": "🥕"
+  },
+  "Fiddlehead Fern": {
+   "label": "Broto de Samambaia",
+   "emoji": "🥕"
+  },
+  "Fiddlehead Risotto": {
+   "label": "Risoto de Samambaia",
+   "emoji": "🍲"
+  },
+  "Field Snack": {
+   "label": "Lanche de Campo",
+   "emoji": "🥕"
+  },
+  "Fire Opal": {
+   "label": "Opala de Fogo",
+   "emoji": "🥕"
+  },
+  "Fire Quartz": {
+   "label": "Quartzo de Fogo",
+   "emoji": "💎"
+  },
+  "Fish Stew": {
+   "label": "Ensopado de Peixe",
+   "emoji": "🍲"
+  },
+  "Fish Taco": {
+   "label": "Taco de Peixe",
+   "emoji": "🍲"
+  },
+  "Flounder": {
+   "label": "Linguado",
+   "emoji": "🥕"
+  },
+  "Flute Block": {
+   "label": "Flute Block",
+   "emoji": "🗝️"
+  },
+  "Fried Calamari": {
+   "label": "Lula Frita",
+   "emoji": "🍲"
+  },
+  "Fried Eel": {
+   "label": "Enguia Frita",
+   "emoji": "🍲"
+  },
+  "Fried Egg": {
+   "label": "Ovo Frito",
+   "emoji": "🥚"
+  },
+  "Fried Mushroom": {
+   "label": "Cogumelo Frito",
+   "emoji": "🍲"
+  },
+  "Frog Egg": {
+   "label": "Ovo de Sapo",
+   "emoji": "🥚"
+  },
+  "Frozen Geode": {
+   "label": "Geodo Congelado",
+   "emoji": "💎"
+  },
+  "Frozen Tear": {
+   "label": "Lágrima Congelada",
+   "emoji": "💎"
+  },
+  "Fruit Salad": {
+   "label": "Salada de Frutas",
+   "emoji": "🥗"
+  },
+  "Furnace": {
+   "label": "Fornalha",
+   "emoji": "🥕"
+  },
+  "Garlic": {
+   "label": "Alho",
+   "emoji": "🥕"
+  },
+  "Geminite": {
+   "label": "Geminita",
+   "emoji": "🥕"
+  },
+  "Geode": {
+   "label": "Geodo",
+   "emoji": "💎"
+  },
+  "Ghost Crystal": {
+   "label": "Cristal Fantasma",
+   "emoji": "💎"
+  },
+  "Ginger": {
+   "label": "Gengibre",
+   "emoji": "🥕"
+  },
+  "Ginger Ale": {
+   "label": "Ginger Ale",
+   "emoji": "🍷"
+  },
+  "Glass Shards": {
+   "label": "Cacos de Vidro",
+   "emoji": "💎"
+  },
+  "Glazed Yams": {
+   "label": "Inhame Glaceado",
+   "emoji": "🍲"
+  },
+  "Goat Cheese": {
+   "label": "Queijo de Cabra",
+   "emoji": "🧀"
+  },
+  "Goat Milk": {
+   "label": "Leite de Cabra",
+   "emoji": "🧺"
+  },
+  "Gold": {
+   "label": "Ouro",
+   "emoji": "🥕"
+  },
+  "Gold Bar": {
+   "label": "Barra de Ouro",
+   "emoji": "🗝️"
+  },
+  "Gold Ore": {
+   "label": "Minério de Ouro",
+   "emoji": "🥕"
+  },
+  "Golden Pumpkin": {
+   "label": "Abóbora Dourada",
+   "emoji": "🎃"
+  },
+  "Golden Tag": {
+   "label": "Golden Tag",
+   "emoji": "🥕"
+  },
+  "Granite": {
+   "label": "Granito",
+   "emoji": "🥕"
+  },
+  "Grape": {
+   "label": "Uva",
+   "emoji": "🍇"
+  },
+  "Grapes": {
+   "label": "Uva",
+   "emoji": "🍇"
+  },
+  "Grass Starter": {
+   "label": "Semente de Grama",
+   "emoji": "🍰"
+  },
+  "Green Algae": {
+   "label": "Alga Verde",
+   "emoji": "🥕"
+  },
+  "Green Bean": {
+   "label": "Vagem",
+   "emoji": "🥕"
+  },
+  "Green Tea": {
+   "label": "Chá Verde",
+   "emoji": "🍷"
+  },
+  "Halibut": {
+   "label": "Halibute",
+   "emoji": "🥕"
+  },
+  "Hardwood": {
+   "label": "Madeira de Lei",
+   "emoji": "🪵"
+  },
+  "Hashbrowns": {
+   "label": "Batata Rösti",
+   "emoji": "🍲"
+  },
+  "Hay": {
+   "label": "Feno",
+   "emoji": "🥕"
+  },
+  "Hazelnut": {
+   "label": "Avelã",
+   "emoji": "🥕"
+  },
+  "Helvite": {
+   "label": "Helvita",
+   "emoji": "🥕"
+  },
+  "Hematite": {
+   "label": "Hematita",
+   "emoji": "🥕"
+  },
+  "Herring": {
+   "label": "Arenque",
+   "emoji": "🥕"
+  },
+  "Holly": {
+   "label": "Azevinho",
+   "emoji": "🌸"
+  },
+  "Honey": {
+   "label": "Mel",
+   "emoji": "🧺"
+  },
+  "Hops": {
+   "label": "Lúpulo",
+   "emoji": "🥕"
+  },
+  "Hot Pepper": {
+   "label": "Pimenta",
+   "emoji": "🌶️"
+  },
+  "Ice Cream": {
+   "label": "Sorvete",
+   "emoji": "🍰"
+  },
+  "Iridium Bar": {
+   "label": "Barra de Irídio",
+   "emoji": "🗝️"
+  },
+  "Iridium Ore": {
+   "label": "Minério de Irídio",
+   "emoji": "🥕"
+  },
+  "Iron Bar": {
+   "label": "Barra de Ferro",
+   "emoji": "🗝️"
+  },
+  "Iron Ore": {
+   "label": "Minério de Ferro",
+   "emoji": "🥕"
+  },
+  "Jack be Nimble Jack be Thick": {
+   "label": "Livro: Jack Ágil, Jack Forte",
+   "emoji": "🗝️"
+  },
+  "Jack-O-Lantern": {
+   "label": "Jack-O-Lantern",
+   "emoji": "🥕"
+  },
+  "Jade": {
+   "label": "Jade",
+   "emoji": "💎"
+  },
+  "Jagoite": {
+   "label": "Jagoíta",
+   "emoji": "🥕"
+  },
+  "Jamborite": {
+   "label": "Jamborita",
+   "emoji": "🥕"
+  },
+  "Jasper": {
+   "label": "Jaspe",
+   "emoji": "🥕"
+  },
+  "Jelly": {
+   "label": "Geleia",
+   "emoji": "🧺"
+  },
+  "Joja Cola": {
+   "label": "Joja Cola",
+   "emoji": "🍷"
+  },
+  "Journal Scrap": {
+   "label": "Journal Scrap",
+   "emoji": "🥕"
+  },
+  "Juice": {
+   "label": "Suco",
+   "emoji": "🍷"
+  },
+  "Kale": {
+   "label": "Couve",
+   "emoji": "🍷"
+  },
+  "Kyanite": {
+   "label": "Cianita",
+   "emoji": "🥕"
+  },
+  "Largemouth Bass": {
+   "label": "Achigã",
+   "emoji": "🐟"
+  },
+  "Leek": {
+   "label": "Alho-poró",
+   "emoji": "🥕"
+  },
+  "Lemon Stone": {
+   "label": "Pedra-limão",
+   "emoji": "🥕"
+  },
+  "Life Elixir": {
+   "label": "Elixir da Vida",
+   "emoji": "🗝️"
+  },
+  "Limestone": {
+   "label": "Calcário",
+   "emoji": "🥕"
+  },
+  "Lingcod": {
+   "label": "Bacalhau-lingue",
+   "emoji": "🐟"
+  },
+  "Lobster": {
+   "label": "Lagosta",
+   "emoji": "🐟"
+  },
+  "Lobster Bisque": {
+   "label": "Bisque de Lagosta",
+   "emoji": "🍲"
+  },
+  "Lucky Lunch": {
+   "label": "Lucky Lunch",
+   "emoji": "🍲"
+  },
+  "Magic Rock Candy": {
+   "label": "Pirulito Mágico",
+   "emoji": "🍰"
+  },
+  "Magma Cap": {
+   "label": "Cogumelo de Magma",
+   "emoji": "🥕"
+  },
+  "Magma Geode": {
+   "label": "Geodo de Magma",
+   "emoji": "💎"
+  },
+  "Maki Roll": {
+   "label": "Maki",
+   "emoji": "🍣"
+  },
+  "Malachite": {
+   "label": "Malaquita",
+   "emoji": "🥕"
+  },
+  "Mango": {
+   "label": "Manga",
+   "emoji": "🥭"
+  },
+  "Mango Sticky Rice": {
+   "label": "Arroz Doce com Manga",
+   "emoji": "🍲"
+  },
+  "Maple Bar": {
+   "label": "Bomba de Bordo",
+   "emoji": "🍰"
+  },
+  "Maple Seed": {
+   "label": "Semente de Bordo",
+   "emoji": "🥕"
+  },
+  "Maple Syrup": {
+   "label": "Xarope de Bordo",
+   "emoji": "🧺"
+  },
+  "Mayonnaise": {
+   "label": "Maionese",
+   "emoji": "🧺"
+  },
+  "Mead": {
+   "label": "Hidromel",
+   "emoji": "🍷"
+  },
+  "Melon": {
+   "label": "Melão",
+   "emoji": "🍈"
+  },
+  "Mermaid's Pendant": {
+   "label": "Pingente de Sereia",
+   "emoji": "🥕"
+  },
+  "Midnight Carp": {
+   "label": "Carpa da Meia-noite",
+   "emoji": "🥕"
+  },
+  "Milk": {
+   "label": "Leite",
+   "emoji": "🧺"
+  },
+  "Miner's Treat": {
+   "label": "Delícia do Minerador",
+   "emoji": "🍰"
+  },
+  "Monster Compendium": {
+   "label": "Compêndio de Monstros",
+   "emoji": "🗝️"
+  },
+  "Monster Musk": {
+   "label": "Monster Musk",
+   "emoji": "🥕"
+  },
+  "Morel": {
+   "label": "Morchela",
+   "emoji": "🍄"
+  },
+  "Moss": {
+   "label": "Musgo",
+   "emoji": "🥕"
+  },
+  "Moss Soup": {
+   "label": "Moss Soup",
+   "emoji": "🍲"
+  },
+  "Mudstone": {
+   "label": "Argilito",
+   "emoji": "🥕"
+  },
+  "Muscle Remedy": {
+   "label": "Remédio Muscular",
+   "emoji": "🥕"
+  },
+  "Mussel": {
+   "label": "Mexilhão",
+   "emoji": "🥕"
+  },
+  "Mystic Syrup": {
+   "label": "Mystic Syrup",
+   "emoji": "🧺"
+  },
+  "Nautilus Fossil": {
+   "label": "Fóssil de Náutilo",
+   "emoji": "🐟"
+  },
+  "Nautilus Shell": {
+   "label": "Concha de Náutilo",
+   "emoji": "🐟"
+  },
+  "Nekoite": {
+   "label": "Nekoíta",
+   "emoji": "💎"
+  },
+  "Neptunite": {
+   "label": "Netunita",
+   "emoji": "🥕"
+  },
+  "Oak Resin": {
+   "label": "Resina de Carvalho",
+   "emoji": "🧺"
+  },
+  "Octopus": {
+   "label": "Polvo",
+   "emoji": "🐟"
+  },
+  "Oil": {
+   "label": "Óleo",
+   "emoji": "🧺"
+  },
+  "Oil of Garlic": {
+   "label": "Óleo de Alho",
+   "emoji": "🧺"
+  },
+  "Omelet": {
+   "label": "Omelete",
+   "emoji": "🍲"
+  },
+  "Omni Geode": {
+   "label": "Geodo Omni",
+   "emoji": "💎"
+  },
+  "Opal": {
+   "label": "Opala",
+   "emoji": "🥕"
+  },
+  "Orange": {
+   "label": "Laranja",
+   "emoji": "🍊"
+  },
+  "Ornamental Fan": {
+   "label": "Leque Ornamental",
+   "emoji": "🥕"
+  },
+  "Orpiment": {
+   "label": "Ouropigmento",
+   "emoji": "🥕"
+  },
+  "Ostrich Egg": {
+   "label": "Ovo de Avestruz",
+   "emoji": "🥚"
+  },
+  "Oyster": {
+   "label": "Ostra",
+   "emoji": "🐟"
+  },
+  "Pale Ale": {
+   "label": "Cerveja Clara",
+   "emoji": "🍷"
+  },
+  "Pale Broth": {
+   "label": "Pale Broth",
+   "emoji": "🍷"
+  },
+  "Pancakes": {
+   "label": "Panquecas",
+   "emoji": "🍰"
+  },
+  "Parsnip": {
+   "label": "Chirivia",
+   "emoji": "🥕"
+  },
+  "Parsnip Soup": {
+   "label": "Sopa de Chirivia",
+   "emoji": "🍲"
+  },
+  "Peach": {
+   "label": "Pêssego",
+   "emoji": "🍑"
+  },
+  "Pearl": {
+   "label": "Pérola",
+   "emoji": "💎"
+  },
+  "Pepper Poppers": {
+   "label": "Pimenta Recheada",
+   "emoji": "🍲"
+  },
+  "Perch": {
+   "label": "Perca",
+   "emoji": "🥕"
+  },
+  "Periwinkle": {
+   "label": "Litorina",
+   "emoji": "🥕"
+  },
+  "Petrified Slime": {
+   "label": "Gosma Petrificada",
+   "emoji": "🥕"
+  },
+  "Pickle": {
+   "label": "Conserva",
+   "emoji": "🧺"
+  },
+  "Pickled": {
+   "label": "Conserva",
+   "emoji": "🧺"
+  },
+  "Pickled Wheat": {
+   "label": "Conserva de Trigo",
+   "emoji": "🧺"
+  },
+  "Pickles": {
+   "label": "Conserva",
+   "emoji": "🧺"
+  },
+  "Pike": {
+   "label": "Lúcio",
+   "emoji": "🥕"
+  },
+  "Piña Colada": {
+   "label": "Piña Colada",
+   "emoji": "🍷"
+  },
+  "Pine Cone": {
+   "label": "Pinha",
+   "emoji": "🥕"
+  },
+  "Pine Tar": {
+   "label": "Piche de Pinho",
+   "emoji": "🧺"
+  },
+  "Pineapple": {
+   "label": "Abacaxi",
+   "emoji": "🥕"
+  },
+  "Pink Cake": {
+   "label": "Bolo Rosa",
+   "emoji": "🍰"
+  },
+  "Pizza": {
+   "label": "Pizza",
+   "emoji": "🍲"
+  },
+  "Plasma TV": {
+   "label": "TV de Plasma",
+   "emoji": "🥕"
+  },
+  "Plum Pudding": {
+   "label": "Pudim de Ameixa",
+   "emoji": "🍰"
+  },
+  "Plush Bunny": {
+   "label": "Coelhinho de Pelúcia",
+   "emoji": "🥕"
+  },
+  "Poi": {
+   "label": "Poi",
+   "emoji": "🍲"
+  },
+  "Pomegranate": {
+   "label": "Romã",
+   "emoji": "🥕"
+  },
+  "Poppy": {
+   "label": "Papoula",
+   "emoji": "🌸"
+  },
+  "Poppyseed Muffin": {
+   "label": "Bolinho de Papoula",
+   "emoji": "🍰"
+  },
+  "Potato": {
+   "label": "Batata",
+   "emoji": "🥔"
+  },
+  "Potato Seeds": {
+   "label": "Sementes de Batata",
+   "emoji": "🥕"
+  },
+  "Prehistoric Skull": {
+   "label": "Crânio Pré-histórico",
+   "emoji": "🥕"
+  },
+  "Preserves Jar": {
+   "label": "Jarra de Conservas",
+   "emoji": "🧺"
+  },
+  "Price Catalogue": {
+   "label": "Price Catalogue",
+   "emoji": "🥕"
+  },
+  "Prismatic Shard": {
+   "label": "Fragmento Prismático",
+   "emoji": "💎"
+  },
+  "Pufferfish": {
+   "label": "Baiacu",
+   "emoji": "🐟"
+  },
+  "Pumpkin": {
+   "label": "Abóbora",
+   "emoji": "🎃"
+  },
+  "Pumpkin Pie": {
+   "label": "Torta de Abóbora",
+   "emoji": "🍰"
+  },
+  "Pumpkin Soup": {
+   "label": "Sopa de Abóbora",
+   "emoji": "🍲"
+  },
+  "Purple Mushroom": {
+   "label": "Cogumelo Roxo",
+   "emoji": "🍄"
+  },
+  "Pyrite": {
+   "label": "Pirita",
+   "emoji": "🥕"
+  },
+  "Qi Fruit": {
+   "label": "Qi Fruit",
+   "emoji": "🥕"
+  },
+  "Qi Seasoning": {
+   "label": "Qi Seasoning",
+   "emoji": "🥕"
+  },
+  "Quartz": {
+   "label": "Quartzo",
+   "emoji": "💎"
+  },
+  "Rabbit's Foot": {
+   "label": "Pé de Coelho",
+   "emoji": "🧺"
+  },
+  "Radioactive Bar": {
+   "label": "Radioactive Bar",
+   "emoji": "🗝️"
+  },
+  "Radioactive Ore": {
+   "label": "Radioactive Ore",
+   "emoji": "🥕"
+  },
+  "Radish": {
+   "label": "Rabanete",
+   "emoji": "🥕"
+  },
+  "Radish Salad": {
+   "label": "Salada de Rabanete",
+   "emoji": "🥗"
+  },
+  "Rain Totem": {
+   "label": "Totem da Chuva",
+   "emoji": "🥕"
+  },
+  "Rainbow Shell": {
+   "label": "Concha Arco-íris",
+   "emoji": "🐟"
+  },
+  "Rainbow Trout": {
+   "label": "Truta Arco-íris",
+   "emoji": "🐟"
+  },
+  "Red Cabbage": {
+   "label": "Repolho Roxo",
+   "emoji": "🥕"
+  },
+  "Red Mullet": {
+   "label": "Salmonete",
+   "emoji": "🥕"
+  },
+  "Red Mushroom": {
+   "label": "Cogumelo Vermelho",
+   "emoji": "🍄"
+  },
+  "Red Plate": {
+   "label": "Prato Vermelho",
+   "emoji": "🗝️"
+  },
+  "Red Snapper": {
+   "label": "Pargo-vermelho",
+   "emoji": "🥕"
+  },
+  "Refined Quartz": {
+   "label": "Quartzo Refinado",
+   "emoji": "💎"
+  },
+  "Rhubarb": {
+   "label": "Ruibarbo",
+   "emoji": "🥕"
+  },
+  "Rhubarb Pie": {
+   "label": "Torta de Ruibarbo",
+   "emoji": "🍰"
+  },
+  "Rice": {
+   "label": "Arroz",
+   "emoji": "🥕"
+  },
+  "Rice pudding": {
+   "label": "Arroz Doce",
+   "emoji": "🍰"
+  },
+  "Rice Pudding": {
+   "label": "Arroz Doce",
+   "emoji": "🍰"
+  },
+  "Roasted Hazelnuts": {
+   "label": "Avelãs Torradas",
+   "emoji": "🍲"
+  },
+  "Roe": {
+   "label": "Roe",
+   "emoji": "🥕"
+  },
+  "Roots Platter": {
+   "label": "Prato de Raízes",
+   "emoji": "🍲"
+  },
+  "Ruby": {
+   "label": "Rubi",
+   "emoji": "💎"
+  },
+  "Rusty Cog": {
+   "label": "Engrenagem Enferrujada",
+   "emoji": "🥕"
+  },
+  "Rusty Spoon": {
+   "label": "Colher Enferrujada",
+   "emoji": "🥕"
+  },
+  "Rusty Spur": {
+   "label": "Espora Enferrujada",
+   "emoji": "🥕"
+  },
+  "Salad": {
+   "label": "Salada",
+   "emoji": "🥗"
+  },
+  "Salmon": {
+   "label": "Salmão",
+   "emoji": "🥕"
+  },
+  "Salmon Dinner": {
+   "label": "Jantar de Salmão",
+   "emoji": "🍲"
+  },
+  "Salmonberry": {
+   "label": "Framboesa-salmão",
+   "emoji": "🫐"
+  },
+  "Sandfish": {
+   "label": "Peixe-areia",
+   "emoji": "🐟"
+  },
+  "Sandstone": {
+   "label": "Arenito",
+   "emoji": "🥕"
+  },
+  "Sap": {
+   "label": "Seiva",
+   "emoji": "🥕"
+  },
+  "Sardine": {
+   "label": "Sardinha",
+   "emoji": "🥕"
+  },
+  "Sashimi": {
+   "label": "Sashimi",
+   "emoji": "🍣"
+  },
+  "Sea Cucumber": {
+   "label": "Pepino-do-mar",
+   "emoji": "🐟"
+  },
+  "Sea Urchin": {
+   "label": "Ouriço-do-mar",
+   "emoji": "🐟"
+  },
+  "Seafoam Pudding": {
+   "label": "Pudim de Espuma do Mar",
+   "emoji": "🍰"
+  },
+  "Seaweed": {
+   "label": "Alga Marinha",
+   "emoji": "🥕"
+  },
+  "Secret Note": {
+   "label": "Secret Note",
+   "emoji": "🥕"
+  },
+  "Shad": {
+   "label": "Sável",
+   "emoji": "🥕"
+  },
+  "Shrimp": {
+   "label": "Camarão",
+   "emoji": "🥕"
+  },
+  "Shrimp Cocktail": {
+   "label": "Shrimp Cocktail",
+   "emoji": "🥕"
+  },
+  "Skeletal Hand": {
+   "label": "Mão Esquelética",
+   "emoji": "🥕"
+  },
+  "Slate": {
+   "label": "Ardósia",
+   "emoji": "🥕"
+  },
+  "Slime": {
+   "label": "Gosma",
+   "emoji": "🥕"
+  },
+  "Smallmouth Bass": {
+   "label": "Achigã-de-boca-pequena",
+   "emoji": "🐟"
+  },
+  "Snail": {
+   "label": "Caracol",
+   "emoji": "🐟"
+  },
+  "Snow Yam": {
+   "label": "Inhame da Neve",
+   "emoji": "🥕"
+  },
+  "Soapstone": {
+   "label": "Pedra-sabão",
+   "emoji": "🥕"
+  },
+  "Soggy Newspaper": {
+   "label": "Jornal Encharcado",
+   "emoji": "🥕"
+  },
+  "Solar Essence": {
+   "label": "Essência Solar",
+   "emoji": "🗝️"
+  },
+  "Spaghetti": {
+   "label": "Espaguete",
+   "emoji": "🍲"
+  },
+  "Spice Berry": {
+   "label": "Baga Picante",
+   "emoji": "🥕"
+  },
+  "Spicy Eel": {
+   "label": "Enguia Picante",
+   "emoji": "🐟"
+  },
+  "Spring Onion": {
+   "label": "Cebolinha",
+   "emoji": "🥕"
+  },
+  "Squid": {
+   "label": "Lula",
+   "emoji": "🥕"
+  },
+  "Squid Ink": {
+   "label": "Tinta de Lula",
+   "emoji": "🥕"
+  },
+  "Squid Ink Ravioli": {
+   "label": "Squid Ink Ravioli",
+   "emoji": "🥕"
+  },
+  "Stardrop Tea": {
+   "label": "Chá de Fruta Estelar",
+   "emoji": "🍷"
+  },
+  "Starfruit": {
+   "label": "Carambola",
+   "emoji": "🥕"
+  },
+  "Stir Fry": {
+   "label": "Refogado",
+   "emoji": "🍲"
+  },
+  "Stone": {
+   "label": "Pedra",
+   "emoji": "🥕"
+  },
+  "Strange Bun": {
+   "label": "Pão Estranho",
+   "emoji": "🥕"
+  },
+  "Strawberry": {
+   "label": "Morango",
+   "emoji": "🍓"
+  },
+  "Stuffing": {
+   "label": "Recheio",
+   "emoji": "🍲"
+  },
+  "Sturgeon": {
+   "label": "Esturjão",
+   "emoji": "🐟"
+  },
+  "Sugar": {
+   "label": "Açúcar",
+   "emoji": "🥕"
+  },
+  "Summer Spangle": {
+   "label": "Brilho de Verão",
+   "emoji": "🌸"
+  },
+  "Summer Squash": {
+   "label": "Abobrinha",
+   "emoji": "🥕"
+  },
+  "Sunfish": {
+   "label": "Peixe-sol",
+   "emoji": "🐟"
+  },
+  "Sunflower": {
+   "label": "Girassol",
+   "emoji": "🌻"
+  },
+  "Super Meal": {
+   "label": "Super Refeição",
+   "emoji": "🍲"
+  },
+  "Survival Burger": {
+   "label": "Hambúrguer de Sobrevivência",
+   "emoji": "🍲"
+  },
+  "Sweet Gem Berry": {
+   "label": "Baga-gema Doce",
+   "emoji": "🥕"
+  },
+  "Sweet Pea": {
+   "label": "Ervilha-de-cheiro",
+   "emoji": "🌸"
+  },
+  "Taro Root": {
+   "label": "Raiz de Taro",
+   "emoji": "🥕"
+  },
+  "Tea Leaves": {
+   "label": "Tea Leaves",
+   "emoji": "🍷"
+  },
+  "Tea Set": {
+   "label": "Tea Set",
+   "emoji": "🍷"
+  },
+  "Tent Kit": {
+   "label": "Tent Kit",
+   "emoji": "🥕"
+  },
+  "Thunder Egg": {
+   "label": "Ovo de Trovão",
+   "emoji": "🥚"
+  },
+  "Tiger Trout": {
+   "label": "Truta-tigre",
+   "emoji": "🐟"
+  },
+  "Tiger’s Eye": {
+   "label": "Olho de Tigre",
+   "emoji": "🥕"
+  },
+  "Tilapia": {
+   "label": "Tilápia",
+   "emoji": "🥕"
+  },
+  "Tom Kha Soup": {
+   "label": "Sopa Tom Kha",
+   "emoji": "🍲"
+  },
+  "Tomato": {
+   "label": "Tomate",
+   "emoji": "🍅"
+  },
+  "Topaz": {
+   "label": "Topázio",
+   "emoji": "💎"
+  },
+  "Torch": {
+   "label": "Tocha",
+   "emoji": "🥕"
+  },
+  "Tortilla": {
+   "label": "Tortilha",
+   "emoji": "🍲"
+  },
+  "Treasure Chest": {
+   "label": "Treasure Chest",
+   "emoji": "🥕"
+  },
+  "Triple Shot Espresso": {
+   "label": "Espresso Triplo",
+   "emoji": "🥕"
+  },
+  "Tropical Curry": {
+   "label": "Tropical Curry",
+   "emoji": "🥕"
+  },
+  "Trout Soup": {
+   "label": "Sopa de Truta",
+   "emoji": "🍲"
+  },
+  "Truffle": {
+   "label": "Trufa",
+   "emoji": "🍄"
+  },
+  "Truffle Oil": {
+   "label": "Azeite de Trufa",
+   "emoji": "🧺"
+  },
+  "Tulip": {
+   "label": "Tulipa",
+   "emoji": "🌷"
+  },
+  "Tuna": {
+   "label": "Atum",
+   "emoji": "🥕"
+  },
+  "Unmilled Rice": {
+   "label": "Arroz Não Moído",
+   "emoji": "🥕"
+  },
+  "Vegetable Medley": {
+   "label": "Mexido de Legumes",
+   "emoji": "🍲"
+  },
+  "Vinegar": {
+   "label": "Vinagre",
+   "emoji": "🥕"
+  },
+  "Void Egg": {
+   "label": "Ovo do Vácuo",
+   "emoji": "🥚"
+  },
+  "Void Essence": {
+   "label": "Essência do Vácuo",
+   "emoji": "🗝️"
+  },
+  "Void Mayonnaise": {
+   "label": "Maionese do Vácuo",
+   "emoji": "🧺"
+  },
+  "Wheat": {
+   "label": "Trigo",
+   "emoji": "🥕"
+  },
+  "Wheat Flour": {
+   "label": "Farinha de Trigo",
+   "emoji": "🥕"
+  },
+  "White Algae": {
+   "label": "Alga Branca",
+   "emoji": "🥕"
+  },
+  "Wild Honey": {
+   "label": "Mel Silvestre",
+   "emoji": "🧺"
+  },
+  "Wild Horseradish": {
+   "label": "Raiz-forte Silvestre",
+   "emoji": "🥕"
+  },
+  "Wild Plum": {
+   "label": "Ameixa Silvestre",
+   "emoji": "🥕"
+  },
+  "Wine": {
+   "label": "Vinho",
+   "emoji": "🍷"
+  },
+  "Winter Root": {
+   "label": "Raiz de Inverno",
+   "emoji": "🥕"
+  },
+  "Wood": {
+   "label": "Madeira",
+   "emoji": "🪵"
+  },
+  "Wool": {
+   "label": "Lã",
+   "emoji": "🧺"
+  },
+  "Yam": {
+   "label": "Inhame",
+   "emoji": "🥕"
+  }
+ },
+ "notes": {
+  "1": "1",
+  "8+ hearts only": "só com 8+ corações",
+  "All": "todos",
+  "All but Void": "todos, menos o do Vácuo",
+  "All except Void": "todos, menos o do Vácuo",
+  "All except Void and thunder": "todos, menos o do Vácuo e o do Trovão",
+  "All types": "todos",
+  "All Types": "todos",
+  "All, but Void": "todos, menos o do Vácuo",
+  "All, void?": "todos (o do Vácuo, talvez)",
+  "Amaranth": "Amaranto",
+  "Amaranth, Tomato,Beetle": "Amaranto, Tomate, Beetle",
+  "Any": "qualquer um",
+  "any vegetable": "qualquer legume",
+  "Apple, Blackberry, Cranberry, Hot Pepper, Strawberry": "Maçã, Amora, Oxicoco, Pimenta, Morango",
+  "Artichoke, Corn, Green Bean, Hops, Parsnip, Tomato": "Alcachofra, Milho, Vagem, Lúpulo, Chirivia, Tomate",
+  "available at book seller": "vendido pelo livreiro",
+  "Bar and Ore": "barras e minérios",
+  "Blackberry": "Amora",
+  "Blackberry, Blueberry": "Amora, Mirtilo",
+  "Blackberry, Blueberry, Cherry, Crystal Fruit": "Amora, Mirtilo, Cereja, Fruta de Cristal",
+  "Blackberry, Blueberry, Cherry, Grape": "Amora, Mirtilo, Cereja, Uva",
+  "Blackberry, Blueberry, Cherry, Grape, Spice Berry": "Amora, Mirtilo, Cereja, Uva, Baga Picante",
+  "Blackberry, Blueberry, Cherry, Salmonberry": "Amora, Mirtilo, Cereja, Framboesa-salmão",
+  "Blackberry, Blueberry, Cranberry, Grape": "Amora, Mirtilo, Oxicoco, Uva",
+  "Blackberry, Blueberry, Cranberry, Orange, Strawberry": "Amora, Mirtilo, Oxicoco, Laranja, Morango",
+  "Blackberry, Blueberry, Cranberry, Salmonberry": "Amora, Mirtilo, Oxicoco, Framboesa-salmão",
+  "Blackberry, Blueberry, Hot Pepper": "Amora, Mirtilo, Pimenta",
+  "Blackberry, Blueberry, Hot Pepper, Salmonberry": "Amora, Mirtilo, Pimenta, Framboesa-salmão",
+  "Blackberry, Blueberry, Melon": "Amora, Mirtilo, Melão",
+  "Blackberry, Blueberry, Salmonberry": "Amora, Mirtilo, Framboesa-salmão",
+  "Blackberry, Cherry": "Amora, Cereja",
+  "Blackberry, Coconut, Grape, Hot Pepper, Rhubarb, Strawberry": "Amora, Coco, Uva, Pimenta, Ruibarbo, Morango",
+  "Blackberry, Cranberry, Crystal Fruit": "Amora, Oxicoco, Fruta de Cristal",
+  "Blackberry, Cranberry, Hot Pepper, Salmonberry, Strawberry": "Amora, Oxicoco, Pimenta, Framboesa-salmão, Morango",
+  "Blackberry, Cranberry, Hot Pepper, Strawberry": "Amora, Oxicoco, Pimenta, Morango",
+  "Blackberry, Grape, Strawberry": "Amora, Uva, Morango",
+  "Blackberry, Hot Pepper, Salmonberry, Strawberry": "Amora, Pimenta, Framboesa-salmão, Morango",
+  "Blackberry, Hot Pepper, Strawberry": "Amora, Pimenta, Morango",
+  "Blackberry, Salmonberry": "Amora, Framboesa-salmão",
+  "Blackberry, Strawberry": "Amora, Morango",
+  "Blueberry, Grape": "Mirtilo, Uva",
+  "Cherry, Cranberry, Salmonberry": "Cereja, Oxicoco, Framboesa-salmão",
+  "Chicken and Duck": "de galinha e de pato",
+  "Corn": "Milho",
+  "Corn, Green Bean, Parsnip, Tomato": "Milho, Vagem, Chirivia, Tomate",
+  "Corn, Green Bean, Tomato": "Milho, Vagem, Tomate",
+  "Corn, Parsnip, Tomato": "Milho, Chirivia, Tomate",
+  "Corn, Radish": "Milho, Rabanete",
+  "Corn, Tomato": "Milho, Tomate",
+  "Cranberry, Salmonberry, Strawberry": "Oxicoco, Framboesa-salmão, Morango",
+  "Eggplant": "Berinjela",
+  "Eggplant, Tomato": "Berinjela, Tomate",
+  "Green Bean": "Vagem",
+  "Green Bean, Tomato": "Vagem, Tomate",
+  "Parsnip": "Chirivia",
+  "Parsnip, Tomato": "Chirivia, Tomate",
+  "Strawberry": "Morango",
+  "Tomato": "Tomate",
+  "Tomato, Eggplant": "Tomate, Berinjela"
+ },
+ "crops": {
+  "Amaranth": "Amaranto",
+  "Artichoke": "Alcachofra",
+  "Beet": "Beterraba",
+  "Blue Jazz": "Jazz Azul",
+  "Blueberry": "Mirtilo",
+  "Bok Choy": "Acelga Chinesa",
+  "Cauliflower": "Couve-flor",
+  "Corn": "Milho",
+  "Eggplant": "Berinjela",
+  "Fairy Rose": "Rosa das Fadas",
+  "Garlic": "Alho",
+  "Grape": "Uva",
+  "Green Bean": "Vagem",
+  "Hops": "Lúpulo",
+  "Hot Pepper": "Pimenta",
+  "Kale": "Couve",
+  "Melon": "Melão",
+  "Poppy": "Papoula",
+  "Potato": "Batata",
+  "Pumpkin": "Abóbora",
+  "Radish": "Rabanete",
+  "Red Cabbage": "Repolho Roxo",
+  "Rhubarb": "Ruibarbo",
+  "Starfruit": "Carambola",
+  "Strawberry": "Morango",
+  "Summer Spangle": "Brilho de Verão",
+  "Sunflower": "Girassol",
+  "Sweet Gem Berry": "Baga-gema Doce",
+  "Tomato": "Tomate",
+  "Tulip": "Tulipa",
+  "Yam": "Inhame"
+ },
+ "locations": {
+  "Calico Desert": "Deserto Calico",
+  "Cindersap Forest": "Floresta Cindersap",
+  "Ginger Island": "Ilha Gengibre",
+  "Pelican Town": "Vila Pelicanos",
+  "The Beach": "A Praia",
+  "The Mountain": "A Montanha"
+ },
+ "addresses": {
+  "1 River Road": "Rua do Rio, 1",
+  "1 Willow Lane": "Travessa do Salgueiro, 1",
+  "2 River Road": "Rua do Rio, 2",
+  "2 Willow Lane": "Travessa do Salgueiro, 2",
+  "24 Mountain Road": "Estrada da Montanha, 24",
+  "Blacksmith": "Ferreiro",
+  "Elliott's Cabin": "Cabana do Elliott",
+  "Fish Shop": "Loja de Peixes",
+  "Harvey's Clinic": "Clínica do Harvey",
+  "Leah's Cottage": "Cabana da Leah",
+  "Linus' Tent": "Tenda do Linus",
+  "Marnie's Ranch": "Rancho da Marnie",
+  "Mayor's Manor": "Mansão do Prefeito",
+  "Oasis": "Oásis",
+  "Pierre's General Store": "Armazém do Pierre",
+  "The Mines": "As Minas",
+  "The Sewers": "Os Esgotos",
+  "The Stardrop Saloon": "Saloon Gota Estelar",
+  "Treehouse": "Casa da árvore",
+  "Wizard's Tower": "Torre do Mago"
+ },
+ "roles": {
+  "Aunt": "Tia",
+  "Brother": "Irmão",
+  "Daughter": "Filha",
+  "Ex-Wife": "Ex-esposa",
+  "Father": "Pai",
+  "God-Daughter": "Afilhada",
+  "God-Father": "Padrinho",
+  "Grandma": "Avó",
+  "Grandpa": "Avô",
+  "Grandson": "Neto",
+  "Half-Brother": "Meio-irmão",
+  "Half-Sister": "Meia-irmã",
+  "Husband": "Marido",
+  "Late Daughter": "Filha (falecida)",
+  "Late Mother": "Mãe (falecida)",
+  "Mother": "Mãe",
+  "Nephew": "Sobrinho",
+  "Niece": "Sobrinha",
+  "Sister": "Irmã",
+  "Son": "Filho",
+  "Step-Father": "Padrasto",
+  "Step-Son": "Enteado",
+  "Wife": "Esposa"
+ },
+ "bios": {
+  "Sebastian": "Sebastian é um jovem rebelde e solitário que vive no porão da casa de seus pais, na área da Montanha. Ele é meio-irmão mais velho da Maru e sente que a irmã recebe toda a atenção, enquanto ele foi deixado para trás. Ele costuma ficar profundamente absorto em seu trabalho, jogos de computador, quadrinhos e romances de ficção científica, passando longos períodos em seu quarto. Ele pode parecer um pouco fechado para quem não o conhece, mas talvez um fazendeiro atencioso consiga cultivar o que há de melhor no coração dele?",
+  "Leah": "Leah vive sozinha em uma pequena cabana fora da vila. Ela ama passar o tempo ao ar livre, coletando uma refeição selvagem ou simplesmente apreciando os presentes da estação. Ela é uma artista talentosa com um grande portfólio... ainda assim, é muito nervosa para mostrá-lo ao público. Talvez você possa dar a ela um empurrãozinho e fazer com que ela crie coragem?",
+  "Haley": "Haley é uma jovem popular e que adora moda, que vive com sua irmã Emily na Vila Pelicanos. Ela pode parecer um pouco fútil e julgadora no começo, se importando bastante com as aparências, mas por trás dessa fachada existe uma garota com uma paixão secreta por fotografia e pela beleza natural do campo. Se você dedicar um tempo para conhecê-la de verdade e talvez compartilhar alguns de seus presentes favoritos, pode ser que descubra um lado muito mais caloroso e atencioso nela. Quem sabe ela não encontra em você a inspiração de que precisava?",
+  "Emily": "Emily é uma jovem vibrante e cheia de energia que mora com sua irmã Haley na Vila Pelicanos. Ela trabalha à noite no Salão Estrela Cadente, mas sua verdadeira paixão está na costura, na confecção de suas próprias roupas e na busca pelo equilíbrio espiritual através de cristais e meditação. Com sua personalidade excêntrica, alegre e um amor natural pelos animais (inclusive cuidando de um papagaio machucado), ela espalha boas vibrações por onde passa. Será que sua energia contagiante e seu espírito livre vão conquistar um espaço especial no seu coração?",
+  "Sam": "Sam é um jovem extrovertido e amigável que transborda energia. Ele vive com sua mãe, Jodi, e seu irmão caçula, Vincent, enquanto seu pai está fora. Sam adora tocar guitarra, andar de skate e passar o tempo com seus amigos, especialmente o Sebastian. Ele sonha em formar uma banda de sucesso e, embora possa parecer um pouco descontraído demais, ele tem um grande coração e se importa muito com a família. Será que você consegue ajudá-lo a encontrar o ritmo certo para o futuro?",
+  "Maru": "Maru cresceu com um pai cientista e uma mãe carpinteira, o que despertou nela uma paixão natural por inventar e criar coisas desde cedo. Quando não está em seu quarto trabalhando em projetos complexos ou robôs, ela pode ser encontrada na clínica local, onde trabalha como enfermeira. Ela é curiosa, alegre e muito ambiciosa. Quem sabe você não se torna o assistente perfeito para as suas grandes invenções, ou algo a mais?",
+  "Harvey": "Harvey é o médico da Vila Pelicanos. Ele passa a maior parte do seu tempo trabalhando na clínica local, cuidando da saúde de todos. Ele é um homem de bom coração, embora um pouco tímido e ansioso, que adora uma rotina tranquila e ler livros. Harvey tem um grande senso de responsabilidade e, por trás de sua postura profissional, esconde o sonho de voar e uma paixão por aeromodelos. Talvez você possa ser o paciente especial que vai trazer um pouco de aventura e coragem para a vida dele?",
+  "Penny": "Penny vive com sua mãe, Pam, em um pequeno trailer perto do rio. Enquanto Pam passa o tempo no saloon, Penny se desdobra para manter o lar em ordem e sonha em construir uma vida tranquila e cheia de calor. Ela é uma jovem tímida e dedicada, que adora ler e passar o tempo na biblioteca, onde atua como professora voluntária para as crianças da vila, Vincent e Jas. Ela é muito carinhosa e adora compartilhar seu amor pelos livros e pela educação. Quem sabe ela não encontra em você a parceria e o apoio que sempre quis para construir um futuro melhor?",
+  "Alex": "Alex adora esportes e malhar na praia, sonhando em se tornar um jogador profissional de gridball. Ele pode parecer arrogante e focado apenas em sua aparência, mas por trás de sua confiança há uma história familiar difícil e uma profunda afeição por seus avós, George e Evelyn, com quem vive. Com um pouco de paciência e apoio, ele pode se abrir e mostrar um lado muito mais atencioso, caloroso e determinado."
+ },
+ "recipes": [
+  {
+   "name": "Fried Egg",
+   "pt": "Ovo Frito",
+   "ingredients": [
+    {
+     "item": "Egg",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "starter"
+    }
+   ]
+  },
+  {
+   "name": "Omelet",
+   "pt": "Omelete",
+   "ingredients": [
+    {
+     "item": "Egg",
+     "qty": 1
+    },
+    {
+     "item": "Milk",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 28,
+     "season": "spring",
+     "year": 1
+    },
+    {
+     "kind": "shop",
+     "where": "Saloon Fruta Estrelar (Gus)",
+     "price": "100g"
+    }
+   ]
+  },
+  {
+   "name": "Salad",
+   "pt": "Salada",
+   "ingredients": [
+    {
+     "item": "Leek",
+     "qty": 1
+    },
+    {
+     "item": "Dandelion",
+     "qty": 1
+    },
+    {
+     "item": "Vinegar",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Emily",
+     "hearts": 3
+    }
+   ]
+  },
+  {
+   "name": "Cheese Cauliflower",
+   "pt": "Couve-flor com Queijo",
+   "ingredients": [
+    {
+     "item": "Cauliflower",
+     "qty": 1
+    },
+    {
+     "item": "Cheese",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Pam",
+     "hearts": 3
+    }
+   ]
+  },
+  {
+   "name": "Baked Fish",
+   "pt": "Peixe Assado",
+   "ingredients": [
+    {
+     "item": "Sunfish",
+     "qty": 1
+    },
+    {
+     "item": "Bream",
+     "qty": 1
+    },
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 7,
+     "season": "summer",
+     "year": 1
+    }
+   ]
+  },
+  {
+   "name": "Parsnip Soup",
+   "pt": "Sopa de Chirivia",
+   "ingredients": [
+    {
+     "item": "Parsnip",
+     "qty": 1
+    },
+    {
+     "item": "Milk",
+     "qty": 1
+    },
+    {
+     "item": "Vinegar",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Caroline",
+     "hearts": 3
+    }
+   ]
+  },
+  {
+   "name": "Vegetable Medley",
+   "pt": "Mix de Legumes",
+   "ingredients": [
+    {
+     "item": "Tomato",
+     "qty": 1
+    },
+    {
+     "item": "Beet",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Caroline",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Complete Breakfast",
+   "pt": "Café da Manhã Completo",
+   "ingredients": [
+    {
+     "item": "Fried Egg",
+     "qty": 1
+    },
+    {
+     "item": "Milk",
+     "qty": 1
+    },
+    {
+     "item": "Hashbrowns",
+     "qty": 1
+    },
+    {
+     "item": "Pancakes",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 21,
+     "season": "spring",
+     "year": 2
+    }
+   ]
+  },
+  {
+   "name": "Fried Calamari",
+   "pt": "Lula Frita",
+   "ingredients": [
+    {
+     "item": "Squid",
+     "qty": 1
+    },
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    },
+    {
+     "item": "Oil",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Jodi",
+     "hearts": 3
+    }
+   ]
+  },
+  {
+   "name": "Strange Bun",
+   "pt": "Pão Estranho",
+   "ingredients": [
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    },
+    {
+     "item": "Periwinkle",
+     "qty": 1
+    },
+    {
+     "item": "Void Mayonnaise",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Shane",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Lucky Lunch",
+   "pt": "Almoço da Sorte",
+   "ingredients": [
+    {
+     "item": "Sea Cucumber",
+     "qty": 1
+    },
+    {
+     "item": "Tortilla",
+     "qty": 1
+    },
+    {
+     "item": "Blue Jazz",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 28,
+     "season": "spring",
+     "year": 2
+    }
+   ]
+  },
+  {
+   "name": "Fried Mushroom",
+   "pt": "Cogumelo Frito",
+   "ingredients": [
+    {
+     "item": "Common Mushroom",
+     "qty": 1
+    },
+    {
+     "item": "Morel",
+     "qty": 1
+    },
+    {
+     "item": "Oil",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Demetrius",
+     "hearts": 3
+    }
+   ]
+  },
+  {
+   "name": "Pizza",
+   "pt": "Pizza",
+   "ingredients": [
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    },
+    {
+     "item": "Tomato",
+     "qty": 1
+    },
+    {
+     "item": "Cheese",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 7,
+     "season": "spring",
+     "year": 2
+    },
+    {
+     "kind": "shop",
+     "where": "Saloon Fruta Estrelar (Gus)",
+     "price": "150g"
+    }
+   ]
+  },
+  {
+   "name": "Bean Hotpot",
+   "pt": "Ensopado de Feijão",
+   "ingredients": [
+    {
+     "item": "Green Bean",
+     "qty": 2
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Clint",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Glazed Yams",
+   "pt": "Inhame Glaceado",
+   "ingredients": [
+    {
+     "item": "Yam",
+     "qty": 1
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 21,
+     "season": "fall",
+     "year": 1
+    }
+   ]
+  },
+  {
+   "name": "Carp Surprise",
+   "pt": "Surpresa de Carpa",
+   "ingredients": [
+    {
+     "item": "Carp",
+     "qty": 4
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 7,
+     "season": "summer",
+     "year": 2
+    }
+   ]
+  },
+  {
+   "name": "Hashbrowns",
+   "pt": "Rösti",
+   "ingredients": [
+    {
+     "item": "Potato",
+     "qty": 1
+    },
+    {
+     "item": "Oil",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 14,
+     "season": "spring",
+     "year": 2
+    },
+    {
+     "kind": "shop",
+     "where": "Saloon Fruta Estrelar (Gus)",
+     "price": "50g"
+    }
+   ]
+  },
+  {
+   "name": "Pancakes",
+   "pt": "Panquecas",
+   "ingredients": [
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    },
+    {
+     "item": "Egg",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 14,
+     "season": "summer",
+     "year": 1
+    },
+    {
+     "kind": "shop",
+     "where": "Saloon Fruta Estrelar (Gus)",
+     "price": "100g"
+    }
+   ]
+  },
+  {
+   "name": "Salmon Dinner",
+   "pt": "Jantar de Salmão",
+   "ingredients": [
+    {
+     "item": "Salmon",
+     "qty": 1
+    },
+    {
+     "item": "Amaranth",
+     "qty": 1
+    },
+    {
+     "item": "Kale",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Gus",
+     "hearts": 3
+    }
+   ]
+  },
+  {
+   "name": "Fish Taco",
+   "pt": "Taco de Peixe",
+   "ingredients": [
+    {
+     "item": "Tuna",
+     "qty": 1
+    },
+    {
+     "item": "Tortilla",
+     "qty": 1
+    },
+    {
+     "item": "Red Cabbage",
+     "qty": 1
+    },
+    {
+     "item": "Mayonnaise",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Linus",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Crispy Bass",
+   "pt": "Achigã Crocante",
+   "ingredients": [
+    {
+     "item": "Largemouth Bass",
+     "qty": 1
+    },
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    },
+    {
+     "item": "Oil",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Kent",
+     "hearts": 3
+    }
+   ]
+  },
+  {
+   "name": "Pepper Poppers",
+   "pt": "Pimentas Recheadas",
+   "ingredients": [
+    {
+     "item": "Hot Pepper",
+     "qty": 1
+    },
+    {
+     "item": "Cheese",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Shane",
+     "hearts": 3
+    }
+   ]
+  },
+  {
+   "name": "Bread",
+   "pt": "Pão",
+   "ingredients": [
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 28,
+     "season": "summer",
+     "year": 1
+    },
+    {
+     "kind": "shop",
+     "where": "Saloon Fruta Estrelar (Gus)",
+     "price": "100g"
+    }
+   ]
+  },
+  {
+   "name": "Tom Kha Soup",
+   "pt": "Sopa Tom Kha",
+   "ingredients": [
+    {
+     "item": "Coconut",
+     "qty": 1
+    },
+    {
+     "item": "Shrimp",
+     "qty": 1
+    },
+    {
+     "item": "Common Mushroom",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Sandy",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Trout Soup",
+   "pt": "Sopa de Truta",
+   "ingredients": [
+    {
+     "item": "Rainbow Trout",
+     "qty": 1
+    },
+    {
+     "item": "Green Algae",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 14,
+     "season": "fall",
+     "year": 1
+    }
+   ]
+  },
+  {
+   "name": "Chocolate Cake",
+   "pt": "Bolo de Chocolate",
+   "ingredients": [
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    },
+    {
+     "item": "Egg",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 14,
+     "season": "winter",
+     "year": 1
+    }
+   ]
+  },
+  {
+   "name": "Pink Cake",
+   "pt": "Bolo Rosa",
+   "ingredients": [
+    {
+     "item": "Melon",
+     "qty": 1
+    },
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    },
+    {
+     "item": "Egg",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 21,
+     "season": "summer",
+     "year": 2
+    }
+   ]
+  },
+  {
+   "name": "Rhubarb Pie",
+   "pt": "Torta de Ruibarbo",
+   "ingredients": [
+    {
+     "item": "Rhubarb",
+     "qty": 1
+    },
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Marnie",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Cookie",
+   "pt": "Biscoito",
+   "ingredients": [
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    },
+    {
+     "item": "Egg",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "event",
+     "npc": "Evelyn",
+     "hearts": 4
+    }
+   ]
+  },
+  {
+   "name": "Spaghetti",
+   "pt": "Espaguete",
+   "ingredients": [
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    },
+    {
+     "item": "Tomato",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Lewis",
+     "hearts": 3
+    }
+   ]
+  },
+  {
+   "name": "Fried Eel",
+   "pt": "Enguia Frita",
+   "ingredients": [
+    {
+     "item": "Eel",
+     "qty": 1
+    },
+    {
+     "item": "Oil",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "George",
+     "hearts": 3
+    }
+   ]
+  },
+  {
+   "name": "Spicy Eel",
+   "pt": "Enguia Apimentada",
+   "ingredients": [
+    {
+     "item": "Eel",
+     "qty": 1
+    },
+    {
+     "item": "Hot Pepper",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "George",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Sashimi",
+   "pt": "Sashimi",
+   "ingredients": [
+    {
+     "item": "Any Fish",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Linus",
+     "hearts": 3
+    }
+   ]
+  },
+  {
+   "name": "Maki Roll",
+   "pt": "Maki",
+   "ingredients": [
+    {
+     "item": "Any Fish",
+     "qty": 1
+    },
+    {
+     "item": "Seaweed",
+     "qty": 1
+    },
+    {
+     "item": "Rice",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 21,
+     "season": "summer",
+     "year": 1
+    },
+    {
+     "kind": "shop",
+     "where": "Saloon Fruta Estrelar (Gus)",
+     "price": "300g"
+    }
+   ]
+  },
+  {
+   "name": "Tortilla",
+   "pt": "Tortilha",
+   "ingredients": [
+    {
+     "item": "Corn",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 7,
+     "season": "fall",
+     "year": 1
+    },
+    {
+     "kind": "shop",
+     "where": "Saloon Fruta Estrelar (Gus)",
+     "price": "100g"
+    }
+   ]
+  },
+  {
+   "name": "Red Plate",
+   "pt": "Prato Vermelho",
+   "ingredients": [
+    {
+     "item": "Red Cabbage",
+     "qty": 1
+    },
+    {
+     "item": "Radish",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Emily",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Eggplant Parmesan",
+   "pt": "Berinjela à Parmegiana",
+   "ingredients": [
+    {
+     "item": "Eggplant",
+     "qty": 1
+    },
+    {
+     "item": "Tomato",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Lewis",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Rice Pudding",
+   "pt": "Arroz-doce",
+   "ingredients": [
+    {
+     "item": "Milk",
+     "qty": 1
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    },
+    {
+     "item": "Rice",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Evelyn",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Ice Cream",
+   "pt": "Sorvete",
+   "ingredients": [
+    {
+     "item": "Milk",
+     "qty": 1
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Jodi",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Blueberry Tart",
+   "pt": "Torta de Mirtilo",
+   "ingredients": [
+    {
+     "item": "Blueberry",
+     "qty": 1
+    },
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    },
+    {
+     "item": "Egg",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Pierre",
+     "hearts": 3
+    }
+   ]
+  },
+  {
+   "name": "Autumn's Bounty",
+   "pt": "Fartura de Outono",
+   "ingredients": [
+    {
+     "item": "Yam",
+     "qty": 1
+    },
+    {
+     "item": "Pumpkin",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Demetrius",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Pumpkin Soup",
+   "pt": "Sopa de Abóbora",
+   "ingredients": [
+    {
+     "item": "Pumpkin",
+     "qty": 1
+    },
+    {
+     "item": "Milk",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Robin",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Super Meal",
+   "pt": "Super-refeição",
+   "ingredients": [
+    {
+     "item": "Bok Choy",
+     "qty": 1
+    },
+    {
+     "item": "Cranberries",
+     "qty": 1
+    },
+    {
+     "item": "Artichoke",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Kent",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Cranberry Sauce",
+   "pt": "Molho de Oxicoco",
+   "ingredients": [
+    {
+     "item": "Cranberries",
+     "qty": 1
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Gus",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Stuffing",
+   "pt": "Recheio",
+   "ingredients": [
+    {
+     "item": "Bread",
+     "qty": 1
+    },
+    {
+     "item": "Cranberries",
+     "qty": 1
+    },
+    {
+     "item": "Hazelnut",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Pam",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Farmer's Lunch",
+   "pt": "Almoço do Fazendeiro",
+   "ingredients": [
+    {
+     "item": "Omelet",
+     "qty": 1
+    },
+    {
+     "item": "Parsnip",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "skill",
+     "skill": "Cultivo",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "name": "Survival Burger",
+   "pt": "Hambúrguer de Sobrevivência",
+   "ingredients": [
+    {
+     "item": "Bread",
+     "qty": 1
+    },
+    {
+     "item": "Cave Carrot",
+     "qty": 1
+    },
+    {
+     "item": "Eggplant",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "skill",
+     "skill": "Coleta",
+     "level": 8
+    }
+   ]
+  },
+  {
+   "name": "Dish O' The Sea",
+   "pt": "Prato do Mar",
+   "ingredients": [
+    {
+     "item": "Sardine",
+     "qty": 2
+    },
+    {
+     "item": "Hashbrowns",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "skill",
+     "skill": "Pesca",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "name": "Miner's Treat",
+   "pt": "Delícia do Minerador",
+   "ingredients": [
+    {
+     "item": "Cave Carrot",
+     "qty": 2
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    },
+    {
+     "item": "Milk",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "skill",
+     "skill": "Mineração",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "name": "Roots Platter",
+   "pt": "Travessa de Raízes",
+   "ingredients": [
+    {
+     "item": "Cave Carrot",
+     "qty": 1
+    },
+    {
+     "item": "Winter Root",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "skill",
+     "skill": "Combate",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "name": "Triple Shot Espresso",
+   "pt": "Espresso Triplo",
+   "ingredients": [
+    {
+     "item": "Coffee",
+     "qty": 3
+    }
+   ],
+   "sources": [
+    {
+     "kind": "shop",
+     "where": "Saloon Fruta Estrelar (Gus)",
+     "price": "5.000g"
+    }
+   ]
+  },
+  {
+   "name": "Seafoam Pudding",
+   "pt": "Pudim de Espuma do Mar",
+   "ingredients": [
+    {
+     "item": "Flounder",
+     "qty": 1
+    },
+    {
+     "item": "Midnight Carp",
+     "qty": 1
+    },
+    {
+     "item": "Squid Ink",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "skill",
+     "skill": "Pesca",
+     "level": 9
+    }
+   ]
+  },
+  {
+   "name": "Algae Soup",
+   "pt": "Sopa de Algas",
+   "ingredients": [
+    {
+     "item": "Green Algae",
+     "qty": 4
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Clint",
+     "hearts": 3
+    }
+   ]
+  },
+  {
+   "name": "Pale Broth",
+   "pt": "Caldo Pálido",
+   "ingredients": [
+    {
+     "item": "White Algae",
+     "qty": 2
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Marnie",
+     "hearts": 3
+    }
+   ]
+  },
+  {
+   "name": "Plum Pudding",
+   "pt": "Pudim de Ameixa",
+   "ingredients": [
+    {
+     "item": "Wild Plum",
+     "qty": 2
+    },
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 7,
+     "season": "winter",
+     "year": 1
+    }
+   ]
+  },
+  {
+   "name": "Artichoke Dip",
+   "pt": "Pasta de Alcachofra",
+   "ingredients": [
+    {
+     "item": "Artichoke",
+     "qty": 1
+    },
+    {
+     "item": "Milk",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 28,
+     "season": "fall",
+     "year": 1
+    }
+   ]
+  },
+  {
+   "name": "Stir Fry",
+   "pt": "Refogado",
+   "ingredients": [
+    {
+     "item": "Cave Carrot",
+     "qty": 1
+    },
+    {
+     "item": "Common Mushroom",
+     "qty": 1
+    },
+    {
+     "item": "Kale",
+     "qty": 1
+    },
+    {
+     "item": "Oil",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 7,
+     "season": "spring",
+     "year": 1
+    }
+   ]
+  },
+  {
+   "name": "Roasted Hazelnuts",
+   "pt": "Avelãs Torradas",
+   "ingredients": [
+    {
+     "item": "Hazelnut",
+     "qty": 3
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 28,
+     "season": "summer",
+     "year": 2
+    }
+   ]
+  },
+  {
+   "name": "Pumpkin Pie",
+   "pt": "Torta de Abóbora",
+   "ingredients": [
+    {
+     "item": "Pumpkin",
+     "qty": 1
+    },
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    },
+    {
+     "item": "Milk",
+     "qty": 1
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 21,
+     "season": "winter",
+     "year": 1
+    }
+   ]
+  },
+  {
+   "name": "Radish Salad",
+   "pt": "Salada de Rabanete",
+   "ingredients": [
+    {
+     "item": "Oil",
+     "qty": 1
+    },
+    {
+     "item": "Vinegar",
+     "qty": 1
+    },
+    {
+     "item": "Radish",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 21,
+     "season": "spring",
+     "year": 1
+    }
+   ]
+  },
+  {
+   "name": "Fruit Salad",
+   "pt": "Salada de Frutas",
+   "ingredients": [
+    {
+     "item": "Blueberry",
+     "qty": 1
+    },
+    {
+     "item": "Melon",
+     "qty": 1
+    },
+    {
+     "item": "Apricot",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 7,
+     "season": "fall",
+     "year": 2
+    }
+   ]
+  },
+  {
+   "name": "Blackberry Cobbler",
+   "pt": "Torta de Amora",
+   "ingredients": [
+    {
+     "item": "Blackberry",
+     "qty": 2
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    },
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 14,
+     "season": "fall",
+     "year": 2
+    }
+   ]
+  },
+  {
+   "name": "Cranberry Candy",
+   "pt": "Bala de Oxicoco",
+   "ingredients": [
+    {
+     "item": "Cranberries",
+     "qty": 1
+    },
+    {
+     "item": "Apple",
+     "qty": 1
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 28,
+     "season": "winter",
+     "year": 1
+    }
+   ]
+  },
+  {
+   "name": "Bruschetta",
+   "pt": "Bruschetta",
+   "ingredients": [
+    {
+     "item": "Bread",
+     "qty": 1
+    },
+    {
+     "item": "Oil",
+     "qty": 1
+    },
+    {
+     "item": "Tomato",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 21,
+     "season": "winter",
+     "year": 2
+    }
+   ]
+  },
+  {
+   "name": "Coleslaw",
+   "pt": "Salada de Repolho",
+   "ingredients": [
+    {
+     "item": "Red Cabbage",
+     "qty": 1
+    },
+    {
+     "item": "Vinegar",
+     "qty": 1
+    },
+    {
+     "item": "Mayonnaise",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 14,
+     "season": "spring",
+     "year": 1
+    }
+   ]
+  },
+  {
+   "name": "Fiddlehead Risotto",
+   "pt": "Risoto de Samambaia",
+   "ingredients": [
+    {
+     "item": "Oil",
+     "qty": 1
+    },
+    {
+     "item": "Fiddlehead Fern",
+     "qty": 1
+    },
+    {
+     "item": "Garlic",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 28,
+     "season": "fall",
+     "year": 2
+    }
+   ]
+  },
+  {
+   "name": "Poppyseed Muffin",
+   "pt": "Muffin de Papoula",
+   "ingredients": [
+    {
+     "item": "Poppy",
+     "qty": 1
+    },
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 7,
+     "season": "winter",
+     "year": 2
+    }
+   ]
+  },
+  {
+   "name": "Chowder",
+   "pt": "Sopa de Mariscos",
+   "ingredients": [
+    {
+     "item": "Clam",
+     "qty": 1
+    },
+    {
+     "item": "Milk",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Willy",
+     "hearts": 3
+    }
+   ]
+  },
+  {
+   "name": "Fish Stew",
+   "pt": "Ensopado de Peixe",
+   "ingredients": [
+    {
+     "item": "Crayfish",
+     "qty": 1
+    },
+    {
+     "item": "Mussel",
+     "qty": 1
+    },
+    {
+     "item": "Periwinkle",
+     "qty": 1
+    },
+    {
+     "item": "Tomato",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Willy",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Escargot",
+   "pt": "Escargô",
+   "ingredients": [
+    {
+     "item": "Snail",
+     "qty": 1
+    },
+    {
+     "item": "Garlic",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Willy",
+     "hearts": 5
+    }
+   ]
+  },
+  {
+   "name": "Lobster Bisque",
+   "pt": "Bisque de Lagosta",
+   "ingredients": [
+    {
+     "item": "Lobster",
+     "qty": 1
+    },
+    {
+     "item": "Milk",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 14,
+     "season": "winter",
+     "year": 2
+    },
+    {
+     "kind": "mail",
+     "npc": "Willy",
+     "hearts": 9
+    }
+   ]
+  },
+  {
+   "name": "Maple Bar",
+   "pt": "Barra de Bordo",
+   "ingredients": [
+    {
+     "item": "Maple Syrup",
+     "qty": 1
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    },
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 14,
+     "season": "summer",
+     "year": 2
+    }
+   ]
+  },
+  {
+   "name": "Crab Cakes",
+   "pt": "Bolinhos de Caranguejo",
+   "ingredients": [
+    {
+     "item": "Crab",
+     "qty": 1
+    },
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    },
+    {
+     "item": "Egg",
+     "qty": 1
+    },
+    {
+     "item": "Oil",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 21,
+     "season": "fall",
+     "year": 2
+    }
+   ]
+  },
+  {
+   "name": "Shrimp Cocktail",
+   "pt": "Coquetel de Camarão",
+   "ingredients": [
+    {
+     "item": "Tomato",
+     "qty": 1
+    },
+    {
+     "item": "Shrimp",
+     "qty": 1
+    },
+    {
+     "item": "Wild Horseradish",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "tv",
+     "day": 28,
+     "season": "winter",
+     "year": 2
+    }
+   ]
+  },
+  {
+   "name": "Ginger Ale",
+   "pt": "Refrigerante de Gengibre",
+   "ingredients": [
+    {
+     "item": "Ginger",
+     "qty": 3
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "shop",
+     "where": "Anão do Vulcão (Masmorra do Vulcão)",
+     "price": "1.000g"
+    }
+   ]
+  },
+  {
+   "name": "Banana Pudding",
+   "pt": "Pudim de Banana",
+   "ingredients": [
+    {
+     "item": "Banana",
+     "qty": 1
+    },
+    {
+     "item": "Milk",
+     "qty": 1
+    },
+    {
+     "item": "Sugar",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "shop",
+     "where": "Comerciante da Ilha",
+     "price": "30 Fragmentos de Osso"
+    }
+   ]
+  },
+  {
+   "name": "Mango Sticky Rice",
+   "pt": "Arroz Doce com Manga",
+   "ingredients": [
+    {
+     "item": "Mango",
+     "qty": 1
+    },
+    {
+     "item": "Coconut",
+     "qty": 1
+    },
+    {
+     "item": "Rice",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Leo",
+     "hearts": 7
+    }
+   ]
+  },
+  {
+   "name": "Poi",
+   "pt": "Poi",
+   "ingredients": [
+    {
+     "item": "Taro Root",
+     "qty": 4
+    }
+   ],
+   "sources": [
+    {
+     "kind": "mail",
+     "npc": "Leo",
+     "hearts": 3
+    }
+   ]
+  },
+  {
+   "name": "Tropical Curry",
+   "pt": "Curry Tropical",
+   "ingredients": [
+    {
+     "item": "Coconut",
+     "qty": 1
+    },
+    {
+     "item": "Pineapple",
+     "qty": 1
+    },
+    {
+     "item": "Hot Pepper",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "shop",
+     "where": "Resort da Ilha Gengibre (Gus)",
+     "price": "2.000g"
+    }
+   ]
+  },
+  {
+   "name": "Squid Ink Ravioli",
+   "pt": "Ravióli com Tinta de Lula",
+   "ingredients": [
+    {
+     "item": "Squid Ink",
+     "qty": 1
+    },
+    {
+     "item": "Wheat Flour",
+     "qty": 1
+    },
+    {
+     "item": "Tomato",
+     "qty": 1
+    }
+   ],
+   "sources": [
+    {
+     "kind": "skill",
+     "skill": "Combate",
+     "level": 9
+    }
+   ]
+  },
+  {
+   "name": "Moss Soup",
+   "pt": "Sopa de Musgo",
+   "ingredients": [
+    {
+     "item": "Moss",
+     "qty": 20
+    }
+   ],
+   "sources": [
+    {
+     "kind": "skill",
+     "skill": "Coleta",
+     "level": 3
+    }
+   ]
+  }
+ ],
+ "skills": [
+  {
+   "id": "farming",
+   "label": "Cultivo",
+   "emoji": "🌾",
+   "xp": "Colher plantações e cuidar dos animais (fazer carinho, ordenhar, tosquiar e recolher os produtos).",
+   "perLevel": "Cada nível melhora o uso da enxada e do regador.",
+   "unlocks": [
+    [
+     "Espantalho",
+     "Fertilizante Básico"
+    ],
+    [
+     "Máquina de Maionese",
+     "Cerca de Pedra"
+    ],
+    [
+     "Irrigador",
+     "Casa de Abelhas",
+     "Acelerador de Crescimento",
+     "Almoço do Fazendeiro (receita)"
+    ],
+    [
+     "Jarra de Conservas",
+     "Solo Retentor Básico",
+     "Cerca de Ferro"
+    ],
+    [],
+    [
+     "Prensa de Queijo",
+     "Cerca de Madeira de Lei",
+     "Irrigador de Qualidade"
+    ],
+    [
+     "Tear",
+     "Solo Retentor de Qualidade",
+     "Máquina de Óleo"
+    ],
+    [
+     "Barril",
+     "Acelerador de Crescimento Deluxe"
+    ],
+    [
+     "Máquina de Sementes",
+     "Irrigador de Irídio",
+     "Fertilizante de Qualidade"
+    ],
+    []
+   ],
+   "level5": [
+    {
+     "name": "Pecuarista",
+     "effect": "Produtos animais valem 20% a mais."
+    },
+    {
+     "name": "Lavrador",
+     "effect": "Plantações valem 10% a mais."
+    }
+   ],
+   "level10": [
+    [
+     {
+      "name": "Mestre do Galinheiro",
+      "effect": "Fica amigo das aves mais rápido, chocadeira na metade do tempo e produtos de melhor qualidade."
+     },
+     {
+      "name": "Pastor",
+      "effect": "Fica amigo dos animais do estábulo mais rápido, ovelhas dão lã mais vezes e produtos de melhor qualidade."
+     }
+    ],
+    [
+     {
+      "name": "Artesão",
+      "effect": "Produtos artesanais (vinho, queijo, geleia…) valem 40% a mais."
+     },
+     {
+      "name": "Agricultor",
+      "effect": "Todas as plantações crescem 10% mais rápido."
+     }
+    ]
+   ],
+   "mastery": {
+    "perk": "Animais podem receber Biscoitos Dourados de Animais, que dobram a produção para sempre (menos porcos).",
+    "rewards": [
+     "Foice de Irídio: colhe qualquer plantação e junta muito feno.",
+     "Estátua das Bênçãos (receita): uma bênção diferente por dia."
+    ]
+   }
+  },
+  {
+   "id": "mining",
+   "label": "Mineração",
+   "emoji": "⛏️",
+   "xp": "Quebrar pedras, com picareta, bomba ou qualquer outro jeito.",
+   "perLevel": "Cada nível melhora o uso da picareta.",
+   "unlocks": [
+    [
+     "Bomba Cereja"
+    ],
+    [
+     "Escada"
+    ],
+    [
+     "Delícia do Minerador (receita)"
+    ],
+    [
+     "Anel Brilhante",
+     "Transmutar (Ferro)"
+    ],
+    [],
+    [
+     "Bomba"
+    ],
+    [
+     "Transmutar (Ouro)"
+    ],
+    [
+     "Megabomba"
+    ],
+    [
+     "Cristalário"
+    ],
+    []
+   ],
+   "level5": [
+    {
+     "name": "Minerador",
+     "effect": "+1 minério por veio."
+    },
+    {
+     "name": "Geólogo",
+     "effect": "50% de chance de pedras preciosas virem em dobro."
+    }
+   ],
+   "level10": [
+    [
+     {
+      "name": "Ferreiro",
+      "effect": "Barras de metal valem 50% a mais."
+     },
+     {
+      "name": "Garimpeiro",
+      "effect": "Dobro de chance de achar carvão."
+     }
+    ],
+    [
+     {
+      "name": "Escavador",
+      "effect": "Dobro de chance de achar geodos."
+     },
+     {
+      "name": "Gemólogo",
+      "effect": "Minerais e pedras preciosas valem 30% a mais."
+     }
+    ]
+   ],
+   "mastery": {
+    "perk": "Pedras com joias dão o dobro de joias.",
+    "rewards": [
+     "Estátua do Rei Anão (receita): escolha um de dois poderes de mineração por dia.",
+     "Fornalha Pesada (receita): mais eficiente; cada uso gasta 25 minérios e 3 carvões."
+    ]
+   }
+  },
+  {
+   "id": "foraging",
+   "label": "Coleta",
+   "emoji": "🌿",
+   "xp": "Pegar itens do chão, cortar árvores e tocos, colher frutas silvestres, peneirar e cavar pontos de artefato.",
+   "perLevel": "Cada nível melhora o uso do machado.",
+   "unlocks": [
+    [
+     "Sementes Silvestres (Primavera)",
+     "Lanche de Campo (receita)"
+    ],
+    [
+     "Forno de Carvão"
+    ],
+    [
+     "Kit de Fogueira",
+     "Sopa de Musgo (receita)"
+    ],
+    [
+     "Sementes Silvestres (Verão)",
+     "Extrator de Seiva",
+     "Tora de Cogumelos"
+    ],
+    [],
+    [
+     "Para-raios",
+     "Sementes Silvestres (Outono)",
+     "Totem de Teleporte: Praia"
+    ],
+    [
+     "Sementes Silvestres (Inverno)",
+     "Totem de Teleporte: Montanhas",
+     "Fertilizante de Árvore"
+    ],
+    [
+     "Hambúrguer de Sobrevivência (receita)",
+     "Totem de Teleporte: Fazenda",
+     "Kit de Barraca"
+    ],
+    [
+     "Totem da Chuva"
+    ],
+    []
+   ],
+   "level5": [
+    {
+     "name": "Silvicultor",
+     "effect": "Árvores, tocos e toras dão 25% mais madeira."
+    },
+    {
+     "name": "Coletor",
+     "effect": "20% de chance de colher o item silvestre em dobro."
+    }
+   ],
+   "level10": [
+    [
+     {
+      "name": "Lenhador",
+      "effect": "Árvores podem dar Madeira de Lei."
+     },
+     {
+      "name": "Extrator",
+      "effect": "Xaropes (seiva, bordo…) valem 25% a mais."
+     }
+    ],
+    [
+     {
+      "name": "Botânico",
+      "effect": "Itens silvestres sempre com a melhor qualidade."
+     },
+     {
+      "name": "Rastreador",
+      "effect": "Mostra onde estão os itens silvestres do mapa."
+     }
+    ]
+   ],
+   "mastery": {
+    "perk": "Caixas Misteriosas Douradas, com itens melhores.",
+    "rewards": [
+     "Semente de Árvore Mística (receita): planta uma árvore especial.",
+     "Totem do Tesouro (receita): faz aparecer um círculo de pontos de tesouro para cavar."
+    ]
+   }
+  },
+  {
+   "id": "fishing",
+   "label": "Pesca",
+   "emoji": "🎣",
+   "xp": "Pescar peixes, lixo e algas e recolher os covos (armadilhas de caranguejo).",
+   "perLevel": "Cada nível aumenta a barra de pesca, a chance de peixe de qualidade e diminui a espera pela fisgada.",
+   "unlocks": [
+    [
+     "Isca"
+    ],
+    [
+     "Covo"
+    ],
+    [
+     "Prato do Mar (receita)"
+    ],
+    [
+     "Isca Deluxe",
+     "Caixa de Minhocas",
+     "Máquina de Reciclagem"
+    ],
+    [],
+    [
+     "Máquina de Isca",
+     "Girador",
+     "Boia Armadilha"
+    ],
+    [
+     "Boia Sonar",
+     "Boia de Cortiça",
+     "Caçador de Tesouros"
+    ],
+    [
+     "Caixa de Minhocas Deluxe",
+     "Anzol Farpado",
+     "Girador Enfeitado"
+    ],
+    [
+     "Pudim de Espuma do Mar (receita)",
+     "Ímã"
+    ],
+    []
+   ],
+   "level5": [
+    {
+     "name": "Pescador",
+     "effect": "Peixes valem 25% a mais."
+    },
+    {
+     "name": "Armadilheiro",
+     "effect": "Covos pedem menos material para fazer."
+    }
+   ],
+   "level10": [
+    [
+     {
+      "name": "Pescador Mestre",
+      "effect": "Peixes valem 50% a mais."
+     },
+     {
+      "name": "Pirata",
+      "effect": "Dobro de chance de achar tesouro."
+     }
+    ],
+    [
+     {
+      "name": "Marinheiro",
+      "effect": "Covos nunca pegam lixo."
+     },
+     {
+      "name": "Mestre das Iscas",
+      "effect": "Covos funcionam sem isca."
+     }
+    ]
+   ],
+   "mastery": {
+    "perk": "Baús de Tesouro Dourados passam a aparecer na pesca.",
+    "rewards": [
+     "Vara de Irídio Avançada: usa até duas boias ao mesmo tempo.",
+     "Isca Desafio (receita): uma pesca perfeita dá o triplo de peixes; cada peixe que escapa diminui a quantidade."
+    ]
+   }
+  },
+  {
+   "id": "combat",
+   "label": "Combate",
+   "emoji": "⚔️",
+   "xp": "Derrotar monstros.",
+   "perLevel": "Alguns níveis aumentam a vida máxima.",
+   "unlocks": [
+    [
+     "Anel Resistente"
+    ],
+    [
+     "Bife de Inseto"
+    ],
+    [
+     "Elixir da Vida",
+     "Travessa de Raízes (receita)"
+    ],
+    [
+     "Anel do Guerreiro"
+    ],
+    [],
+    [
+     "Prensa de Ovo de Gosma",
+     "Óleo de Alho"
+    ],
+    [
+     "Anel de Yoba",
+     "Anel de Espinhos"
+    ],
+    [
+     "Incubadora de Gosma",
+     "Munição Explosiva"
+    ],
+    [
+     "Anel de Irídio",
+     "Ravióli com Tinta de Lula (receita)"
+    ],
+    []
+   ],
+   "level5": [
+    {
+     "name": "Lutador",
+     "effect": "Todo ataque causa 10% a mais de dano e +15 de vida."
+    },
+    {
+     "name": "Batedor",
+     "effect": "Chance de crítico 50% maior."
+    }
+   ],
+   "level10": [
+    [
+     {
+      "name": "Bruto",
+      "effect": "+15% de dano."
+     },
+     {
+      "name": "Defensor",
+      "effect": "+25 de vida máxima."
+     }
+    ],
+    [
+     {
+      "name": "Acrobata",
+      "effect": "O golpe especial recarrega na metade do tempo."
+     },
+     {
+      "name": "Desesperado",
+      "effect": "Golpes críticos causam o dobro de dano."
+     }
+    ]
+   ],
+   "mastery": {
+    "perk": "Ganha um espaço a mais para bijuterias (trinkets), que dão poderes especiais e são achadas nas aventuras.",
+    "rewards": [
+     "Bigorna (receita): reforja bijuterias com atributos aleatórios; cada uso gasta 3 barras de irídio.",
+     "Miniforja (receita): uma forja dos anões em casa."
+    ]
+   }
+  }
+ ],
+ "xpTable": [
+  100,
+  380,
+  770,
+  1300,
+  2150,
+  3300,
+  4800,
+  6900,
+  10000,
+  15000
+ ],
+ "masteryCost": [
+  10000,
+  15000,
+  20000,
+  25000,
+  30000
+ ],
+ "animals": [
+  {
+   "id": "chicken",
+   "pt": "Galinha",
+   "emoji": "🐔",
+   "home": "coop",
+   "building": "Galinheiro",
+   "price": 800,
+   "everyDays": 1,
+   "product": {
+    "name": "Ovo",
+    "value": 50,
+    "note": "Ovo Grande: 95g"
+   },
+   "artisan": {
+    "name": "Maionese",
+    "value": 190,
+    "machine": "Máquina de Maionese"
+   }
+  },
+  {
+   "id": "duck",
+   "pt": "Pato",
+   "emoji": "🦆",
+   "home": "coop",
+   "building": "Galinheiro Grande",
+   "price": 1200,
+   "everyDays": 2,
+   "product": {
+    "name": "Ovo de Pato",
+    "value": 95
+   },
+   "extra": {
+    "name": "Pena de Pato",
+    "value": 250,
+    "note": "com amizade alta"
+   },
+   "artisan": {
+    "name": "Maionese de Pato",
+    "value": 375,
+    "machine": "Máquina de Maionese"
+   }
+  },
+  {
+   "id": "void-chicken",
+   "pt": "Galinha do Vazio",
+   "emoji": "🐓",
+   "home": "coop",
+   "building": "Galinheiro Grande",
+   "price": null,
+   "everyDays": 1,
+   "howToGet": "Choque um Ovo do Vazio na chocadeira. O Krobus, nos esgotos, vende o ovo.",
+   "product": {
+    "name": "Ovo do Vazio",
+    "value": 65
+   },
+   "artisan": {
+    "name": "Maionese do Vazio",
+    "value": 275,
+    "machine": "Máquina de Maionese"
+   }
+  },
+  {
+   "id": "rabbit",
+   "pt": "Coelho",
+   "emoji": "🐰",
+   "home": "coop",
+   "building": "Galinheiro Deluxe",
+   "price": 8000,
+   "everyDays": 4,
+   "product": {
+    "name": "Lã",
+    "value": 340
+   },
+   "extra": {
+    "name": "Pé de Coelho",
+    "value": 565,
+    "note": "com amizade alta"
+   },
+   "artisan": {
+    "name": "Tecido",
+    "value": 470,
+    "machine": "Tear"
+   }
+  },
+  {
+   "id": "dinosaur",
+   "pt": "Dinossauro",
+   "emoji": "🦖",
+   "home": "coop",
+   "building": "Galinheiro Grande",
+   "price": null,
+   "everyDays": 7,
+   "howToGet": "Choque um Ovo de Dinossauro na chocadeira. O ovo aparece em pontos de artefato e nas minas.",
+   "product": {
+    "name": "Ovo de Dinossauro",
+    "value": 350
+   },
+   "artisan": {
+    "name": "Maionese de Dinossauro",
+    "value": 800,
+    "machine": "Máquina de Maionese"
+   }
+  },
+  {
+   "id": "cow",
+   "pt": "Vaca",
+   "emoji": "🐄",
+   "home": "barn",
+   "building": "Estábulo",
+   "price": 1500,
+   "everyDays": 1,
+   "product": {
+    "name": "Leite",
+    "value": 125,
+    "note": "Leite Grande: 190g"
+   },
+   "artisan": {
+    "name": "Queijo",
+    "value": 230,
+    "machine": "Prensa de Queijo"
+   }
+  },
+  {
+   "id": "goat",
+   "pt": "Cabra",
+   "emoji": "🐐",
+   "home": "barn",
+   "building": "Estábulo Grande",
+   "price": 4000,
+   "everyDays": 2,
+   "product": {
+    "name": "Leite de Cabra",
+    "value": 225,
+    "note": "Leite de Cabra Grande: 345g"
+   },
+   "artisan": {
+    "name": "Queijo de Cabra",
+    "value": 400,
+    "machine": "Prensa de Queijo"
+   }
+  },
+  {
+   "id": "sheep",
+   "pt": "Ovelha",
+   "emoji": "🐑",
+   "home": "barn",
+   "building": "Estábulo Deluxe",
+   "price": 8000,
+   "everyDays": 3,
+   "product": {
+    "name": "Lã",
+    "value": 340,
+    "note": "precisa de tesoura"
+   },
+   "artisan": {
+    "name": "Tecido",
+    "value": 470,
+    "machine": "Tear"
+   }
+  },
+  {
+   "id": "pig",
+   "pt": "Porco",
+   "emoji": "🐖",
+   "home": "barn",
+   "building": "Estábulo Deluxe",
+   "price": 16000,
+   "everyDays": 1,
+   "product": {
+    "name": "Trufa",
+    "value": 625,
+    "note": "cava fora do estábulo; não sai na chuva nem no inverno"
+   },
+   "artisan": {
+    "name": "Óleo de Trufa",
+    "value": 1065,
+    "machine": "Máquina de Óleo"
+   }
+  },
+  {
+   "id": "ostrich",
+   "pt": "Avestruz",
+   "emoji": "🪶",
+   "home": "barn",
+   "building": "Estábulo",
+   "price": null,
+   "everyDays": 7,
+   "howToGet": "Choque um Ovo de Avestruz na Incubadora de Avestruz, colocada dentro do Estábulo. O ovo e a receita da incubadora vêm da Ilha Gengibre (Escritório de Campo).",
+   "product": {
+    "name": "Ovo de Avestruz",
+    "value": 600
+   }
+  }
+ ],
+ "strategies": [
+  {
+   "title": "🐖 Porcos são os campeões",
+   "text": "Cada trufa vale 625g e vira Óleo de Trufa (1.065g). Com a profissão Botânico (Coleta), toda trufa sai com qualidade irídio e vale o dobro (1.250g), mais que o Óleo de Trufa sem a profissão Artesão. Solte os porcos todo dia de sol fora do inverno."
+  },
+  {
+   "title": "🧀 Transforme quase tudo",
+   "text": "Ovo vira maionese, leite vira queijo, lã vira tecido. O produto artesanal vale muito mais que o original. Tenha uma máquina por animal, ou quase, para não acumular."
+  },
+  {
+   "title": "🎓 Escolha Lavrador e depois Artesão",
+   "text": "Pecuarista dá +20% só no produto cru. Se você processa, o caminho é Lavrador (nível 5 de Cultivo) e Artesão (nível 10): +40% em maionese, queijo, tecido e óleo."
+  },
+  {
+   "title": "🍷 Envelheça o queijo no porão",
+   "text": "Com a 3ª reforma da casa, coloque queijo e queijo de cabra em barris no porão. O queijo chega à qualidade irídio e vale o dobro."
+  },
+  {
+   "title": "❤️ Amizade dá ovo e leite grandes",
+   "text": "Faça carinho todo dia, deixe sair nos dias de sol e mantenha feno no comedouro. Animais felizes dão produtos grandes e de qualidade melhor; patos e coelhos só soltam pena e pé de coelho com amizade alta."
+  },
+  {
+   "title": "🦆 Pato e coelho para o Centro Comunitário",
+   "text": "Pena de Pato e Pé de Coelho são raros e valem muito. Vale guardar alguns para pacotes e presentes antes de vender."
+  },
+  {
+   "title": "🌾 Feno de graça",
+   "text": "Construa um Silo e corte grama com a foice: o feno vai direto para lá. Plante grama (Semente de Grama) perto do estábulo para os animais comerem no pasto e economizar feno."
+  },
+  {
+   "title": "🧺 Deixe o trabalho com as máquinas",
+   "text": "O Coletor Automático (Marnie) junta os produtos do galinheiro e do estábulo sozinho, e as versões Deluxe põem o feno sozinhas. Com a Maestria de Cultivo, Biscoitos Dourados de Animais dobram a produção de um animal para sempre."
+  }
+ ],
+ "pets": [
+  {
+   "kind": "cat",
+   "label": "Gato",
+   "emoji": "🐱",
+   "styles": 5,
+   "howToGet": "O primeiro vem com a Marnie, se você escolheu gato ao criar o personagem. Outros: licença na Fazenda da Marnie, 40.000g.",
+   "hat": true,
+   "gifts": [
+    {
+     "item": "Peixe de rio da montanha (exceto Lenda)",
+     "chance": 34.4
+    },
+    {
+     "item": "Peixe de rio da floresta (exceto Gobião e Peixe-geleira)",
+     "chance": 34.4
+    },
+    {
+     "item": "Asa de Morcego (2)",
+     "chance": 6.8
+    },
+    {
+     "item": "Camarão",
+     "chance": 5.7
+    },
+    {
+     "item": "Caracol",
+     "chance": 5.7
+    },
+    {
+     "item": "Litorina",
+     "chance": 5.7
+    },
+    {
+     "item": "Queijo",
+     "chance": 3.4
+    },
+    {
+     "item": "Pé de Coelho",
+     "chance": 1.7
+    },
+    {
+     "item": "Pena de Pato",
+     "chance": 1.7
+    }
+   ]
+  },
+  {
+   "kind": "dog",
+   "label": "Cachorro",
+   "emoji": "🐶",
+   "styles": 5,
+   "howToGet": "O primeiro vem com a Marnie, se você escolheu cachorro ao criar o personagem. Outros: licença na Fazenda da Marnie, 40.000g.",
+   "hat": true,
+   "gifts": [
+    {
+     "item": "Fragmento de Osso (3–4)",
+     "chance": 31
+    },
+    {
+     "item": "Argila (2)",
+     "chance": 15.5
+    },
+    {
+     "item": "Madeira de Lei",
+     "chance": 15.5
+    },
+    {
+     "item": "Madeira Flutuante",
+     "chance": 15.5
+    },
+    {
+     "item": "Pedra",
+     "chance": 15.5
+    },
+    {
+     "item": "Ânfora Lascada, Ponta de Flecha ou Baú de Artefatos (cada)",
+     "chance": 0.78
+    },
+    {
+     "item": "Um artefato raro (Ovo de Dinossauro, Boneca Antiga…; cada)",
+     "chance": 0.28
+    },
+    {
+     "item": "Um osso pré-histórico (crânio, tíbia…; cada)",
+     "chance": 0.22
+    }
+   ]
+  },
+  {
+   "kind": "turtle",
+   "label": "Tartaruga",
+   "emoji": "🐢",
+   "styles": 2,
+   "howToGet": "Só por licença na Fazenda da Marnie: 60.000g ou 500.000g, conforme a variedade.",
+   "hat": false,
+   "gifts": [
+    {
+     "item": "Amêijoa",
+     "chance": 21.74
+    },
+    {
+     "item": "Coral",
+     "chance": 21.74
+    },
+    {
+     "item": "Ouriço-do-mar",
+     "chance": 21.74
+    },
+    {
+     "item": "Concha de Náutilo",
+     "chance": 10.87
+    },
+    {
+     "item": "Concha Arco-íris",
+     "chance": 4.35
+    },
+    {
+     "item": "Água-viva do Mar",
+     "chance": 4.35
+    },
+    {
+     "item": "Água-viva da Caverna",
+     "chance": 3.26
+    },
+    {
+     "item": "Lagosta, Lagostim, Caranguejo, Berbigão ou Mexilhão (cada)",
+     "chance": 2.17
+    },
+    {
+     "item": "Pudim de Espuma do Mar",
+     "chance": 1.09
+    }
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "coop",
+   "pt": "Galinheiro",
+   "emoji": "🐔",
+   "builder": "robin",
+   "group": "animais",
+   "gold": 4000,
+   "materials": [
+    {
+     "item": "Wood",
+     "qty": 300
+    },
+    {
+     "item": "Stone",
+     "qty": 100
+    }
+   ],
+   "days": 3,
+   "effect": "Até 4 aves. Começa com galinhas."
+  },
+  {
+   "id": "big-coop",
+   "pt": "Galinheiro Grande",
+   "emoji": "🐔",
+   "builder": "robin",
+   "group": "animais",
+   "gold": 10000,
+   "materials": [
+    {
+     "item": "Wood",
+     "qty": 400
+    },
+    {
+     "item": "Stone",
+     "qty": 150
+    }
+   ],
+   "days": 3,
+   "requires": "Galinheiro",
+   "effect": "Até 8 aves. Libera patos e a chocadeira."
+  },
+  {
+   "id": "deluxe-coop",
+   "pt": "Galinheiro Deluxe",
+   "emoji": "🐔",
+   "builder": "robin",
+   "group": "animais",
+   "gold": 20000,
+   "materials": [
+    {
+     "item": "Wood",
+     "qty": 500
+    },
+    {
+     "item": "Stone",
+     "qty": 200
+    }
+   ],
+   "days": 3,
+   "requires": "Galinheiro Grande",
+   "effect": "Até 12 aves, alimentação automática. Libera coelhos e dinossauros."
+  },
+  {
+   "id": "barn",
+   "pt": "Estábulo",
+   "emoji": "🐄",
+   "builder": "robin",
+   "group": "animais",
+   "gold": 6000,
+   "materials": [
+    {
+     "item": "Wood",
+     "qty": 350
+    },
+    {
+     "item": "Stone",
+     "qty": 150
+    }
+   ],
+   "days": 3,
+   "effect": "Até 4 animais. Começa com vacas."
+  },
+  {
+   "id": "big-barn",
+   "pt": "Estábulo Grande",
+   "emoji": "🐄",
+   "builder": "robin",
+   "group": "animais",
+   "gold": 12000,
+   "materials": [
+    {
+     "item": "Wood",
+     "qty": 450
+    },
+    {
+     "item": "Stone",
+     "qty": 200
+    }
+   ],
+   "days": 3,
+   "requires": "Estábulo",
+   "effect": "Até 8 animais. Libera cabras e animais podem ter filhotes."
+  },
+  {
+   "id": "deluxe-barn",
+   "pt": "Estábulo Deluxe",
+   "emoji": "🐄",
+   "builder": "robin",
+   "group": "animais",
+   "gold": 25000,
+   "materials": [
+    {
+     "item": "Wood",
+     "qty": 550
+    },
+    {
+     "item": "Stone",
+     "qty": 300
+    }
+   ],
+   "days": 3,
+   "requires": "Estábulo Grande",
+   "effect": "Até 12 animais, alimentação automática. Libera ovelhas e porcos."
+  },
+  {
+   "id": "slime-hutch",
+   "pt": "Viveiro de Gosmas",
+   "emoji": "🟢",
+   "builder": "robin",
+   "group": "animais",
+   "gold": 10000,
+   "materials": [
+    {
+     "item": "Stone",
+     "qty": 500
+    },
+    {
+     "item": "Refined Quartz",
+     "qty": 10
+    },
+    {
+     "item": "Iridium Bar",
+     "qty": 1
+    }
+   ],
+   "days": 3,
+   "effect": "Cria até 20 gosmas, que soltam bolas de gosma."
+  },
+  {
+   "id": "fish-pond",
+   "pt": "Viveiro de Peixes",
+   "emoji": "🐟",
+   "builder": "robin",
+   "group": "animais",
+   "gold": 5000,
+   "materials": [
+    {
+     "item": "Stone",
+     "qty": 200
+    },
+    {
+     "item": "Seaweed",
+     "qty": 5
+    },
+    {
+     "item": "Green Algae",
+     "qty": 5
+    }
+   ],
+   "days": 2,
+   "effect": "Cria peixes, que se multiplicam e dão produtos como ovas."
+  },
+  {
+   "id": "stable",
+   "pt": "Cocheira",
+   "emoji": "🐴",
+   "builder": "robin",
+   "group": "animais",
+   "gold": 10000,
+   "materials": [
+    {
+     "item": "Hardwood",
+     "qty": 100
+    },
+    {
+     "item": "Iron Bar",
+     "qty": 5
+    }
+   ],
+   "days": 2,
+   "effect": "Vem com um cavalo para andar mais rápido."
+  },
+  {
+   "id": "pet-bowl",
+   "pt": "Tigela de Pet",
+   "emoji": "🥣",
+   "builder": "robin",
+   "group": "animais",
+   "gold": 5000,
+   "materials": [
+    {
+     "item": "Hardwood",
+     "qty": 25
+    }
+   ],
+   "days": 2,
+   "effect": "Uma tigela para cada pet a mais."
+  },
+  {
+   "id": "silo",
+   "pt": "Silo",
+   "emoji": "🌾",
+   "builder": "robin",
+   "group": "fazenda",
+   "gold": 100,
+   "materials": [
+    {
+     "item": "Stone",
+     "qty": 100
+    },
+    {
+     "item": "Clay",
+     "qty": 10
+    },
+    {
+     "item": "Copper Bar",
+     "qty": 5
+    }
+   ],
+   "days": 3,
+   "effect": "Guarda até 240 de feno cortado da grama com a foice."
+  },
+  {
+   "id": "well",
+   "pt": "Poço",
+   "emoji": "🪣",
+   "builder": "robin",
+   "group": "fazenda",
+   "gold": 1000,
+   "materials": [
+    {
+     "item": "Stone",
+     "qty": 75
+    }
+   ],
+   "days": 2,
+   "effect": "Enche o regador sem ir até o lago."
+  },
+  {
+   "id": "mill",
+   "pt": "Moinho",
+   "emoji": "🌬️",
+   "builder": "robin",
+   "group": "fazenda",
+   "gold": 2500,
+   "materials": [
+    {
+     "item": "Stone",
+     "qty": 50
+    },
+    {
+     "item": "Wood",
+     "qty": 150
+    },
+    {
+     "item": "Cloth",
+     "qty": 4
+    }
+   ],
+   "days": 2,
+   "effect": "Transforma trigo em farinha, beterraba em açúcar e arroz não moído em arroz."
+  },
+  {
+   "id": "shed",
+   "pt": "Galpão",
+   "emoji": "🛖",
+   "builder": "robin",
+   "group": "fazenda",
+   "gold": 15000,
+   "materials": [
+    {
+     "item": "Wood",
+     "qty": 300
+    }
+   ],
+   "days": 2,
+   "effect": "Espaço coberto para máquinas e barris."
+  },
+  {
+   "id": "big-shed",
+   "pt": "Galpão Grande",
+   "emoji": "🛖",
+   "builder": "robin",
+   "group": "fazenda",
+   "gold": 20000,
+   "materials": [
+    {
+     "item": "Wood",
+     "qty": 550
+    },
+    {
+     "item": "Stone",
+     "qty": 300
+    }
+   ],
+   "days": 2,
+   "requires": "Galpão",
+   "effect": "O dobro de espaço do Galpão."
+  },
+  {
+   "id": "shipping-bin",
+   "pt": "Caixa de Envio",
+   "emoji": "📦",
+   "builder": "robin",
+   "group": "fazenda",
+   "gold": 250,
+   "materials": [
+    {
+     "item": "Wood",
+     "qty": 150
+    }
+   ],
+   "days": 0,
+   "effect": "Uma caixa a mais para vender itens."
+  },
+  {
+   "id": "cabin",
+   "pt": "Cabana",
+   "emoji": "🏡",
+   "builder": "robin",
+   "group": "fazenda",
+   "gold": 100,
+   "materials": [
+    {
+     "item": "Wood",
+     "qty": 10
+    }
+   ],
+   "days": 0,
+   "effect": "Casa para um jogador a mais no modo cooperativo."
+  },
+  {
+   "id": "house-1",
+   "pt": "Reforma da casa 1: cozinha",
+   "emoji": "🍳",
+   "builder": "robin",
+   "group": "casa",
+   "gold": 10000,
+   "materials": [
+    {
+     "item": "Wood",
+     "qty": 450
+    }
+   ],
+   "days": 3,
+   "effect": "Ganha cozinha (para fazer receitas) e geladeira, e a casa fica maior."
+  },
+  {
+   "id": "house-2",
+   "pt": "Reforma da casa 2: quartos",
+   "emoji": "🛏️",
+   "builder": "robin",
+   "group": "casa",
+   "gold": 65000,
+   "materials": [
+    {
+     "item": "Hardwood",
+     "qty": 100
+    }
+   ],
+   "days": 3,
+   "requires": "Reforma da casa 1",
+   "effect": "Adiciona quarto das crianças e um quarto extra."
+  },
+  {
+   "id": "house-3",
+   "pt": "Reforma da casa 3: porão",
+   "emoji": "🍷",
+   "builder": "robin",
+   "group": "casa",
+   "gold": 100000,
+   "materials": [],
+   "days": 3,
+   "requires": "Reforma da casa 2",
+   "effect": "Ganha o porão, onde barris envelhecem vinho e queijo para subir a qualidade."
+  },
+  {
+   "id": "pam-house",
+   "pt": "Casa nova da Pam",
+   "emoji": "🏠",
+   "builder": "robin",
+   "group": "vila",
+   "gold": 500000,
+   "materials": [
+    {
+     "item": "Wood",
+     "qty": 950
+    }
+   ],
+   "days": 3,
+   "requires": "Depois da reforma 3 da casa, fale com a Robin",
+   "effect": "Troca o trailer da Pam e da Penny por uma casa."
+  },
+  {
+   "id": "shortcuts",
+   "pt": "Atalhos da vila",
+   "emoji": "🛤️",
+   "builder": "robin",
+   "group": "vila",
+   "gold": 300000,
+   "materials": [],
+   "days": 3,
+   "requires": "Depois da reforma 3 da casa, fale com a Robin",
+   "effect": "Abre atalhos pela vila e arredores."
+  },
+  {
+   "id": "earth-obelisk",
+   "pt": "Obelisco da Terra",
+   "emoji": "🗿",
+   "builder": "wizard",
+   "group": "magia",
+   "gold": 500000,
+   "materials": [
+    {
+     "item": "Iridium Bar",
+     "qty": 10
+    },
+    {
+     "item": "Earth Crystal",
+     "qty": 10
+    }
+   ],
+   "days": 0,
+   "effect": "Teleporte para as montanhas."
+  },
+  {
+   "id": "water-obelisk",
+   "pt": "Obelisco da Água",
+   "emoji": "🗿",
+   "builder": "wizard",
+   "group": "magia",
+   "gold": 500000,
+   "materials": [
+    {
+     "item": "Iridium Bar",
+     "qty": 5
+    },
+    {
+     "item": "Clam",
+     "qty": 10
+    },
+    {
+     "item": "Coral",
+     "qty": 10
+    }
+   ],
+   "days": 0,
+   "effect": "Teleporte para a praia."
+  },
+  {
+   "id": "desert-obelisk",
+   "pt": "Obelisco do Deserto",
+   "emoji": "🗿",
+   "builder": "wizard",
+   "group": "magia",
+   "gold": 1000000,
+   "materials": [
+    {
+     "item": "Iridium Bar",
+     "qty": 20
+    },
+    {
+     "item": "Coconut",
+     "qty": 10
+    },
+    {
+     "item": "Cactus Fruit",
+     "qty": 10
+    }
+   ],
+   "days": 0,
+   "effect": "Teleporte para o Deserto Calico."
+  },
+  {
+   "id": "island-obelisk",
+   "pt": "Obelisco da Ilha",
+   "emoji": "🗿",
+   "builder": "wizard",
+   "group": "magia",
+   "gold": 1000000,
+   "materials": [
+    {
+     "item": "Iridium Bar",
+     "qty": 10
+    },
+    {
+     "item": "Dragon Tooth",
+     "qty": 10
+    },
+    {
+     "item": "Banana",
+     "qty": 10
+    }
+   ],
+   "days": 0,
+   "requires": "Ter ido à Ilha Gengibre",
+   "effect": "Teleporte para a fazenda da Ilha Gengibre."
+  },
+  {
+   "id": "junimo-hut",
+   "pt": "Cabana Junimo",
+   "emoji": "🛖",
+   "builder": "wizard",
+   "group": "magia",
+   "gold": 20000,
+   "materials": [
+    {
+     "item": "Stone",
+     "qty": 200
+    },
+    {
+     "item": "Starfruit",
+     "qty": 9
+    },
+    {
+     "item": "Fiber",
+     "qty": 100
+    }
+   ],
+   "days": 0,
+   "requires": "Concluir o Centro Comunitário",
+   "effect": "Junimos colhem sozinhos as plantações em volta."
+  },
+  {
+   "id": "gold-clock",
+   "pt": "Relógio de Ouro",
+   "emoji": "🕰️",
+   "builder": "wizard",
+   "group": "magia",
+   "gold": 10000000,
+   "materials": [],
+   "days": 0,
+   "requires": "Concluir o Centro Comunitário",
+   "effect": "Impede que galhos, pedras e mato apareçam na fazenda e as cercas nunca estragam."
+  }
+ ],
+ "buildingGroups": {
+  "animais": "Animais",
+  "fazenda": "Fazenda",
+  "casa": "Casa",
+  "vila": "Vila",
+  "magia": "Mago"
+ }
+}

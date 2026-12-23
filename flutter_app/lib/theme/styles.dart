@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'palette.dart';
@@ -45,6 +46,14 @@ BoxShadow cssShadow(double dy, double blur, Color color) =>
 final panelShadow = [cssShadow(10, 24, Palette.shadowBlue), cssShadow(2, 4, Palette.shadowBrown)];
 
 final woodBorder = Border.all(color: Palette.wood, width: 2);
+
+/// Barra de status transparente, com ícones claros ou escuros conforme o fundo.
+SystemUiOverlayStyle systemBars({required bool darkBackground}) => SystemUiOverlayStyle(
+  statusBarColor: const Color(0x00000000),
+  statusBarIconBrightness: darkBackground ? Brightness.light : Brightness.dark,
+  systemNavigationBarColor: const Color(0x00000000),
+  systemNavigationBarIconBrightness: Brightness.light,
+);
 
 ThemeData appTheme() => ThemeData(
   useMaterial3: true,
