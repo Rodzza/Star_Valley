@@ -49,16 +49,17 @@ const homeTiles = <(String, String, Feature)>[
 
 /// Temas que a pessoa escolhe nas boas-vindas; viram atalhos no Início.
 enum Interest {
-  gifts('🎁', 'Presentes e amizades', [Feature.giftFinder, Feature.villagers]),
-  crops('🌱', 'Plantar e ganhar dinheiro', [Feature.cropPlanner, Feature.animals]),
-  calendar('📅', 'Festivais e aniversários', [Feature.calendar]),
-  recipes('🍳', 'Receitas', [Feature.recipes]),
-  building('🔨', 'Construções e reformas', [Feature.buildings]),
-  perfection('🏆', 'Perfeição e habilidades', [Feature.skills, Feature.saveProgress]);
+  gifts('moradores', 'Presentes e amizades', [Feature.giftFinder, Feature.villagers]),
+  crops('casa', 'Plantar e ganhar dinheiro', [Feature.cropPlanner, Feature.animals]),
+  calendar('estacoes', 'Festivais e aniversários', [Feature.calendar]),
+  recipes('receitas', 'Receitas', [Feature.recipes]),
+  building('ferramentas', 'Construções e reformas', [Feature.buildings]),
+  perfection('habilidades', 'Perfeição e habilidades', [Feature.skills, Feature.saveProgress]);
 
-  const Interest(this.emoji, this.label, this.features);
+  const Interest(this.art, this.label, this.features);
 
-  final String emoji;
+  /// Ilustração em assets/icons.
+  final String art;
   final String label;
   final List<Feature> features;
 

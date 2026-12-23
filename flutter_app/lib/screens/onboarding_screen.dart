@@ -5,13 +5,19 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/calendar.dart';
 import '../data/features.dart';
+import '../data/villagers.dart';
 import '../state/app_state.dart';
 import '../theme/palette.dart';
 import '../theme/styles.dart';
+import '../ui/art_image.dart';
 import '../ui/components.dart';
 import '../ui/pressable.dart';
+import '../ui/tab_bar.dart';
+import '../ui/ui_icon.dart';
+import 'calendar_screen.dart';
 
-/// Boas-vindas em 4 telas: apresentação, fazenda e dia, interesses, assistente flutuante.
+/// Boas-vindas em 5 telas: apresentação, fazenda e dia, interesses, o dia no jogo, onde fica cada coisa.
+/// A tela do assistente flutuante da versão web volta quando ele existir em Flutter.
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key, required this.onFinish});
 
@@ -22,7 +28,7 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class OnboardingScreenState extends State<OnboardingScreen> {
-  static const _steps = 4;
+  static const _steps = 5;
 
   int _step = 0;
   late final AppState _state;
@@ -96,28 +102,45 @@ class OnboardingScreenState extends State<OnboardingScreen> {
               _top(),
               const SizedBox(height: 12),
               Expanded(
-                child: SingleChildScrollView(
-                  key: ValueKey(_step),
-                  padding: const EdgeInsets.only(bottom: 16),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Palette.surface,
+                    border: woodBorder,
+                    borderRadius: BorderRadius.circular(22),
+                    boxShadow: panelShadow,
+                  ),
+                  clipBehavior: Clip.antiAlias,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: 10,
-                    children: switch (_step) {
-                      0 => _welcome(),
-                      1 => _farmAndDay(),
-                      2 => _interestList(),
-                      _ => _assistant(),
-                    },
+                    children: [
+                      Expanded(child: _FadeIn(key: ValueKey(_step), child: _page())),
+                      // Com a fonte do sistema muito grande, os botões não podem tomar o lugar do conteúdo.
+                      Padding(padding: const EdgeInsets.fromLTRB(18, 10, 18, 18), child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: _actions())),
+                    ],
                   ),
                 ),
               ),
-              _actions(),
             ],
           ),
         ),
       ),
     );
   }
+
+  Widget _page() => SingleChildScrollView(
+    padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 10,
+      children: switch (_step) {
+        0 => _welcome(),
+        1 => _farmAndDay(),
+        2 => _interestList(),
+        3 => _yourDay(),
+        _ => _tour(),
+      },
+    ),
+  );
 
   Widget _top() => ConstrainedBox(
     constraints: const BoxConstraints(minHeight: 50),
@@ -164,9 +187,9 @@ class OnboardingScreenState extends State<OnboardingScreen> {
     ),
     _title('Seu caderno do vale'),
     Text('Tudo o que você consulta no meio do jogo, num lugar só e em português.', style: _lead),
-    const _Point('🎁', [TextSpan(text: 'O presente certo para cada morador e os aniversários do dia')]),
-    const _Point('🌱', [TextSpan(text: 'O que plantar hoje para lucrar mais, receitas, animais e construções')]),
-    const _Point('💬', [TextSpan(text: 'Um botão sobre o jogo que mostra o que importa no dia, sem sair dele')]),
+    const _Point('moradores', 'O presente certo para cada morador e os aniversários do dia'),
+    const _Point('casa', 'O que plantar para lucrar mais, receitas, animais e construções'),
+    const _Point('estacoes', 'Os festivais e o que vem pela frente no seu jogo'),
     Padding(
       padding: const EdgeInsets.only(top: 6),
       child: Text('Gratuito, sem anúncios. App de fã, não oficial e não endossado pela ConcernedApe.', style: AppText.small),
@@ -190,15 +213,16 @@ class OnboardingScreenState extends State<OnboardingScreen> {
     ),
     Padding(padding: const EdgeInsets.only(top: 6), child: Text('Que dia é no seu jogo?', style: AppText.bold)),
     const SizedBox.shrink(),
-    Wrap(
+    Row(
       spacing: 8,
-      runSpacing: 8,
       children: [
-        for (final s in Season.values) AppChip(s.label, selected: _day.season == s, onTap: () => _setDay(GameDay(s, _day.day))),
+        for (final s in Season.values)
+          Expanded(child: _SeasonTile(s, on: _day.season == s, onTap: () => _setDay(GameDay(s, _day.day)))),
       ],
     ),
-    const SizedBox(height: 10),
+    const SizedBox(height: 2),
     Row(
+      mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.end,
       spacing: 10,
       children: [
@@ -254,29 +278,35 @@ class OnboardingScreenState extends State<OnboardingScreen> {
     ),
   ];
 
-  List<Widget> _assistant() => [
-    _title('Ajuda sem sair do jogo'),
-    Text.rich(
-      TextSpan(
-        style: _lead,
-        children: const [
-          TextSpan(text: 'O '),
-          TextSpan(text: 'assistente flutuante', style: TextStyle(fontWeight: FontWeight.w700)),
-          TextSpan(
-            text:
-                ' é um botão translúcido sobre o Stardew Valley. Tocando nele, você vê o dia: festival, aniversários, '
-                'Carrinho de Viagem e o que plantar.',
-          ),
-        ],
+  List<Widget> _yourDay() {
+    final villagers = _state.data.villagers;
+    final farm = _farm.text.trim();
+    return [
+      if (farm.isNotEmpty) Text(farm.toUpperCase(), semanticsLabel: farm, style: AppText.heavy.copyWith(fontSize: 12.8, letterSpacing: 0.77)),
+      _title('Seu dia no vale'),
+      Text('O app parte do dia que você marcou e avisa o que está chegando.', style: _lead),
+      const SizedBox.shrink(),
+      DayCard(_day.season, eventsOn(_day.season, _day.day, villagers)),
+      Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Semantics(header: true, child: Text('Vem aí', style: AppText.h2)),
       ),
+      for (final (ahead, events) in upcomingEvents(_day, villagers)) _Upcoming(ahead, events),
+      Text('No Calendário você vê a estação inteira.', style: AppText.small),
+    ];
+  }
+
+  List<Widget> _tour() => [
+    _title('Onde fica cada coisa'),
+    Text('A barra de baixo leva você a tudo:', style: _lead),
+    const _Place(AppTab.home, 'Seus atalhos, as categorias do jogo e a busca.'),
+    const _Place(AppTab.explore, 'Todas as funções, com o que cada uma faz.'),
+    const _Place(AppTab.saved, 'O que você marcar com a estrela, sempre à mão.'),
+    const _Place(AppTab.profile, 'Suas notas, o backup e o arquivo do seu save.'),
+    Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Text('Tudo fica guardado só no seu celular, sem criar conta. Para rever esta introdução, abra o Perfil.', style: AppText.small),
     ),
-    const _Point('🌙', [
-      TextSpan(text: 'Dormiu no jogo? Toque em '),
-      TextSpan(text: 'Dormi', style: TextStyle(fontWeight: FontWeight.w700)),
-      TextSpan(text: ' e ele passa para o dia seguinte.'),
-    ]),
-    const _Point('✋', [TextSpan(text: 'Arraste para qualquer canto ou até o ✕ para esconder.')]),
-    const _Point('🔒', [TextSpan(text: 'O Android pede a permissão "Exibir sobre outros apps" só quando você ativar.')]),
   ];
 
   Widget _actions() {
@@ -296,23 +326,150 @@ class OnboardingScreenState extends State<OnboardingScreen> {
   }
 }
 
-class _Point extends StatelessWidget {
-  const _Point(this.emoji, this.text);
+/// Conteúdo que entra subindo de leve a cada tela; parado se o Android pedir menos movimento.
+class _FadeIn extends StatelessWidget {
+  const _FadeIn({super.key, required this.child});
 
-  final String emoji;
-  final List<InlineSpan> text;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(begin: 0, end: 1),
+    duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 220),
+    curve: Curves.easeOut,
+    builder: (_, t, child) => Opacity(
+      opacity: t,
+      child: Transform.translate(offset: Offset(0, 12 * (1 - t)), child: child),
+    ),
+    child: child,
+  );
+}
+
+/// Ilustração do app no quadrinho escuro, como as categorias do Início.
+class _ArtTile extends StatelessWidget {
+  const _ArtTile(this.art);
+
+  final String art;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 48,
+    height: 48,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(color: Palette.tile, borderRadius: BorderRadius.circular(14)),
+    child: ArtImage(art, height: 36, maxWidth: 40, shadowOffset: 2),
+  );
+}
+
+/// Linha de papel com uma figura à esquerda.
+class _PaperRow extends StatelessWidget {
+  const _PaperRow({required this.leading, required this.child});
+
+  final Widget leading;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-    decoration: BoxDecoration(color: Palette.paper, borderRadius: BorderRadius.circular(12)),
-    child: Row(
+    decoration: BoxDecoration(color: Palette.paper, borderRadius: BorderRadius.circular(16)),
+    child: Row(spacing: 12, children: [leading, Expanded(child: child)]),
+  );
+}
+
+class _Point extends StatelessWidget {
+  const _Point(this.art, this.text);
+
+  final String art;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => _PaperRow(
+    leading: _ArtTile(art),
+    child: Text(text, style: AppText.body.copyWith(height: 1.35)),
+  );
+}
+
+/// Uma aba do app e o que há nela.
+class _Place extends StatelessWidget {
+  const _Place(this.tab, this.text);
+
+  final AppTab tab;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => _PaperRow(
+    leading: Container(
+      width: 48,
+      height: 48,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: Palette.ink, borderRadius: BorderRadius.circular(14)),
+      child: UiIcon(tab.icon, color: Palette.gold),
+    ),
+    child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ExcludeSemantics(child: Text(emoji, style: const TextStyle(fontSize: 20.8, height: 1.1))),
-        const SizedBox(width: 10),
-        Expanded(child: Text.rich(TextSpan(style: AppText.body.copyWith(height: 1.35), children: text))),
+        Text(tab.label, style: AppText.heavy.copyWith(height: 1.35)),
+        Text(text, style: AppText.body.copyWith(height: 1.35)),
       ],
+    ),
+  );
+}
+
+class _Upcoming extends StatelessWidget {
+  const _Upcoming(this.ahead, this.events);
+
+  final int ahead;
+  final DayEvents events;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+    decoration: BoxDecoration(color: Palette.paper, borderRadius: BorderRadius.circular(16)),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(ahead == 1 ? 'Amanhã' : 'Em $ahead dias', style: AppText.small),
+        for (final f in events.festivals) Text(f.name, style: AppText.bold.copyWith(height: 1.35)),
+        for (final v in events.birthdays) Text('🎂 Aniversário de ${displayName(v.name)}', style: AppText.bold.copyWith(height: 1.35)),
+      ],
+    ),
+  );
+}
+
+class _SeasonTile extends StatelessWidget {
+  const _SeasonTile(this.season, {required this.on, required this.onTap});
+
+  static const _art = {Season.spring: 'primavera', Season.summer: 'verao', Season.fall: 'outono', Season.winter: 'inverno'};
+
+  final Season season;
+  final bool on;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+    onTap: onTap,
+    selected: on,
+    scale: 0.96,
+    child: Container(
+      padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
+      decoration: BoxDecoration(color: on ? Palette.accent : Palette.tile, borderRadius: BorderRadius.circular(18)),
+      foregroundDecoration: on
+          ? BoxDecoration(border: Border.all(color: Palette.gold, width: 3), borderRadius: BorderRadius.circular(18))
+          : null,
+      child: Column(
+        children: [
+          ArtImage(_art[season]!, height: 46, maxWidth: 58),
+          const SizedBox(height: 6),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              season.label,
+              maxLines: 1,
+              style: AppText.bold.copyWith(fontSize: 12.8, height: 1.1, color: on ? Palette.onAccent : Palette.tileLabel),
+            ),
+          ),
+        ],
+      ),
     ),
   );
 }
@@ -339,7 +496,7 @@ class _InterestOption extends StatelessWidget {
       child: Row(
         spacing: 12,
         children: [
-          Text(interest.emoji, style: const TextStyle(fontSize: 22.4, height: 1.2)),
+          _ArtTile(interest.art),
           Expanded(child: Text(interest.label, style: AppText.bold)),
           Container(
             width: 24,
