@@ -15,6 +15,9 @@ Future<void> main() async {
       yield LicenseEntryWithLineBreaks([font], await rootBundle.loadString('assets/fonts/$font-OFL.txt'));
     }
   });
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(['Stardew Checkup'], await rootBundle.loadString('assets/dados/stardew-checkup-MIT.txt'));
+  });
   final state = AppState(DeviceStorage(), await GameData.load());
   await state.load();
   runApp(StardewNotesApp(state: state));
