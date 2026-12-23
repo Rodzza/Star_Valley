@@ -1,0 +1,77 @@
+# Versão em Flutter (flutter_app/): confere, testa e gera um APK de teste separado do app atual.
+# O APK instala como "Notes Flutter", ao lado do Stardew Notes, e fica no release "teste-flutter".
+name: APK Flutter
+
+on:
+  push:
+    paths:
+      - 'flutter_app/**'
+      - 'src/**' # os testes de paridade comparam com a versão web
+      - '.github/workflows/apk-flutter.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apk-flutter-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.50.4
+
+jobs:
+  build:
+    name: Testes e APK Flutter
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Instalar o Flutter
+        run: |
+          git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Conferir e testar
+        working-directory: flutter_app
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter analyze
+          flutter test
+      - name: Usar sempre a mesma chave de teste (permite atualizar o app por cima)
+        run: |
+          mkdir -p ~/.android
+          cp ci/debug.keystore ~/.android/debug.keystore
+      - name: Compilar o APK
+        working-directory: flutter_app
+        run: flutter build apk --release --flavor previa --target-platform android-arm64 --build-number "$GITHUB_RUN_NUMBER"
+      - run: cp flutter_app/build/app/outputs/flutter-apk/app-previa-release.apk StardewNotes-flutter-teste.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stardew-notes-flutter-apk
+          path: StardewNotes-flutter-teste.apk
+
+  publicar:
+    name: Publicar APK Flutter
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: stardew-notes-flutter-apk
+      - name: Publicar na aba Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release delete teste-flutter --cleanup-tag --yes || true
+          gh release create teste-flutter StardewNotes-flutter-teste.apk \
+            --target "$GITHUB_SHA" \
+            --title "Stardew Notes em Flutter (teste)" \
+            --notes "Prévia do visual em Flutter, do commit ${GITHUB_SHA::7}. Instala ao lado do app atual, com o nome Notes Flutter." \
+            --prerelease
