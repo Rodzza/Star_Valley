@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/calendar.dart';
@@ -11,29 +10,30 @@ import '../theme/palette.dart';
 import '../theme/styles.dart';
 import '../ui/art_image.dart';
 import '../ui/components.dart';
+import '../ui/day_stepper.dart';
 import '../ui/pressable.dart';
 import '../ui/tab_bar.dart';
 import '../ui/ui_icon.dart';
 import 'calendar_screen.dart';
 
-/// Boas-vindas em 5 telas: apresentação, fazenda e dia, interesses, o dia no jogo, onde fica cada coisa.
-/// A tela do assistente flutuante da versão web volta quando ele existir em Flutter.
+/// Boas-vindas em 6 telas: apresentação, fazenda e dia, interesses, o dia no jogo, onde fica cada coisa e o
+/// assistente flutuante (só onde ele existe).
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key, required this.onFinish});
 
-  final VoidCallback onFinish;
+  /// `openAssistant`: a pessoa quer configurar o assistente flutuante agora.
+  final void Function({required bool openAssistant}) onFinish;
 
   @override
   State<OnboardingScreen> createState() => OnboardingScreenState();
 }
 
 class OnboardingScreenState extends State<OnboardingScreen> {
-  static const _steps = 5;
+  int get _steps => _state.assistant.supported ? 6 : 5;
 
   int _step = 0;
   late final AppState _state;
   late final TextEditingController _farm;
-  late final TextEditingController _dayText;
   late List<Interest> _interests;
   late GameDay _day;
   bool _ready = false;
@@ -47,13 +47,11 @@ class OnboardingScreenState extends State<OnboardingScreen> {
     _farm = TextEditingController(text: _state.farmName);
     _interests = List.of(_state.interests);
     _day = _state.day;
-    _dayText = TextEditingController(text: '${_day.day}');
   }
 
   @override
   void dispose() {
     _farm.dispose();
-    _dayText.dispose();
     super.dispose();
   }
 
@@ -66,27 +64,15 @@ class OnboardingScreenState extends State<OnboardingScreen> {
 
   void _goTo(int step) {
     FocusManager.instance.primaryFocus?.unfocus();
-    _dayText.text = '${_day.day}';
     setState(() => _step = step);
   }
 
-  void _finish() {
+  void _finish({bool openAssistant = false}) {
     _state.finishIntro(farmName: _farm.text, interests: _interests, day: _day);
-    widget.onFinish();
+    widget.onFinish(openAssistant: openAssistant);
   }
 
-  void _setDay(GameDay d) => setState(() {
-    _day = d;
-    _dayText.text = '${d.day}';
-  });
-
-  void _typeDay(String text) {
-    final n = int.tryParse(text);
-    if (n == null) return; // campo vazio enquanto a pessoa digita: mantém o último dia válido
-    final day = n.clamp(1, daysInSeason);
-    setState(() => _day = GameDay(_day.season, day));
-    if (day != n) _dayText.value = TextEditingValue(text: '$day', selection: TextSelection.collapsed(offset: '$day'.length));
-  }
+  void _setDay(GameDay d) => setState(() => _day = d);
 
   @override
   Widget build(BuildContext context) {
@@ -137,7 +123,8 @@ class OnboardingScreenState extends State<OnboardingScreen> {
         1 => _farmAndDay(),
         2 => _interestList(),
         3 => _yourDay(),
-        _ => _tour(),
+        4 => _tour(),
+        _ => _assistant(),
       },
     ),
   );
@@ -221,44 +208,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
       ],
     ),
     const SizedBox(height: 2),
-    Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.end,
-      spacing: 10,
-      children: [
-        SizedBox(
-          width: 56,
-          child: AppButton('−', semanticLabel: 'Dia anterior', minHeight: 48, fontSize: 24, padding: 0, onTap: () => _setDay(_day.previous)),
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Dia', style: AppText.small),
-            const SizedBox(height: 2),
-            SizedBox(
-              width: 84,
-              child: Semantics(
-                label: 'Dia',
-                child: TextField(
-                  controller: _dayText,
-                  keyboardType: TextInputType.number,
-                  textAlign: TextAlign.center,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(2)],
-                  onChanged: _typeDay,
-                  onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
-                  style: AppText.heavy.copyWith(fontSize: 19.2, height: 1.4, color: Palette.ink),
-                  decoration: paperInput(radius: 12),
-                ),
-              ),
-            ),
-          ],
-        ),
-        SizedBox(
-          width: 56,
-          child: AppButton('+', semanticLabel: 'Próximo dia', minHeight: 48, fontSize: 24, padding: 0, onTap: () => _setDay(_day.next)),
-        ),
-      ],
-    ),
+    DayStepper(day: _day, onChanged: _setDay),
     Text('Ainda não começou? Deixe Primavera, dia 1. Dá para mudar depois.', style: AppText.small),
   ];
 
@@ -309,8 +259,35 @@ class OnboardingScreenState extends State<OnboardingScreen> {
     ),
   ];
 
+  List<Widget> _assistant() => [
+    _title('Ajuda sem sair do jogo'),
+    RichBody(
+      'O **assistente flutuante** é um botão translúcido sobre o Stardew Valley. Tocando nele, você vê o dia: festival, '
+      'aniversários, Carrinho de Viagem e o que plantar.',
+      style: _lead,
+    ),
+    const _Tip('🌙', 'Dormiu no jogo? Toque em **Dormi** e ele passa para o dia seguinte.'),
+    const _Tip('✋', 'Arraste para qualquer canto ou até o ✕ para esconder.'),
+    const _Tip('🔒', 'O Android pede a permissão "Exibir sobre outros apps" só quando você ativar.'),
+  ];
+
   Widget _actions() {
     final last = _step == _steps - 1;
+    if (last && _state.assistant.supported) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            spacing: 10,
+            children: [
+              AppButton('Voltar', kind: AppButtonKind.secondary, padding: 18, onTap: () => _goTo(_step - 1)),
+              Expanded(child: AppButton('Configurar o assistente', padding: 12, onTap: () => _finish(openAssistant: true))),
+            ],
+          ),
+          Center(child: TextLink('Depois, quero explorar o app', onTap: _finish)),
+        ],
+      );
+    }
     return Row(
       spacing: 10,
       children: [
@@ -386,6 +363,19 @@ class _Point extends StatelessWidget {
   Widget build(BuildContext context) => _PaperRow(
     leading: _ArtTile(art),
     child: Text(text, style: AppText.body.copyWith(height: 1.35)),
+  );
+}
+
+class _Tip extends StatelessWidget {
+  const _Tip(this.emoji, this.text);
+
+  final String emoji;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => _PaperRow(
+    leading: ExcludeSemantics(child: Text(emoji, style: AppText.body.copyWith(fontSize: 24, height: 1.2))),
+    child: RichBody(text, style: AppText.body.copyWith(height: 1.35)),
   );
 }
 

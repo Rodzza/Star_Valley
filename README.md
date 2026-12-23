@@ -77,9 +77,9 @@ O jeito mais simples de testar no celular é baixar o `StardewNotes-teste.apk` n
 
 ## Versão em Flutter (em andamento)
 
-O visual está sendo refeito em Flutter na pasta `flutter_app/`, com as mesmas cores, fontes, ícones e textos. O app em React continua sendo o oficial até todas as telas serem portadas.
+O visual está sendo refeito em Flutter na pasta `flutter_app/`, com as mesmas cores, fontes, ícones e textos. O app em React continua sendo o oficial até a versão em Flutter ser publicada.
 
-- **Prontas:** boas-vindas, Início, Explorar, Salvos, Perfil, Calendário, Sobre, Moradores (com a página de cada item e os retratos da galeria), Presente certo, Planejador de plantio, Receitas, Habilidades, Animais, Pets, Projetos e construções e Minhas notas. As outras avisam que ainda não chegaram.
+- **Prontas:** boas-vindas, Início, Explorar, Salvos, Perfil, Calendário, Sobre, Moradores (com a página de cada item e os retratos da galeria), Presente certo, Planejador de plantio, Receitas, Habilidades, Animais, Pets, Projetos e construções, Minhas notas, Backup, Perfeição pelo save e o Assistente flutuante (`AssistantService.kt`, com o texto calculado em `lib/data/day_overlay.dart`).
 - **Conta opcional:** e-mail e senha, com backup online no Supabase. Banco em `supabase/migrations`, configuração em `docs/conta-online.md`.
 - **Teste:** o release `teste-flutter` traz o `StardewNotes-flutter-teste.apk`, que instala ao lado do app atual.
 - **Paridade:** `flutter_app/test/parity_test.dart` falha se cores, funções, festivais, ícones ou dados se afastarem de `src/`. Ao mudar um JSON ou uma ilustração em `src/`, copie também para `flutter_app/assets/`.

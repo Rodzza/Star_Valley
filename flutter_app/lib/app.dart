@@ -7,6 +7,7 @@ import 'data/features.dart';
 import 'data/notes.dart';
 import 'screens/account_screen.dart';
 import 'screens/animals_screen.dart';
+import 'screens/assistant_screen.dart';
 import 'screens/buildings_screen.dart';
 import 'screens/backup_screen.dart';
 import 'screens/calendar_screen.dart';
@@ -127,6 +128,17 @@ class _AppRouterState extends State<AppRouter> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _syncAssistant());
+  }
+
+  /// Ao abrir o app ou voltar do jogo, traz o dia do botão flutuante.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _syncAssistant();
+  }
+
+  void _syncAssistant() {
+    if (mounted) AppScope.of(context).syncAssistant();
   }
 
   @override
@@ -143,6 +155,8 @@ class _AppRouterState extends State<AppRouter> with WidgetsBindingObserver {
   }
 
   void _go(AppPage page) => setState(() => _stack = pushPage(_stack, page));
+  void _introFinished({required bool openAssistant}) =>
+      setState(() => _stack = [_home, if (openAssistant) const FeaturePage(Feature.floatingQuests)]);
   void _open(Feature f) => _go(FeaturePage(f));
   void _back() => setState(() => _stack = _stack.length > 1 ? _stack.sublist(0, _stack.length - 1) : const [_home]);
 
@@ -196,7 +210,7 @@ class _AppRouterState extends State<AppRouter> with WidgetsBindingObserver {
               ),
           ] else
             Positioned.fill(
-              child: OnboardingScreen(key: _intro, onFinish: () => setState(() => _stack = const [_home])),
+              child: OnboardingScreen(key: _intro, onFinish: _introFinished),
             ),
           Positioned(
             left: 16,
@@ -249,12 +263,11 @@ class _AppRouterState extends State<AppRouter> with WidgetsBindingObserver {
           onTap: () => state.toggleFeature(feature),
         ),
       ),
-      if (_feature(feature) case final screen?) Panel(children: [screen]) else PendingScreen(title: feature.title),
+      Panel(children: [_feature(feature)]),
     ],
   };
 
-  /// Nulo = ainda não portada.
-  Widget? _feature(Feature feature) => switch (feature) {
+  Widget _feature(Feature feature) => switch (feature) {
     Feature.calendar => const CalendarScreen(),
     Feature.villagers => VillagersScreen(onVillager: _openVillager),
     Feature.giftFinder => const GiftFinderScreen(),
@@ -267,7 +280,7 @@ class _AppRouterState extends State<AppRouter> with WidgetsBindingObserver {
     Feature.notes => NotesScreen(onNote: (n) => _go(NotePage(n))),
     Feature.saveProgress => const SaveProgressScreen(),
     Feature.backup => BackupScreen(onAccount: () => _go(const AccountPage())),
-    _ => null,
+    Feature.floatingQuests => const AssistantScreen(),
   };
 
   Widget _bar({Widget? trailing, String text = 'Voltar'}) => Padding(

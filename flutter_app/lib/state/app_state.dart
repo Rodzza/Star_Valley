@@ -7,11 +7,13 @@ import 'package:flutter/widgets.dart';
 
 import '../account/account_service.dart';
 import '../data/calendar.dart';
+import '../data/day_overlay.dart';
 import '../data/features.dart';
 import '../data/game_data.dart';
 import '../data/notes.dart';
 import '../data/progress.dart';
 import '../data/villagers.dart';
+import 'assistant.dart';
 import 'portrait_image.dart';
 import 'device_files.dart';
 import 'storage.dart';
@@ -33,11 +35,12 @@ abstract final class StorageKeys {
 
 /// Tudo o que as telas leem e mudam. Cada mudança é gravada na hora.
 class AppState extends ChangeNotifier {
-  AppState(this._storage, this.data, {this.files = const DeviceFiles(), this.account});
+  AppState(this._storage, this.data, {this.files = const DeviceFiles(), this.account, this.assistant = const Assistant()});
 
   final Storage _storage;
   final GameData data;
   final DeviceFiles files;
+  final Assistant assistant;
 
   /// Conta opcional, para o backup online. Nula quando não deu para iniciar.
   final AccountService? account;
@@ -51,6 +54,10 @@ class AppState extends ChangeNotifier {
   List<Feature> favoriteFeatures = const [];
   List<String> favoriteVillagers = const [];
   GameDay day = const GameDay(Season.spring, 1);
+
+  /// Assistente flutuante: permissão do Android e botão ativo. Atualizados por [syncAssistant].
+  bool assistantGranted = false;
+  bool assistantRunning = false;
 
   /// Nome da fazenda lido do save importado; vale mais que o digitado.
   String? saveFarmName;
@@ -79,6 +86,7 @@ class AppState extends ChangeNotifier {
       favoriteFeatures = _list(fav['features']).map(Feature.byId).nonNulls.toList();
       favoriteVillagers = _list(fav['villagers']).whereType<String>().where((n) => n.isNotEmpty).take(100).toList();
     }
+    final previousDay = day;
     final d = await readJson(StorageKeys.gameDay);
     if (d is Map) {
       final season = Season.values.where((s) => s.name == d['season']).firstOrNull;
@@ -98,6 +106,8 @@ class AppState extends ChangeNotifier {
       final bytes = _decodeImage(await _read(StorageKeys.portraitPrefix + key));
       if (bytes != null) portraits[key] = bytes;
     }
+    // Backup restaurado com outro dia: o botão acompanha.
+    if (day != previousDay) _resendDays();
     notifyListeners();
   }
 
@@ -105,9 +115,51 @@ class AppState extends ChangeNotifier {
     introDone = true;
     this.farmName = farmName.trim();
     this.interests = List.of(interests);
-    this.day = day;
-    writeJson(StorageKeys.gameDay, {'season': day.season.name, 'day': day.day});
+    setDay(day);
     _saveIntro();
+  }
+
+  /// Muda o dia do jogo e, com o assistente ativo, o que ele mostra.
+  void setDay(GameDay d) {
+    day = d;
+    writeJson(StorageKeys.gameDay, {'season': d.season.name, 'day': d.day});
+    _resendDays();
+    notifyListeners();
+  }
+
+  void _resendDays() {
+    if (assistantRunning) unawaited(assistant.show(upcomingTips(day, data)));
+  }
+
+  Future<void>? _syncing;
+
+  /// Traz para o app os dias avançados no botão ("Dormi") e reenvia a lista a partir do dia atual, o que
+  /// também traz de volta o botão escondido no "✕". Uma por vez, para o "Dormi" não contar em dobro.
+  Future<void> syncAssistant() => _syncing ??= _syncAssistant().whenComplete(() => _syncing = null);
+
+  Future<void> _syncAssistant() async {
+    final status = await assistant.status();
+    assistantGranted = status.granted;
+    assistantRunning = status.running;
+    if (status.running) {
+      setDay(advanceDays(day, status.steps));
+    } else {
+      notifyListeners();
+    }
+  }
+
+  Future<ShowResult> showAssistant() async {
+    final result = await assistant.show(upcomingTips(day, data));
+    if (result == ShowResult.shown) assistantRunning = true;
+    if (result == ShowResult.noPermission) assistantGranted = false;
+    notifyListeners();
+    return result;
+  }
+
+  Future<void> hideAssistant() async {
+    await assistant.hide();
+    assistantRunning = false;
+    notifyListeners();
   }
 
   void reviewIntro() {
