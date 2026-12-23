@@ -508,6 +508,10 @@
    "label": "Rosa das Fadas",
    "emoji": "🌸"
   },
+  "fairy stone": {
+   "label": "Pedra de Fada",
+   "emoji": "🥕"
+  },
   "Fairy Stone": {
    "label": "Pedra de Fada",
    "emoji": "🥕"
@@ -1064,6 +1068,10 @@
    "label": "Lúcio",
    "emoji": "🥕"
   },
+  "Piña Colada": {
+   "label": "Piña Colada",
+   "emoji": "🍷"
+  },
   "Pine Cone": {
    "label": "Pinha",
    "emoji": "🥕"
@@ -1083,10 +1091,6 @@
   "Pizza": {
    "label": "Pizza",
    "emoji": "🍲"
-  },
-  "Piña Colada": {
-   "label": "Piña Colada",
-   "emoji": "🍷"
   },
   "Plasma TV": {
    "label": "TV de Plasma",
@@ -1244,11 +1248,11 @@
    "label": "Arroz",
    "emoji": "🥕"
   },
-  "Rice Pudding": {
+  "Rice pudding": {
    "label": "Arroz Doce",
    "emoji": "🍰"
   },
-  "Rice pudding": {
+  "Rice Pudding": {
    "label": "Arroz Doce",
    "emoji": "🍰"
   },
@@ -1631,28 +1635,26 @@
   "Yam": {
    "label": "Inhame",
    "emoji": "🥕"
-  },
-  "fairy stone": {
-   "label": "Pedra de Fada",
-   "emoji": "🥕"
   }
  },
  "notes": {
   "1": "1",
   "8+ hearts only": "só com 8+ corações",
   "All": "todos",
-  "All Types": "todos",
   "All but Void": "todos, menos o do Vácuo",
   "All except Void": "todos, menos o do Vácuo",
   "All except Void and thunder": "todos, menos o do Vácuo e o do Trovão",
   "All types": "todos",
+  "All Types": "todos",
   "All, but Void": "todos, menos o do Vácuo",
   "All, void?": "todos (o do Vácuo, talvez)",
   "Amaranth": "Amaranto",
   "Amaranth, Tomato,Beetle": "Amaranto, Tomate, Beetle",
   "Any": "qualquer um",
+  "any vegetable": "qualquer legume",
   "Apple, Blackberry, Cranberry, Hot Pepper, Strawberry": "Maçã, Amora, Oxicoco, Pimenta, Morango",
   "Artichoke, Corn, Green Bean, Hops, Parsnip, Tomato": "Alcachofra, Milho, Vagem, Lúpulo, Chirivia, Tomate",
+  "available at book seller": "vendido pelo livreiro",
   "Bar and Ore": "barras e minérios",
   "Blackberry": "Amora",
   "Blackberry, Blueberry": "Amora, Mirtilo",
@@ -1695,9 +1697,7 @@
   "Parsnip, Tomato": "Chirivia, Tomate",
   "Strawberry": "Morango",
   "Tomato": "Tomate",
-  "Tomato, Eggplant": "Tomate, Berinjela",
-  "any vegetable": "qualquer legume",
-  "available at book seller": "vendido pelo livreiro"
+  "Tomato, Eggplant": "Tomate, Berinjela"
  },
  "crops": {
   "Amaranth": "Amaranto",
