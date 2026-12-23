@@ -75,7 +75,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           ],
         ),
         const SizedBox(height: 12),
-        _DayCard(_season, today),
+        DayCard(_season, today),
         const SizedBox(height: 22),
         Semantics(header: true, child: Text('Neste mês', style: AppText.h2)),
         const SizedBox(height: 8),
@@ -181,8 +181,9 @@ class _Mark extends StatelessWidget {
   );
 }
 
-class _DayCard extends StatelessWidget {
-  const _DayCard(this.season, this.events);
+/// O que acontece num dia: festivais e aniversários.
+class DayCard extends StatelessWidget {
+  const DayCard(this.season, this.events, {super.key});
 
   final Season season;
   final DayEvents events;
