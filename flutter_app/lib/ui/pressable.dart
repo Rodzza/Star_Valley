@@ -4,7 +4,7 @@ import '../theme/palette.dart';
 
 /// Área tocável que encolhe um pouco ao toque, como na versão web (sem a onda do Material).
 class Pressable extends StatefulWidget {
-  const Pressable({super.key, required this.onTap, required this.child, this.scale = 0.98, this.label, this.selected, this.toggled});
+  const Pressable({super.key, required this.onTap, required this.child, this.scale = 0.98, this.label, this.selected, this.toggled, this.checked});
 
   final VoidCallback? onTap;
   final Widget child;
@@ -14,6 +14,7 @@ class Pressable extends StatefulWidget {
   final String? label;
   final bool? selected;
   final bool? toggled;
+  final bool? checked;
 
   @override
   State<Pressable> createState() => _PressableState();
@@ -38,6 +39,7 @@ class _PressableState extends State<Pressable> {
       label: widget.label,
       selected: widget.selected,
       toggled: widget.toggled,
+      checked: widget.checked,
       excludeSemantics: widget.label != null,
       onTap: widget.onTap,
       child: FocusableActionDetector(

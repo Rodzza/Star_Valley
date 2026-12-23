@@ -1,4 +1,5 @@
 import '../ui/pixel_icon.dart';
+import 'text.dart';
 
 /// Catálogo de funções do app. Tudo é gratuito: o Stardew Notes não tem anúncios nem compras
 /// (condição da ConcernedApe para usar os recursos do jogo).
@@ -67,13 +68,6 @@ enum Interest {
 
 /// Atalhos do Início a partir dos interesses, sem repetir e na ordem escolhida.
 List<Feature> shortcutsFor(Iterable<Interest> interests) => {for (final i in interests) ...i.features}.toList();
-
-const _accents = {
-  'á': 'a', 'à': 'a', 'â': 'a', 'ã': 'a', 'ä': 'a', 'é': 'e', 'è': 'e', 'ê': 'e', 'í': 'i', 'ì': 'i', 'î': 'i',
-  'ó': 'o', 'ò': 'o', 'ô': 'o', 'õ': 'o', 'ö': 'o', 'ú': 'u', 'ù': 'u', 'û': 'u', 'ü': 'u', 'ç': 'c', 'ñ': 'n',
-};
-
-String normalize(String s) => s.toLowerCase().split('').map((c) => _accents[c] ?? c).join();
 
 /// Busca do Início: ignora acentos e maiúsculas, no título e na descrição.
 List<Feature> searchFeatures(String query) {

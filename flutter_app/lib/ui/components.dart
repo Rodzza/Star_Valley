@@ -26,9 +26,9 @@ class Panel extends StatelessWidget {
   );
 }
 
-enum AppButtonKind { primary, secondary }
+enum AppButtonKind { primary, secondary, danger }
 
-/// Botão grande: verde (principal) ou papel com borda de madeira (secundário).
+/// Botão grande: verde (principal), papel com borda de madeira (secundário) ou vermelho (apagar).
 class AppButton extends StatelessWidget {
   const AppButton(this.label, {super.key, required this.onTap, this.kind = AppButtonKind.primary, this.minHeight = 54, this.fontSize = 16.8, this.padding = 22, this.semanticLabel});
 
@@ -42,20 +42,27 @@ class AppButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primary = kind == AppButtonKind.primary;
+    final filled = kind != AppButtonKind.secondary;
+    final enabled = onTap != null;
+    final (background, foreground) = switch (kind) {
+      _ when !enabled => (Palette.disabledBg, Palette.disabledText),
+      AppButtonKind.primary => (Palette.accent, Palette.onAccent),
+      AppButtonKind.secondary => (Palette.paper, Palette.text),
+      AppButtonKind.danger => (Palette.danger, Palette.white),
+    };
     return Pressable(
       onTap: onTap,
       label: semanticLabel,
       child: CustomPaint(
-        foregroundPainter: primary ? const _InnerEdge(radius: 18) : null,
+        foregroundPainter: filled && enabled ? const _InnerEdge(radius: 18) : null,
         child: Container(
           constraints: BoxConstraints(minHeight: minHeight),
           padding: EdgeInsets.symmetric(horizontal: padding, vertical: 6),
           decoration: BoxDecoration(
-            color: primary ? Palette.accent : Palette.paper,
+            color: background,
             borderRadius: BorderRadius.circular(18),
-            border: primary ? null : woodBorder,
-            boxShadow: primary ? [cssShadow(6, 14, Palette.shadowAccent)] : null,
+            border: filled ? null : woodBorder,
+            boxShadow: filled && enabled ? [cssShadow(6, 14, Palette.shadowAccent)] : null,
           ),
           child: Center(
             widthFactor: 1,
@@ -63,7 +70,7 @@ class AppButton extends StatelessWidget {
             child: Text(
               label,
               textAlign: TextAlign.center,
-              style: AppText.heavy.copyWith(fontSize: fontSize, height: 1.2, color: primary ? Palette.onAccent : Palette.text),
+              style: AppText.heavy.copyWith(fontSize: fontSize, height: 1.2, color: foreground),
             ),
           ),
         ),
@@ -91,12 +98,12 @@ class _InnerEdge extends CustomPainter {
   bool shouldRepaint(_InnerEdge old) => old.radius != radius;
 }
 
-/// Opção em pílula. `selected` nulo = atalho simples, sem estado ligado/desligado.
+/// Opção em pílula. `selected` nulo = atalho simples, sem estado ligado/desligado; `onTap` nulo = apagada.
 class AppChip extends StatelessWidget {
   const AppChip(this.label, {super.key, required this.onTap, this.selected, this.padding = 18, this.fontSize = 16});
 
   final String label;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final bool? selected;
   final double padding;
   final double fontSize;
@@ -107,18 +114,21 @@ class AppChip extends StatelessWidget {
     return Pressable(
       onTap: onTap,
       selected: selected,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 44),
-        padding: EdgeInsets.symmetric(horizontal: padding, vertical: 4),
-        decoration: BoxDecoration(
-          color: on ? Palette.accent : Palette.surfaceAlt,
-          border: Border.all(color: on ? Palette.accent : Palette.wood, width: 2),
-          borderRadius: BorderRadius.circular(999),
-        ),
-        child: Center(
-          widthFactor: 1,
-          heightFactor: 1,
-          child: Text(label, textAlign: TextAlign.center, style: AppText.bold.copyWith(fontSize: fontSize, height: 1.25, color: on ? Palette.onAccent : Palette.text)),
+      child: Opacity(
+        opacity: onTap == null ? 0.45 : 1,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 44),
+          padding: EdgeInsets.symmetric(horizontal: padding, vertical: 4),
+          decoration: BoxDecoration(
+            color: on ? Palette.accent : Palette.surfaceAlt,
+            border: Border.all(color: on ? Palette.accent : Palette.wood, width: 2),
+            borderRadius: BorderRadius.circular(999),
+          ),
+          child: Center(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Text(label, textAlign: TextAlign.center, style: AppText.bold.copyWith(fontSize: fontSize, height: 1.25, color: on ? Palette.onAccent : Palette.text)),
+          ),
         ),
       ),
     );
@@ -140,14 +150,15 @@ class TextLink extends StatelessWidget {
 }
 
 class BackPill extends StatelessWidget {
-  const BackPill({super.key, required this.onTap});
+  const BackPill({super.key, required this.onTap, this.text = 'Voltar'});
 
   final VoidCallback onTap;
+  final String text;
 
   @override
   Widget build(BuildContext context) => Pressable(
     onTap: onTap,
-    label: 'Voltar',
+    label: text,
     scale: 0.97,
     child: Container(
       constraints: const BoxConstraints(minHeight: 44),
@@ -158,7 +169,7 @@ class BackPill extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
         boxShadow: [cssShadow(4, 10, Palette.shadowBlue)],
       ),
-      child: Text('← Voltar', style: AppText.heavy),
+      child: Text('← $text', style: AppText.heavy),
     ),
   );
 }
@@ -234,7 +245,7 @@ class Notice extends StatelessWidget {
       children: [
         Text(title, style: AppText.heavy.copyWith(color: Palette.warnText)),
         const SizedBox(height: 2),
-        Text(text, style: AppText.body.copyWith(color: Palette.warnText)),
+        RichBody(text, style: AppText.body.copyWith(color: Palette.warnText)),
       ],
     ),
   );
@@ -305,5 +316,29 @@ InputDecoration paperInput({String? hint, double radius = 10, EdgeInsets padding
     contentPadding: padding,
     enabledBorder: border(Palette.wood, 2),
     focusedBorder: border(Palette.focus, 3),
+  );
+}
+
+/// Texto corrido em que `**assim**` vira negrito.
+class RichBody extends StatelessWidget {
+  const RichBody(this.text, {super.key, this.note, this.style = AppText.body, this.align});
+
+  final String text;
+
+  /// Observação mais clara no fim do texto.
+  final String? note;
+  final TextStyle style;
+  final TextAlign? align;
+
+  @override
+  Widget build(BuildContext context) => Text.rich(
+    TextSpan(
+      style: style,
+      children: [
+        for (final (i, part) in text.split('**').indexed) TextSpan(text: part, style: i.isOdd ? const TextStyle(fontWeight: FontWeight.w800) : null),
+        if (note != null) TextSpan(text: ' ($note)', style: const TextStyle(color: Palette.textMuted)),
+      ],
+    ),
+    textAlign: align,
   );
 }

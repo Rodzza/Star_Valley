@@ -48,7 +48,18 @@ class Portrait extends StatelessWidget {
     ),
   );
 
-  Widget _initial() {
+  Widget _initial() => PortraitInitial(name, fontSize: size * 0.46);
+}
+
+/// Avatar de quem não tem imagem: a inicial sobre a cor do morador.
+class PortraitInitial extends StatelessWidget {
+  const PortraitInitial(this.name, {super.key, required this.fontSize});
+
+  final String name;
+  final double fontSize;
+
+  @override
+  Widget build(BuildContext context) {
     final h = portraitHue(name).toDouble();
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -65,7 +76,7 @@ class Portrait extends StatelessWidget {
           style: TextStyle(
             fontFamily: 'Fraunces',
             fontWeight: FontWeight.w700,
-            fontSize: size * 0.46,
+            fontSize: fontSize,
             color: Palette.white,
             shadows: const [Shadow(offset: Offset(0, 2), color: Color(0x40000000))],
           ),

@@ -1,22 +1,19 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:stardew_notes/app.dart';
-import 'package:stardew_notes/data/calendar.dart';
+import 'package:stardew_notes/data/catalog.dart';
 import 'package:stardew_notes/data/game_data.dart';
-import 'package:stardew_notes/data/villagers.dart';
 import 'package:stardew_notes/state/app_state.dart';
 import 'package:stardew_notes/state/storage.dart';
 
-const testData = GameData(
-  villagers: [
-    Villager(name: 'Kent', season: Season.spring, day: 4),
-    Villager(name: 'Wizard', season: Season.winter, day: 17),
-  ],
-  cropSources: [WikiSource('Amaranth', 'https://example.com/a', 'https://example.com/a?h', '2025-01-07')],
-  giftSources: [],
-);
+/// Os mesmos dados que vão no app.
+final testData = () {
+  Json read(String name) => jsonDecode(File('assets/dados/$name.json').readAsStringSync()) as Json;
+  return GameData.fromJson(villagers: read('villagers'), crops: read('crops'), gifts: read('gifts'), catalog: read('catalogo'));
+}();
 
 const introDone = {'onboarding-v1': '{"done":true,"farmName":"Girassol","interests":["gifts"]}'};
 
@@ -32,6 +29,13 @@ Future<(AppState, MemoryStorage)> pumpApp(WidgetTester tester, {Map<String, Stri
   await tester.pumpWidget(StardewNotesApp(state: state));
   await tester.pumpAndSettle();
   return (state, storage);
+}
+
+Future<void> tapText(WidgetTester tester, String text) async {
+  await tester.ensureVisible(find.text(text).last);
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(text).last);
+  await tester.pumpAndSettle();
 }
 
 /// Botão voltar do Android.

@@ -1,9 +1,12 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stardew_notes/data/calendar.dart';
 import 'package:stardew_notes/data/features.dart';
 import 'package:stardew_notes/state/app_state.dart';
+import 'package:stardew_notes/state/portrait_image.dart';
 import 'package:stardew_notes/state/storage.dart';
 
 import 'helpers.dart';
@@ -63,6 +66,53 @@ void main() {
     });
     s.toggleFeature(Feature.notes);
     expect(s.favoriteFeatures, [Feature.calendar]);
+  });
+
+  test('marcações das telas gravam no formato da versão web', () async {
+    final storage = MemoryStorage({
+      'receitas-aprendidas-v1': '["Omelet"]',
+      'construcoes-feitas-v1': '["coop"]',
+      'habilidades-v1': '{"levels":{"farming":3},"masteryLevel":0,"masteryPoints":0}',
+      'meus-pets-v1': '[{"id":"1","name":"Mel","kind":"cat","hearts":2}]',
+      'notas-v1': '[{"id":"a","title":"Oi","body":"","kind":"meta","pinned":false,"done":false,"updatedAt":5}]',
+    });
+    final s = AppState(storage, testData);
+    await s.load();
+    Object? saved(String key) => jsonDecode(storage.values[key]!);
+    s
+      ..toggleRecipe('Fried Egg')
+      ..toggleBuilding('coop')
+      ..saveSkills(s.skills.copyWith(levels: {...s.skills.levels, 'mining': 2}))
+      ..savePets([s.pets.single.withHearts(3)])
+      ..saveNote(s.notes.single.copyWith(done: true));
+    expect(saved('receitas-aprendidas-v1'), ['Omelet', 'Fried Egg']);
+    expect(saved('construcoes-feitas-v1'), isEmpty);
+    expect(saved('habilidades-v1'), {
+      'levels': {'farming': 3, 'mining': 2},
+      'masteryLevel': 0,
+      'masteryPoints': 0,
+    });
+    expect(saved('meus-pets-v1'), [
+      {'id': '1', 'name': 'Mel', 'kind': 'cat', 'hearts': 3},
+    ]);
+    expect(saved('notas-v1'), [
+      {'id': 'a', 'title': 'Oi', 'body': '', 'kind': 'meta', 'pinned': false, 'done': true, 'updatedAt': 5},
+    ]);
+    s.saveNote(s.notes.single.copyWith(title: ' '));
+    expect(s.notes, isEmpty);
+  });
+
+  test('retrato: guarda, lista e apaga; recusa o que não é imagem', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final storage = MemoryStorage({});
+    final s = AppState(storage, testData);
+    await expectLater(s.setPortrait('Leah', Uint8List.fromList([1, 2, 3])), throwsA(isA<PortraitException>()));
+    expect(storage.values, isEmpty);
+    await s.setPortrait('Leah', File('assets/icons/casa.png').readAsBytesSync());
+    expect(storage.values['retrato-v1:leah'], startsWith('data:image/png;base64,'));
+    expect(storage.values['retratos-v1'], '["leah"]');
+    await s.removePortrait('Leah');
+    expect(storage.values, {'retratos-v1': '[]'});
   });
 
   test('o dia vira a estação nas duas direções', () {

@@ -8,6 +8,10 @@ import 'package:flutter/widgets.dart';
 import '../data/calendar.dart';
 import '../data/features.dart';
 import '../data/game_data.dart';
+import '../data/notes.dart';
+import '../data/progress.dart';
+import '../data/villagers.dart';
+import 'portrait_image.dart';
 import 'storage.dart';
 
 /// Chaves gravadas no aparelho, iguais às da versão web.
@@ -18,6 +22,11 @@ abstract final class StorageKeys {
   static const save = 'valley.save.v2';
   static const portraitIndex = 'retratos-v1';
   static const portraitPrefix = 'retrato-v1:';
+  static const notes = 'notas-v1';
+  static const recipes = 'receitas-aprendidas-v1';
+  static const buildings = 'construcoes-feitas-v1';
+  static const skills = 'habilidades-v1';
+  static const pets = 'meus-pets-v1';
 }
 
 /// Tudo o que as telas leem e mudam. Cada mudança é gravada na hora.
@@ -37,33 +46,45 @@ class AppState extends ChangeNotifier {
   /// Nome da fazenda lido do save importado; vale mais que o digitado.
   String? saveFarmName;
 
-  /// Imagens que a pessoa escolheu para os moradores, só neste aparelho.
+  /// Imagens que a pessoa escolheu para os moradores, só neste aparelho. Chave: [villagerSlug].
   final Map<String, Uint8List> portraits = {};
+
+  List<Note> notes = const [];
+  Set<String> learnedRecipes = const {};
+  Set<String> doneBuildings = const {};
+  SkillProgress skills = const SkillProgress();
+  List<MyPet> pets = const [];
 
   String get farmLabel => saveFarmName ?? (farmName.isEmpty ? 'Seu vale' : farmName);
 
   Future<void> load() async {
-    final intro = await _json(StorageKeys.onboarding);
+    final intro = await readJson(StorageKeys.onboarding);
     if (intro is Map) {
       introDone = intro['done'] == true;
       final name = intro['farmName'];
       farmName = name is String ? name.characters.take(40).toString() : '';
       interests = _list(intro['interests']).map(Interest.byId).nonNulls.toList();
     }
-    final fav = await _json(StorageKeys.favorites);
+    final fav = await readJson(StorageKeys.favorites);
     if (fav is Map) {
       favoriteFeatures = _list(fav['features']).map(Feature.byId).nonNulls.toList();
       favoriteVillagers = _list(fav['villagers']).whereType<String>().where((n) => n.isNotEmpty).take(100).toList();
     }
-    final d = await _json(StorageKeys.gameDay);
+    final d = await readJson(StorageKeys.gameDay);
     if (d is Map) {
       final season = Season.values.where((s) => s.name == d['season']).firstOrNull;
       final n = d['day'];
       if (season != null && n is int && n >= 1 && n <= daysInSeason) day = GameDay(season, n);
     }
-    final save = await _json(StorageKeys.save);
+    final save = await readJson(StorageKeys.save);
     if (save case {'save': {'farmName': final String name}} when name.isNotEmpty) saveFarmName = name;
-    for (final key in _list(await _json(StorageKeys.portraitIndex)).whereType<String>()) {
+    notes = _list(await readJson(StorageKeys.notes)).map(Note.tryParse).nonNulls.toList();
+    learnedRecipes = _list(await readJson(StorageKeys.recipes)).whereType<String>().toSet();
+    doneBuildings = _list(await readJson(StorageKeys.buildings)).whereType<String>().toSet();
+    skills = SkillProgress.fromJson(await readJson(StorageKeys.skills));
+    pets = _list(await readJson(StorageKeys.pets)).map(MyPet.tryParse).nonNulls.toList();
+    portraits.clear();
+    for (final key in _list(await readJson(StorageKeys.portraitIndex)).whereType<String>()) {
       final bytes = _decodeImage(await _read(StorageKeys.portraitPrefix + key));
       if (bytes != null) portraits[key] = bytes;
     }
@@ -75,7 +96,7 @@ class AppState extends ChangeNotifier {
     this.farmName = farmName.trim();
     this.interests = List.of(interests);
     this.day = day;
-    _write(StorageKeys.gameDay, {'season': day.season.name, 'day': day.day});
+    writeJson(StorageKeys.gameDay, {'season': day.season.name, 'day': day.day});
     _saveIntro();
   }
 
@@ -86,15 +107,89 @@ class AppState extends ChangeNotifier {
 
   void toggleFeature(Feature f) {
     favoriteFeatures = _toggled(favoriteFeatures, f);
-    _write(StorageKeys.favorites, {
+    _saveFavorites();
+  }
+
+  void toggleVillager(String name) {
+    favoriteVillagers = _toggled(favoriteVillagers, name);
+    _saveFavorites();
+  }
+
+  void _saveFavorites() {
+    writeJson(StorageKeys.favorites, {
       'features': [for (final f in favoriteFeatures) f.name],
       'villagers': favoriteVillagers,
     });
     notifyListeners();
   }
 
+  /// Guarda a nota (nova ou editada). Uma nota em branco sai da lista.
+  void saveNote(Note note) {
+    notes = [...notes.where((n) => n.id != note.id), if (!note.isEmpty) note];
+    _saveNotes();
+  }
+
+  void deleteNote(String id) {
+    notes = notes.where((n) => n.id != id).toList();
+    _saveNotes();
+  }
+
+  void _saveNotes() {
+    writeJson(StorageKeys.notes, notes);
+    notifyListeners();
+  }
+
+  void toggleRecipe(String name) {
+    learnedRecipes = _toggled(learnedRecipes, name).toSet();
+    writeJson(StorageKeys.recipes, learnedRecipes.toList());
+    notifyListeners();
+  }
+
+  void toggleBuilding(String id) {
+    doneBuildings = _toggled(doneBuildings, id).toSet();
+    writeJson(StorageKeys.buildings, doneBuildings.toList());
+    notifyListeners();
+  }
+
+  void saveSkills(SkillProgress progress) {
+    skills = progress;
+    writeJson(StorageKeys.skills, progress);
+    notifyListeners();
+  }
+
+  void savePets(List<MyPet> list) {
+    pets = list;
+    writeJson(StorageKeys.pets, list);
+    notifyListeners();
+  }
+
+  /// Guarda o retrato escolhido na galeria. Lança [PortraitException] com a mensagem para a pessoa.
+  Future<void> setPortrait(String villager, Uint8List bytes) async {
+    await checkPortrait(bytes);
+    final key = villagerSlug(villager);
+    try {
+      await _storage.set(StorageKeys.portraitPrefix + key, portraitDataUrl(bytes));
+    } catch (_) {
+      throw const PortraitException('Sem espaço para salvar a imagem neste aparelho.');
+    }
+    portraits[key] = bytes;
+    _savePortraitIndex();
+  }
+
+  Future<void> removePortrait(String villager) async {
+    final key = villagerSlug(villager);
+    await _storage.remove(StorageKeys.portraitPrefix + key);
+    portraits.remove(key);
+    _savePortraitIndex();
+  }
+
+  void _savePortraitIndex() {
+    writeJson(StorageKeys.portraitIndex, portraits.keys.toList());
+    notifyListeners();
+  }
+
   void _saveIntro() {
-    _write(StorageKeys.onboarding, {
+    writeJson(StorageKeys.onboarding, {
       'done': introDone,
       'farmName': farmName,
       'interests': [for (final i in interests) i.name],
@@ -102,7 +197,8 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void _write(String key, Object value) => unawaited(_storage.set(key, jsonEncode(value)).catchError((Object _) {}));
+  /// Grava na hora, no mesmo formato da versão web.
+  void writeJson(String key, Object value) => unawaited(_storage.set(key, jsonEncode(value)).catchError((Object _) {}));
 
   Future<String?> _read(String key) async {
     try {
@@ -112,7 +208,8 @@ class AppState extends ChangeNotifier {
     }
   }
 
-  Future<Object?> _json(String key) async {
+  /// Nulo quando não há nada gravado ou o que há está estragado.
+  Future<Object?> readJson(String key) async {
     final raw = await _read(key);
     if (raw == null) return null;
     try {
@@ -124,12 +221,12 @@ class AppState extends ChangeNotifier {
 
   static List<Object?> _list(Object? v) => v is List ? v : const [];
 
-  static List<T> _toggled<T>(List<T> list, T item) => list.contains(item) ? list.where((x) => x != item).toList() : [...list, item];
+  static List<T> _toggled<T>(Iterable<T> list, T item) => list.contains(item) ? list.where((x) => x != item).toList() : [...list, item];
 
-  static Uint8List? _decodeImage(String? url) {
-    if (url == null || !url.startsWith('data:image/')) return null;
+  static Uint8List? _decodeImage(String? dataUrl) {
+    if (dataUrl == null || !dataUrl.startsWith('data:image/')) return null;
     try {
-      return base64Decode(url.substring(url.indexOf(',') + 1));
+      return base64Decode(dataUrl.substring(dataUrl.indexOf(',') + 1));
     } on FormatException {
       return null;
     }

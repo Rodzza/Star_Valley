@@ -45,6 +45,14 @@ abstract final class Palette {
   static const birthday = Color(0xFFD6336C);
   static const festival = Color(0xFFE8A000);
 
+  static const danger = Color(0xFFB3261E);
+  static const disabledBg = Color(0xFFB9AD92);
+  static const disabledText = Color(0xFF4A3A22);
+  static const line = Color(0x14000000); // divisória fina das listas
+  static const lineStrong = Color(0x3344220E);
+  static const tabGroove = Color(0x1F44220E);
+  static const softEdge = Color(0x0F000000);
+
   static const shadowBlue = Color(0x38145A8C);
   static const shadowBrown = Color(0x1F5A2D0C);
   static const shadowInk = Color(0x33002A22);
@@ -69,6 +77,9 @@ abstract final class Palette {
     ('tileLabel/tile', tileLabel, tile),
     ('tabLabel/ink', tabLabel, ink),
     ('gold/ink', gold, ink),
+    ('white/danger', white, danger),
+    ('danger/surface', danger, surface),
+    ('disabledText/disabledBg', disabledText, disabledBg),
   ];
 }
 

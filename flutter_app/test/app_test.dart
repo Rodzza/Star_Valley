@@ -10,13 +10,6 @@ import 'package:stardew_notes/screens/home_screen.dart';
 
 import 'helpers.dart';
 
-Future<void> tapText(WidgetTester tester, String text) async {
-  await tester.ensureVisible(find.text(text).last);
-  await tester.pumpAndSettle();
-  await tester.tap(find.text(text).last);
-  await tester.pumpAndSettle();
-}
-
 void main() {
   testWidgets('boas-vindas: preenche tudo e chega ao Início com os atalhos', (tester) async {
     final (state, storage) = await pumpApp(tester, stored: {});
