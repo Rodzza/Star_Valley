@@ -18,7 +18,7 @@ import { RECIPES } from '../utils/recipes';
 import { addressLabel, locationLabel, roleLabel, type VillagerData } from '../utils/villagers';
 
 const mapOf = <T,>(keys: Iterable<string>, f: (k: string) => T): Record<string, T> =>
-  Object.fromEntries([...new Set(keys)].sort().map((k) => [k, f(k)]));
+  Object.fromEntries([...new Set(keys)].sort((a, b) => a.localeCompare(b, 'en')).map((k) => [k, f(k)]));
 
 export function buildCatalog() {
   const gifts = giftsJson as unknown as GiftData;
