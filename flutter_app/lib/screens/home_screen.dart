@@ -5,6 +5,7 @@ import '../state/app_state.dart';
 import '../theme/palette.dart';
 import '../theme/styles.dart';
 import '../ui/art_image.dart';
+import '../ui/chip_grid.dart';
 import '../ui/components.dart';
 import '../ui/feature_list.dart';
 import '../ui/pressable.dart';
@@ -69,7 +70,10 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         if (shortcuts.isNotEmpty) ...[
           const SectionTitle('Seus atalhos'),
-          _ShortcutGrid(shortcuts, widget.onOpen),
+          ChipGrid(
+            columns: 3,
+            chips: [for (final f in shortcuts) (label: f.title, selected: null, onTap: () => widget.onOpen(f))],
+          ),
         ],
         const SizedBox(height: 18),
         for (var row = 0; row < homeTiles.length; row += 4)
@@ -231,66 +235,6 @@ class _SearchFieldState extends State<_SearchField> {
       ],
     ),
   );
-}
-
-/// Atalhos em três colunas iguais. O nome longo quebra em duas linhas, só entre palavras.
-class _ShortcutGrid extends StatelessWidget {
-  const _ShortcutGrid(this.shortcuts, this.onOpen);
-
-  final List<Feature> shortcuts;
-  final ValueChanged<Feature> onOpen;
-
-  static const _columns = 3;
-  static const _gap = 8.0;
-  static const _padding = 6.0;
-  static const _border = 2.0;
-  static const _fontSize = 13.0;
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) {
-      final column = (constraints.maxWidth - _gap * (_columns - 1)) / _columns;
-      final fontSize = _fittingSize(context, column - 2 * (_padding + _border));
-      return Column(
-        children: [
-          for (var row = 0; row < shortcuts.length; row += _columns)
-            Padding(
-              padding: EdgeInsets.only(top: row == 0 ? 0 : _gap),
-              child: IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (var i = row; i < row + _columns; i++) ...[
-                      if (i > row) const SizedBox(width: _gap),
-                      Expanded(
-                        child: i < shortcuts.length
-                            ? AppChip(shortcuts[i].title, padding: _padding, fontSize: fontSize, onTap: () => onOpen(shortcuts[i]))
-                            : const SizedBox.shrink(),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-        ],
-      );
-    },
-  );
-
-  /// Com a fonte do sistema grande, todos os nomes encolhem juntos até a maior palavra caber na coluna.
-  double _fittingSize(BuildContext context, double width) {
-    var longest = 0.0;
-    for (final f in shortcuts) {
-      final painter = TextPainter(
-        text: TextSpan(text: f.title, style: AppText.bold.copyWith(fontSize: _fontSize)),
-        textDirection: Directionality.of(context),
-        textScaler: MediaQuery.textScalerOf(context),
-      )..layout();
-      if (painter.minIntrinsicWidth > longest) longest = painter.minIntrinsicWidth;
-      painter.dispose();
-    }
-    return longest > width ? _fontSize * width / longest * 0.98 : _fontSize;
-  }
 }
 
 class _Tile extends StatelessWidget {

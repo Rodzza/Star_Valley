@@ -6,6 +6,7 @@ import '../state/app_state.dart';
 import '../state/assistant.dart';
 import '../theme/styles.dart';
 import '../ui/cards.dart';
+import '../ui/chip_grid.dart';
 import '../ui/components.dart';
 import '../ui/day_stepper.dart';
 
@@ -63,12 +64,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
         ),
         if (!supported) const Notice(title: 'Só no app Android', text: 'Aqui dá para ver a prévia, mas o botão só aparece no celular Android.'),
         const Subtitle('1. Que dia é no seu jogo?'),
-        ChoiceChips(
-          label: 'Estação',
-          options: [for (final s in Season.values) (s, s.label)],
-          value: state.day.season,
-          onChanged: (s) => state.setDay(GameDay(s, state.day.day)),
-        ),
+        SeasonChips(value: state.day.season, onChanged: (s) => state.setDay(GameDay(s, state.day.day))),
         DayStepper(day: state.day, onChanged: state.setDay),
         const SizedBox(height: 8),
         Paragraph.small(

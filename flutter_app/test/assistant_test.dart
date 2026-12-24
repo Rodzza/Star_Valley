@@ -9,6 +9,8 @@ import 'package:stardew_notes/screens/home_screen.dart';
 import 'package:stardew_notes/state/app_state.dart';
 import 'package:stardew_notes/state/assistant.dart';
 import 'package:stardew_notes/ui/cards.dart';
+import 'package:stardew_notes/ui/chip_grid.dart';
+import 'package:stardew_notes/ui/components.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'helpers.dart';
@@ -141,6 +143,21 @@ void main() {
     expect(assistant.running, isFalse);
     expect(find.text('Botão desativado.'), findsOneWidget);
   });
+
+  for (final scale in [1.0, 2.0]) {
+    testWidgets('estações em uma linha de quatro colunas iguais, com fonte $scale', (tester) async {
+      await pumpApp(tester, textScale: scale);
+      for (final screen in ['Assistente flutuante', 'Planejador de plantio']) {
+        await tapText(tester, 'Explorar');
+        await tapText(tester, screen);
+        final chips = find.descendant(of: find.byType(SeasonChips).last, matching: find.byType(AppChip));
+        final boxes = [for (var i = 0; i < 4; i++) tester.getRect(chips.at(i))];
+        expect(boxes.map((b) => b.top).toSet(), hasLength(1), reason: screen);
+        expect(boxes.map((b) => b.width.round()).toSet(), hasLength(1), reason: screen);
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('boas-vindas: leva para a configuração do assistente', (tester) async {
     await pumpApp(tester, stored: {});
