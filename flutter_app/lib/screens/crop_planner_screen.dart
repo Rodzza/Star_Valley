@@ -7,6 +7,7 @@ import '../state/app_state.dart';
 import '../theme/palette.dart';
 import '../theme/styles.dart';
 import '../ui/cards.dart';
+import '../ui/chip_grid.dart';
 import '../ui/components.dart';
 import '../ui/pressable.dart';
 
@@ -35,12 +36,7 @@ class _CropPlannerScreenState extends State<CropPlannerScreen> {
               'Veja os créditos em Fontes e licenças.',
         ),
         const Subtitle('Estação', top: 10),
-        ChoiceChips(
-          label: 'Estação',
-          options: [for (final s in Season.values) (s, s.label)],
-          value: _season,
-          onChanged: (s) => setState(() => _season = s),
-        ),
+        SeasonChips(value: _season, onChanged: (s) => setState(() => _season = s)),
         const Subtitle('Dia de hoje no jogo', top: 12),
         Align(
           alignment: Alignment.centerLeft,

@@ -29,8 +29,10 @@ void main() {
     expect(find.text('Festival do Gelo'), findsOneWidget);
     await tapText(tester, 'Continuar');
     expect(find.text('Onde fica cada coisa'), findsOneWidget);
+    await tapText(tester, 'Continuar');
+    expect(find.text('Ajuda sem sair do jogo'), findsOneWidget);
     expect(find.text('Pular'), findsNothing);
-    await tapText(tester, 'Explorar o app');
+    await tapText(tester, 'Depois, quero explorar o app');
     expect(find.text('Bem-vindo!'), findsOneWidget);
     expect(find.text('GIRASSOL'), findsOneWidget);
     expect(find.text('Seus atalhos'), findsOneWidget);
