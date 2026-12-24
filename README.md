@@ -37,7 +37,8 @@ integrado à navegação.
 - **App**: React 19 + TypeScript (estrito) + Vite, empacotado para Android com **Capacitor 8**
 - **Nativo**: plugin Capacitor próprio em Java (`plugins/valley-native`) com serviço em primeiro plano e
   janela sobreposta (`SYSTEM_ALERT_WINDOW`) para o assistente flutuante
-- **Dados**: JSON gerados a partir da Stardew Valley Wiki (CC BY-SA), guardados no app; nada vai para servidor
+- **Dados**: JSON gerados a partir da Stardew Valley Wiki (CC BY-SA), guardados no app. No app em React nada vai para servidor; na versão em Flutter,
+  só o backup de quem criar uma conta (veja `docs/conta-online.md`)
 - **Armazenamento**: Capacitor Preferences (notas, progresso, preferências), tudo no aparelho; backup com
   Capacitor Filesystem + Share
 
@@ -49,7 +50,8 @@ integrado à navegação.
 - **Segurança antes do merge**: cada pull request passa por análise do **SonarQube Community**
   (`ci/sonarqube.sh`), que reprova vulnerabilidades e bugs graves
 - **Sem segredos no repositório**: varredura de histórico com gitleaks; a chave da loja fica nos segredos do GitHub
-- **Privacidade**: sem cadastro, sem rastreamento e sem internet para funcionar
+- **Privacidade**: sem rastreamento e sem internet para funcionar. Na versão em Flutter, a conta é opcional e guarda
+  só o e-mail e o backup
 
 ## Rodando localmente
 
@@ -78,6 +80,7 @@ O jeito mais simples de testar no celular é baixar o `StardewNotes-teste.apk` n
 O visual está sendo refeito em Flutter na pasta `flutter_app/`, com as mesmas cores, fontes, ícones e textos. O app em React continua sendo o oficial até todas as telas serem portadas.
 
 - **Prontas:** boas-vindas, Início, Explorar, Salvos, Perfil, Calendário, Sobre, Moradores (com a página de cada item e os retratos da galeria), Presente certo, Planejador de plantio, Receitas, Habilidades, Animais, Pets, Projetos e construções e Minhas notas. As outras avisam que ainda não chegaram.
+- **Conta opcional:** e-mail e senha, com backup online no Supabase. Banco em `supabase/migrations`, configuração em `docs/conta-online.md`.
 - **Teste:** o release `teste-flutter` traz o `StardewNotes-flutter-teste.apk`, que instala ao lado do app atual.
 - **Paridade:** `flutter_app/test/parity_test.dart` falha se cores, funções, festivais, ícones ou dados se afastarem de `src/`. Ao mudar um JSON ou uma ilustração em `src/`, copie também para `flutter_app/assets/`.
 - **Textos e tabelas em TypeScript** (receitas, habilidades, animais, pets, construções, traduções): o Flutter lê `flutter_app/assets/dados/catalogo.json`, gerado por `npx tsx tools/exportFlutterData.ts`. Um teste do Vitest falha se ele ficar desatualizado.

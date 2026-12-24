@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'data/features.dart';
 import 'data/notes.dart';
+import 'screens/account_screen.dart';
 import 'screens/animals_screen.dart';
 import 'screens/buildings_screen.dart';
 import 'screens/backup_screen.dart';
@@ -70,6 +71,10 @@ class FeaturePage extends AppPage {
 
 class CreditsPage extends AppPage {
   const CreditsPage();
+}
+
+class AccountPage extends AppPage {
+  const AccountPage();
 }
 
 class VillagerPage extends AppPage {
@@ -222,11 +227,13 @@ class _AppRouterState extends State<AppRouter> with WidgetsBindingObserver {
     TabPage(tab: AppTab.profile) => [
       ProfileScreen(
         onOpen: _open,
+        onAccount: () => _go(const AccountPage()),
         onCredits: () => _go(const CreditsPage()),
         onReviewIntro: state.reviewIntro,
       ),
     ],
     CreditsPage() => [_bar(), const Panel(children: [CreditsScreen()])],
+    AccountPage() => [_bar(), const Panel(children: [AccountScreen()])],
     // Só chega aqui um nome salvo que não existe nos dados.
     VillagerPage(:final name) => [_bar(), PendingScreen(title: name)],
     ItemPage(:final name) => [_bar(), Panel(children: [ItemScreen(name: name, onVillager: _openVillager)])],
@@ -259,7 +266,7 @@ class _AppRouterState extends State<AppRouter> with WidgetsBindingObserver {
     Feature.buildings => const BuildingsScreen(),
     Feature.notes => NotesScreen(onNote: (n) => _go(NotePage(n))),
     Feature.saveProgress => const SaveProgressScreen(),
-    Feature.backup => const BackupScreen(),
+    Feature.backup => BackupScreen(onAccount: () => _go(const AccountPage())),
     _ => null,
   };
 

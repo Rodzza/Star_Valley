@@ -31,7 +31,9 @@ const _restoreSteps = [
 ];
 
 class BackupScreen extends StatefulWidget {
-  const BackupScreen({super.key});
+  const BackupScreen({super.key, required this.onAccount});
+
+  final VoidCallback onAccount;
 
   @override
   State<BackupScreen> createState() => _BackupScreenState();
@@ -99,20 +101,24 @@ class _BackupScreenState extends State<BackupScreen> {
       Semantics(header: true, child: Text('Backup e restauração', style: AppText.h1)),
       const SizedBox(height: 10),
       Text(
-        'O que você guarda no Stardew Notes fica só neste celular. O backup junta tudo em um arquivo, para você não perder '
-        'nada ao trocar de celular ou reinstalar o app.',
+        'O que você guarda no Stardew Notes fica neste celular. Para não perder nada ao trocar de aparelho ou reinstalar o '
+        'app, guarde uma cópia na sua conta ou em um arquivo.',
         style: AppText.body,
       ),
       const Notice(
         title: 'O backup não copia a sua fazenda',
         text: 'Ele guarda suas notas, receitas marcadas, favoritos e o progresso mostrado aqui. O save do jogo continua só no jogo.',
       ),
-      _heading('Criar um backup'),
+      _heading('Guardar na sua conta'),
+      Text('O jeito mais simples: entre com seu e-mail em outro celular e continue de onde parou.', style: AppText.body),
+      const SizedBox(height: 10),
+      AppButton('Usar minha conta', onTap: widget.onAccount),
+      _heading('Criar um arquivo de backup'),
       const StepList(_saveSteps),
       _PortraitOption(value: _portraits, onChanged: _busy ? null : (v) => setState(() => _portraits = v)),
       AppButton('Criar arquivo de backup', onTap: _busy ? null : _create),
       if (_createMessage case final m?) ResultMessage(m, key: _result),
-      _heading('Restaurar um backup'),
+      _heading('Restaurar um arquivo de backup'),
       const StepList(_restoreSteps),
       AppButton('Escolher arquivo de backup', kind: AppButtonKind.secondary, onTap: _busy ? null : _choose),
       if (_pending case final backup?) _confirmation(backup),

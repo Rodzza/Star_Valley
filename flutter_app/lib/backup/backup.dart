@@ -4,6 +4,9 @@ import '../state/storage.dart';
 
 const maxBackupBytes = 20 * 1024 * 1024;
 
+/// Qual backup da conta este celular já tem. Só vale neste aparelho, então fica fora dos backups.
+const cloudMarkKey = 'conta-backup-v1';
+
 final _portraitKey = RegExp('^retrato');
 final _validKey = RegExp(r'^[\w.:-]{1,80}$');
 
@@ -26,7 +29,7 @@ class Backup {
     final all = await storage.getAll();
     return Backup(now, {
       for (final e in all.entries)
-        if (includePortraits || !_portraitKey.hasMatch(e.key)) e.key: e.value,
+        if (e.key != cloudMarkKey && (includePortraits || !_portraitKey.hasMatch(e.key))) e.key: e.value,
     });
   }
 
@@ -60,6 +63,7 @@ class Backup {
   /// Grava por cima do que está no aparelho. O que não está no backup fica como está.
   Future<void> restore(Storage storage) async {
     for (final e in data.entries) {
+      if (e.key == cloudMarkKey) continue;
       await storage.set(e.key, e.value);
     }
   }

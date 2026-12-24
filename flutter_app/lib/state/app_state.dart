@@ -5,6 +5,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
 
+import '../account/account_service.dart';
 import '../data/calendar.dart';
 import '../data/features.dart';
 import '../data/game_data.dart';
@@ -32,11 +33,14 @@ abstract final class StorageKeys {
 
 /// Tudo o que as telas leem e mudam. Cada mudança é gravada na hora.
 class AppState extends ChangeNotifier {
-  AppState(this._storage, this.data, {this.files = const DeviceFiles()});
+  AppState(this._storage, this.data, {this.files = const DeviceFiles(), this.account});
 
   final Storage _storage;
   final GameData data;
   final DeviceFiles files;
+
+  /// Conta opcional, para o backup online. Nula quando não deu para iniciar.
+  final AccountService? account;
 
   /// Para o backup e o save importado, que gravam direto. Depois de gravar, chame [load].
   Storage get storage => _storage;
