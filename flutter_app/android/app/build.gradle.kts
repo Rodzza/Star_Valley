@@ -35,7 +35,7 @@ android {
         create("previa") {
             dimension = "canal"
             applicationIdSuffix = ".flutter"
-            manifestPlaceholders["appLabel"] = "Notes Flutter"
+            manifestPlaceholders["appLabel"] = "Notes Valley"
             signingConfig = signingConfigs.getByName("debug")
         }
         // Versão da loja: ainda sem assinatura configurada, de propósito.
