@@ -44,5 +44,5 @@ Stardew Notes é um app de fã, não oficial e não endossado pela ConcernedApe.
 
 ## Categoria e contato
 - Categoria: Livros e referências (ou Entretenimento)
-- E-mail de contato: rod.1998ferreira@gmail.com
+- E-mail de contato: (preencher direto no Play Console)
 - Política de privacidade: (link a publicar)

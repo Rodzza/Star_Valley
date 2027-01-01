@@ -1,5 +1,5 @@
 # Versão em Flutter (flutter_app/): confere, testa e gera um APK de teste separado do app atual.
-# O APK instala como "Notes Flutter", ao lado do Stardew Notes, e fica no release "teste-flutter".
+# O APK instala como "Notes Valley", ao lado do Stardew Notes, e fica no release "teste-flutter".
 name: APK Flutter
 
 on:
@@ -72,6 +72,6 @@ jobs:
           gh release delete teste-flutter --cleanup-tag --yes || true
           gh release create teste-flutter StardewNotes-flutter-teste.apk \
             --target "$GITHUB_SHA" \
-            --title "Stardew Notes em Flutter (teste)" \
-            --notes "Prévia do visual em Flutter, do commit ${GITHUB_SHA::7}. Instala ao lado do app atual, com o nome Notes Flutter." \
+            --title "Notes Valley (teste)" \
+            --notes "Prévia do Stardew Notes com o visual em Flutter, do commit ${GITHUB_SHA::7}. Instala ao lado do app atual, com o nome Notes Valley." \
             --prerelease
